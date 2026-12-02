@@ -1,0 +1,47 @@
+flowchart TD
+    Start([Người dùng gọi skill]) --> S1
+
+    subgraph B1["B1 · Xác định phạm vi"]
+        S1["Liệt kê API theo Pool A/B/C"] --> S1b{"Đã chỉ định API?"}
+        S1b -- Chưa rõ --> S1c["Đề xuất 3 API: 1 Pool A + 1 Pool B + 1 Pool C"]
+        S1c --> S1d["Xác nhận với người dùng"]
+        S1d --> S1e{"Đồng ý?"}
+        S1e -- Không --> S1c
+        S1b -- Rõ --> S2
+        S1e -- Có --> S2
+    end
+
+    subgraph B2["B2 · Trích xuất thông tin API"]
+        S2["Đọc api_specification.md, server.js, README.md SRS"] --> S2b["Trích endpoint, method, params, schema, SEC-01..07, FR-10, FR-09"]
+        S2b --> S2c{"Đủ và rõ?"}
+        S2c -- Thiếu --> S2d["Hỏi lại người dùng"]
+        S2d --> S2b
+        S2c -- Đủ --> S3
+    end
+
+    subgraph B3["B3 · Test Design + Test Case"]
+        S3["EP · BVA · Decision Table · State Transition · Pairwise"] --> S3b["Sinh >=35 case/API + nhan VALID/INVALID/INCOMPLETE"]
+        S3b --> GATE1{{"GATE #1 · DUNG REVIEW"}}
+    end
+
+    GATE1 -->|Chưa đạt| S4
+    GATE1 -->|PASS| S5
+
+    subgraph B4["B4 · Cap nhat theo review"]
+        S4["Doc feedback nguoi dung"] --> S4b["Sua toan dien Test Design + Test Case"]
+        S4b --> S4c{"Pass chua?"}
+        S4c -- Chua --> GATE1
+        S4c -- Roi --> S5
+    end
+
+    subgraph B5["B5 · Sinh artifact execute"]
+        S5["Excel qua Python script"] --> S5b["Postman v2.1 + env + pre-request X-Student-Id qua Node"]
+        S5b --> S5c["Newman config + script chay"]
+        S5c --> S5d["Huong dan execute + CI/CD + bug report + README"]
+        S5d --> S5e["Diagram + pseudocode test-generator"]
+        S5e --> Done([Hoan tat ban giao])
+    end
+
+    style GATE1 fill:#ffd966,stroke:#bf9000,stroke-width:2px
+    style Done fill:#93c47d,stroke:#274e13
+    style Start fill:#93c47d,stroke:#274e13

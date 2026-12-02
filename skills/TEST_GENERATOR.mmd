@@ -1,0 +1,20 @@
+flowchart TD
+    A([API Specification]) --> B["Spec Parser<br/>trich endpoint, param, schema"]
+    B --> C["Requirement Mapper<br/>gan FR-xx, SEC-xx, state machine"]
+    C --> D["Technique Selector"]
+    D --> D1["EP Generator"]
+    D --> D2["BVA Generator"]
+    D --> D3["Decision Table Generator"]
+    D --> D4["State Transition Generator"]
+    D --> D5["Security Generator"]
+    D --> D6["Schema Validator Generator"]
+    D1 & D2 & D3 & D4 & D5 & D6 --> E["Case Combiner<br/>merge, dedupe, assign IDs"]
+    E --> F{"Count per API >= 35?"}
+    F -- No --> D
+    F -- Yes --> G["Human-in-the-loop Gate<br/>VALID / INVALID / INCOMPLETE"]
+    G --> H["Extend Generator<br/>+5 cases, uu tien security/state"]
+    H --> I["Artifact Emitter<br/>Excel / Postman / Newman / CI-CD"]
+    I --> Z([Test Suite])
+
+    style G fill:#ffd966,stroke:#bf9000,stroke-width:2px
+    style Z fill:#93c47d,stroke:#274e13
