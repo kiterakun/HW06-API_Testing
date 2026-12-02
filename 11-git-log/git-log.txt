@@ -1,3 +1,11 @@
+commit 934964dcb6633952209a4bbe581f38bd95911632
+Author: 23120341 <23120341@student.hcmus.edu.vn>
+Date:   Wed Dec 2 21:37:04 2026 +0700
+
+    docs(git-log): include self-referential git-log entry
+
+    - Add the docs(git-log) commit itself to git-log.txt so the exported log is complete
+
 commit 0349d38814f244d967907380d70fd9cd710728ca
 Author: 23120341 <23120341@student.hcmus.edu.vn>
 Date:   Wed Dec 2 21:32:18 2026 +0700
