@@ -1,3 +1,12 @@
+commit 0349d38814f244d967907380d70fd9cd710728ca
+Author: 23120341 <23120341@student.hcmus.edu.vn>
+Date:   Wed Dec 2 21:32:18 2026 +0700
+
+    docs(git-log): export commit log for HW06 section 12
+
+    - git-log.txt: full commit history in `git log` format
+    - Covers B2 (api-info), B3 (test-design + test-cases), B5-scaffold (skill)
+
 commit 8b3b80489e8738a349c4b5bc31331e9bb120edc4
 Author: 23120341 <23120341@student.hcmus.edu.vn>
 Date:   Wed Dec 2 21:32:17 2026 +0700
