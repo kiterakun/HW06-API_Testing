@@ -1,0 +1,40 @@
+commit 8b3b80489e8738a349c4b5bc31331e9bb120edc4
+Author: 23120341 <23120341@student.hcmus.edu.vn>
+Date:   Wed Dec 2 21:32:17 2026 +0700
+
+    feat(skills): add api-test-generator Agent Skill + docs (B5 scaffold)
+
+    - SKILL.md + references (workflow, test-design techniques, postman/newman, cicd)
+    - templates (api-info, test-design, excel columns, bug report, readme, cicd, diagram)
+    - scripts (generate_excel.py, generate_postman.js, newman_run.ps1/.sh, scaffold_outputs.py)
+    - README.md, SKILL_DESCRIPTION.md, WORKFLOW/TEST_GENERATOR .mmd + .png, PSEUDOCODE.py
+
+commit d9bb46596d9c33be2fa797631b88e8cf21463044
+Author: 23120341 <23120341@student.hcmus.edu.vn>
+Date:   Wed Dec 2 21:32:17 2026 +0700
+
+    test(cases): generate >=35 cases/API with AI validity labels (B3)
+
+    - cases.json: FR-05 (products), FR-10 (order cancel + admin status), FR-14 (category CRUD)
+    - Each case labeled VALID/INVALID/INCOMPLETE with reasoning; extended cases flagged
+    - cases.template.json: schema template for regeneration
+
+commit 0fa6af5019f7927f4e6f33705b0e9992b0ea1b05
+Author: 23120341 <23120341@student.hcmus.edu.vn>
+Date:   Wed Dec 2 21:32:16 2026 +0700
+
+    docs(test-design): add test design for FR-05, FR-10, FR-14 (B3)
+
+    - EP, BVA, decision table, state transition, pairwise per API
+    - Security matrix SEC-01..07 and schema validation coverage
+    - Companion to generated test cases in 03-test-cases
+
+commit 9b45fedcf2a69da8c0d2d17170af8541db918430
+Author: 23120341 <23120341@student.hcmus.edu.vn>
+Date:   Wed Dec 2 21:32:16 2026 +0700
+
+    docs(api-info): extract API info for FR-05, FR-10, FR-14 (B2)
+
+    - scope.md: confirm 3 selected APIs (Pool A/B/C), student ID 23120341, base URL
+    - FR05/FR10/FR14 extraction: endpoint, method, params, schema, security SEC-01..07, state machine FR-10
+    - Source: api_specification.md, README.md, backend/server.js
