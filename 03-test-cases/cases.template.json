@@ -1,0 +1,37 @@
+{
+  "metadata": {
+    "sut": "EShop",
+    "studentId": "25127001",
+    "baseUrl": "http://localhost:3000",
+    "generatedAt": ""
+  },
+  "cases": [
+    {
+      "id": "EXAMPLE-TC-001",
+      "api": {
+        "slug": "example",
+        "name": "API mẫu",
+        "pool": "A",
+        "method": "GET",
+        "path": "/api/example"
+      },
+      "name": "Case mẫu — thay bằng case thật",
+      "technique": "Happy path",
+      "category": "functional",
+      "precondition": "Backend đang chạy",
+      "testData": {},
+      "body": {},
+      "steps": "1. Gửi request",
+      "expectedStatus": 200,
+      "expectedResponse": {
+        "message": "<string>"
+      },
+      "aiLabel": "VALID",
+      "aiReason": "Mẫu",
+      "isExtended": false,
+      "extendReason": "",
+      "severity": "",
+      "bugId": ""
+    }
+  ]
+}

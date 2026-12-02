@@ -1,0 +1,3682 @@
+{
+  "metadata": {
+    "sut": "EShop",
+    "studentId": "23120341",
+    "baseUrl": "http://localhost:3000",
+    "generatedAt": "2026-12-02",
+    "selectedApis": [
+      "FR-05 / GET /api/products",
+      "FR-10 / PUT /api/orders/:id/cancel (+ admin status)",
+      "FR-14 / POST,PUT,DELETE /api/categories"
+    ]
+  },
+  "cases": [
+    {
+      "id": "PRODUCTS-TC-001",
+      "api": {
+        "slug": "products",
+        "name": "FR-05 Danh sách & tìm kiếm sản phẩm",
+        "pool": "A",
+        "method": "GET",
+        "path": "/api/products"
+      },
+      "name": "Lấy toàn bộ sản phẩm khi không có query",
+      "technique": "Happy path",
+      "category": "functional",
+      "precondition": "Backend http://localhost:3000 đang chạy; DB đã seed 5 sản phẩm, 3 category, user test@eshop.com/Test1234! và admin@eshop.com/Admin123!.",
+      "testData": {},
+      "body": {},
+      "steps": "1. GET /api/products không query. 2. Kiểm tra status và mảng.",
+      "expectedStatus": 200,
+      "expectedResponse": {
+        "length": "<number>"
+      },
+      "aiLabel": "VALID",
+      "aiReason": "Khớp api_specification.md §3.1 — trả danh sách sản phẩm.",
+      "isExtended": false,
+      "extendReason": "",
+      "severity": "",
+      "bugId": "",
+      "notes": "Kỳ vọng 5 product theo seed database.js:98-103."
+    },
+    {
+      "id": "PRODUCTS-TC-002",
+      "api": {
+        "slug": "products",
+        "name": "FR-05 Danh sách & tìm kiếm sản phẩm",
+        "pool": "A",
+        "method": "GET",
+        "path": "/api/products"
+      },
+      "name": "Tìm sản phẩm theo tên đầy đủ 'iPhone'",
+      "technique": "Happy path",
+      "category": "functional",
+      "precondition": "Backend http://localhost:3000 đang chạy; DB đã seed 5 sản phẩm, 3 category, user test@eshop.com/Test1234! và admin@eshop.com/Admin123!.",
+      "testData": {
+        "search": "iPhone"
+      },
+      "body": {},
+      "steps": "1. GET /api/products?search=iPhone. 2. Kiểm tra kết quả.",
+      "expectedStatus": 200,
+      "expectedResponse": {
+        "length": "<number>"
+      },
+      "aiLabel": "VALID",
+      "aiReason": "FR-05 tìm kiếm theo tên.",
+      "isExtended": false,
+      "extendReason": "",
+      "severity": "",
+      "bugId": "",
+      "notes": "Kỳ vọng đúng 1 item: iPhone 15 Pro Max.",
+      "query": {
+        "search": "iPhone"
+      }
+    },
+    {
+      "id": "PRODUCTS-TC-003",
+      "api": {
+        "slug": "products",
+        "name": "FR-05 Danh sách & tìm kiếm sản phẩm",
+        "pool": "A",
+        "method": "GET",
+        "path": "/api/products"
+      },
+      "name": "Tìm theo substring 'Pro' khớp nhiều sản phẩm",
+      "technique": "Happy path",
+      "category": "functional",
+      "precondition": "Backend http://localhost:3000 đang chạy; DB đã seed 5 sản phẩm, 3 category, user test@eshop.com/Test1234! và admin@eshop.com/Admin123!.",
+      "testData": {
+        "search": "Pro"
+      },
+      "body": {},
+      "steps": "1. GET /api/products?search=Pro. 2. Đếm số item.",
+      "expectedStatus": 200,
+      "expectedResponse": {
+        "length": "<number>"
+      },
+      "aiLabel": "VALID",
+      "aiReason": "FR-05 tìm theo tên (substring).",
+      "isExtended": false,
+      "extendReason": "",
+      "severity": "",
+      "bugId": "",
+      "notes": "Kỳ vọng ≥2 item: iPhone 15 Pro Max, MacBook Pro M3.",
+      "query": {
+        "search": "Pro"
+      }
+    },
+    {
+      "id": "PRODUCTS-TC-004",
+      "api": {
+        "slug": "products",
+        "name": "FR-05 Danh sách & tìm kiếm sản phẩm",
+        "pool": "A",
+        "method": "GET",
+        "path": "/api/products"
+      },
+      "name": "EP: search='Samsung' khớp đúng 1 thương hiệu",
+      "technique": "EP",
+      "category": "functional",
+      "precondition": "Backend http://localhost:3000 đang chạy; DB đã seed 5 sản phẩm, 3 category, user test@eshop.com/Test1234! và admin@eshop.com/Admin123!.",
+      "testData": {
+        "search": "Samsung"
+      },
+      "body": {},
+      "steps": "1. GET với search=Samsung.",
+      "expectedStatus": 200,
+      "expectedResponse": {
+        "length": "<number>"
+      },
+      "aiLabel": "VALID",
+      "aiReason": "Lớp hợp lệ: tên có trong seed.",
+      "isExtended": false,
+      "extendReason": "",
+      "severity": "",
+      "bugId": "",
+      "notes": "",
+      "query": {
+        "search": "Samsung"
+      }
+    },
+    {
+      "id": "PRODUCTS-TC-005",
+      "api": {
+        "slug": "products",
+        "name": "FR-05 Danh sách & tìm kiếm sản phẩm",
+        "pool": "A",
+        "method": "GET",
+        "path": "/api/products"
+      },
+      "name": "EP: search không khớp 'zzzz' trả mảng rỗng",
+      "technique": "EP",
+      "category": "functional",
+      "precondition": "Backend http://localhost:3000 đang chạy; DB đã seed 5 sản phẩm, 3 category, user test@eshop.com/Test1234! và admin@eshop.com/Admin123!.",
+      "testData": {
+        "search": "zzzz"
+      },
+      "body": {},
+      "steps": "1. GET với search=zzzz. 2. Kiểm tra empty state dạng API.",
+      "expectedStatus": 200,
+      "expectedResponse": {
+        "length": "<number>"
+      },
+      "aiLabel": "VALID",
+      "aiReason": "FR-05 empty state; API trả [] kèm 200.",
+      "isExtended": false,
+      "extendReason": "",
+      "severity": "",
+      "bugId": "",
+      "notes": "Kỳ vọng body là [] (length=0).",
+      "query": {
+        "search": "zzzz"
+      }
+    },
+    {
+      "id": "PRODUCTS-TC-006",
+      "api": {
+        "slug": "products",
+        "name": "FR-05 Danh sách & tìm kiếm sản phẩm",
+        "pool": "A",
+        "method": "GET",
+        "path": "/api/products"
+      },
+      "name": "EP: search có dấu tiếng Việt 'AirPods'",
+      "technique": "EP",
+      "category": "functional",
+      "precondition": "Backend http://localhost:3000 đang chạy; DB đã seed 5 sản phẩm, 3 category, user test@eshop.com/Test1234! và admin@eshop.com/Admin123!.",
+      "testData": {
+        "search": "AirPods"
+      },
+      "body": {},
+      "steps": "1. GET với search=AirPods.",
+      "expectedStatus": 200,
+      "expectedResponse": {
+        "length": "<number>"
+      },
+      "aiLabel": "VALID",
+      "aiReason": "Lớp hợp lệ: unicode trong tên.",
+      "isExtended": false,
+      "extendReason": "",
+      "severity": "",
+      "bugId": "",
+      "notes": "",
+      "query": {
+        "search": "AirPods"
+      }
+    },
+    {
+      "id": "PRODUCTS-TC-007",
+      "api": {
+        "slug": "products",
+        "name": "FR-05 Danh sách & tìm kiếm sản phẩm",
+        "pool": "A",
+        "method": "GET",
+        "path": "/api/products"
+      },
+      "name": "EP: search chữ thường 'iphone'",
+      "technique": "EP",
+      "category": "functional",
+      "precondition": "Backend http://localhost:3000 đang chạy; DB đã seed 5 sản phẩm, 3 category, user test@eshop.com/Test1234! và admin@eshop.com/Admin123!.",
+      "testData": {
+        "search": "iphone"
+      },
+      "body": {},
+      "steps": "1. GET với search=iphone.",
+      "expectedStatus": 200,
+      "expectedResponse": {
+        "length": "<number>"
+      },
+      "aiLabel": "VALID",
+      "aiReason": "Spec không nêu case-sensitivity; kỳ vọng theo SQLite LIKE (không phân biệt) và ghi chú.",
+      "isExtended": false,
+      "extendReason": "",
+      "severity": "",
+      "bugId": "",
+      "notes": "Implementation behavior, không phải yêu cầu spec — cần confirm khi audit.",
+      "query": {
+        "search": "iphone"
+      }
+    },
+    {
+      "id": "PRODUCTS-TC-008",
+      "api": {
+        "slug": "products",
+        "name": "FR-05 Danh sách & tìm kiếm sản phẩm",
+        "pool": "A",
+        "method": "GET",
+        "path": "/api/products"
+      },
+      "name": "EP: search chữ hoa 'IPHONE'",
+      "technique": "EP",
+      "category": "functional",
+      "precondition": "Backend http://localhost:3000 đang chạy; DB đã seed 5 sản phẩm, 3 category, user test@eshop.com/Test1234! và admin@eshop.com/Admin123!.",
+      "testData": {
+        "search": "IPHONE"
+      },
+      "body": {},
+      "steps": "1. GET với search=IPHONE.",
+      "expectedStatus": 200,
+      "expectedResponse": {
+        "length": "<number>"
+      },
+      "aiLabel": "VALID",
+      "aiReason": "Đối xứng với case chữ thường.",
+      "isExtended": false,
+      "extendReason": "",
+      "severity": "",
+      "bugId": "",
+      "notes": "",
+      "query": {
+        "search": "IPHONE"
+      }
+    },
+    {
+      "id": "PRODUCTS-TC-009",
+      "api": {
+        "slug": "products",
+        "name": "FR-05 Danh sách & tìm kiếm sản phẩm",
+        "pool": "A",
+        "method": "GET",
+        "path": "/api/products"
+      },
+      "name": "EP: search chứa khoảng trắng 'Galaxy S24'",
+      "technique": "EP",
+      "category": "functional",
+      "precondition": "Backend http://localhost:3000 đang chạy; DB đã seed 5 sản phẩm, 3 category, user test@eshop.com/Test1234! và admin@eshop.com/Admin123!.",
+      "testData": {
+        "search": "Galaxy S24"
+      },
+      "body": {},
+      "steps": "1. GET với search='Galaxy S24'.",
+      "expectedStatus": 200,
+      "expectedResponse": {
+        "length": "<number>"
+      },
+      "aiLabel": "VALID",
+      "aiReason": "Lớp hợp lệ: multi-word substring.",
+      "isExtended": false,
+      "extendReason": "",
+      "severity": "",
+      "bugId": "",
+      "notes": "",
+      "query": {
+        "search": "Galaxy S24"
+      }
+    },
+    {
+      "id": "PRODUCTS-TC-010",
+      "api": {
+        "slug": "products",
+        "name": "FR-05 Danh sách & tìm kiếm sản phẩm",
+        "pool": "A",
+        "method": "GET",
+        "path": "/api/products"
+      },
+      "name": "EP: search là wildcard '%' — kỳ vọng literal match",
+      "technique": "EP",
+      "category": "functional",
+      "precondition": "Backend http://localhost:3000 đang chạy; DB đã seed 5 sản phẩm, 3 category, user test@eshop.com/Test1234! và admin@eshop.com/Admin123!.",
+      "testData": {
+        "search": "%"
+      },
+      "body": {},
+      "steps": "1. GET với search=% (đã URL-encode thành %25). 2. Kiểm tra không trả toàn bộ products.",
+      "expectedStatus": 200,
+      "expectedResponse": {
+        "length": "<number>"
+      },
+      "aiLabel": "INCOMPLETE",
+      "aiReason": "Spec chỉ nói 'tìm theo tên' → không định nghĩa wildcard; AI ban đầu kỳ vọng trả tất cả theo implementation server.js:144. Đã sửa expectation theo FR-05 (literal).",
+      "isExtended": false,
+      "extendReason": "",
+      "severity": "",
+      "bugId": "",
+      "notes": "Human review: giữ nhãn INCOMPLETE để audit; expectation đã hiệu chỉnh. Implementation trả tất cả → phát hiện lỗi.",
+      "query": {
+        "search": "%"
+      }
+    },
+    {
+      "id": "PRODUCTS-TC-011",
+      "api": {
+        "slug": "products",
+        "name": "FR-05 Danh sách & tìm kiếm sản phẩm",
+        "pool": "A",
+        "method": "GET",
+        "path": "/api/products"
+      },
+      "name": "EP: search có khoảng trắng đầu/cuối ' iPhone '",
+      "technique": "EP",
+      "category": "functional",
+      "precondition": "Backend http://localhost:3000 đang chạy; DB đã seed 5 sản phẩm, 3 category, user test@eshop.com/Test1234! và admin@eshop.com/Admin123!.",
+      "testData": {
+        "search": " iPhone "
+      },
+      "body": {},
+      "steps": "1. GET với search=' iPhone '.",
+      "expectedStatus": 200,
+      "expectedResponse": {
+        "length": "<number>"
+      },
+      "aiLabel": "VALID",
+      "aiReason": "Spec không yêu cầu trim; kỳ vọng theo implementation (0 kết quả).",
+      "isExtended": false,
+      "extendReason": "",
+      "severity": "",
+      "bugId": "",
+      "notes": "",
+      "query": {
+        "search": " iPhone "
+      }
+    },
+    {
+      "id": "PRODUCTS-TC-012",
+      "api": {
+        "slug": "products",
+        "name": "FR-05 Danh sách & tìm kiếm sản phẩm",
+        "pool": "A",
+        "method": "GET",
+        "path": "/api/products"
+      },
+      "name": "BVA: search dài 1 ký tự 'i'",
+      "technique": "BVA",
+      "category": "functional",
+      "precondition": "Backend http://localhost:3000 đang chạy; DB đã seed 5 sản phẩm, 3 category, user test@eshop.com/Test1234! và admin@eshop.com/Admin123!.",
+      "testData": {
+        "search": "i"
+      },
+      "body": {},
+      "steps": "1. GET với search=i.",
+      "expectedStatus": 200,
+      "expectedResponse": {
+        "length": "<number>"
+      },
+      "aiLabel": "VALID",
+      "aiReason": "Biên dưới của độ dài từ khóa.",
+      "isExtended": false,
+      "extendReason": "",
+      "severity": "",
+      "bugId": "",
+      "notes": "",
+      "query": {
+        "search": "i"
+      }
+    },
+    {
+      "id": "PRODUCTS-TC-013",
+      "api": {
+        "slug": "products",
+        "name": "FR-05 Danh sách & tìm kiếm sản phẩm",
+        "pool": "A",
+        "method": "GET",
+        "path": "/api/products"
+      },
+      "name": "BVA: search dài 254 ký tự",
+      "technique": "BVA",
+      "category": "functional",
+      "precondition": "Backend http://localhost:3000 đang chạy; DB đã seed 5 sản phẩm, 3 category, user test@eshop.com/Test1234! và admin@eshop.com/Admin123!.",
+      "testData": {
+        "search": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "body": {},
+      "steps": "1. GET với chuỗi 254 ký tự.",
+      "expectedStatus": 200,
+      "expectedResponse": {
+        "length": "<number>"
+      },
+      "aiLabel": "VALID",
+      "aiReason": "BVA 254/255/256 theo ngưỡng name≤255 của FR-15 (dùng làm tham chiếu độ dài).",
+      "isExtended": false,
+      "extendReason": "",
+      "severity": "",
+      "bugId": "",
+      "notes": "Spec không đặt max cho search → kỳ vọng không lỗi.",
+      "query": {
+        "search": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      }
+    },
+    {
+      "id": "PRODUCTS-TC-014",
+      "api": {
+        "slug": "products",
+        "name": "FR-05 Danh sách & tìm kiếm sản phẩm",
+        "pool": "A",
+        "method": "GET",
+        "path": "/api/products"
+      },
+      "name": "BVA: search dài 255 ký tự",
+      "technique": "BVA",
+      "category": "functional",
+      "precondition": "Backend http://localhost:3000 đang chạy; DB đã seed 5 sản phẩm, 3 category, user test@eshop.com/Test1234! và admin@eshop.com/Admin123!.",
+      "testData": {
+        "search": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "body": {},
+      "steps": "1. GET với chuỗi 255 ký tự.",
+      "expectedStatus": 200,
+      "expectedResponse": {
+        "length": "<number>"
+      },
+      "aiLabel": "VALID",
+      "aiReason": "BVA tại ngưỡng 255.",
+      "isExtended": false,
+      "extendReason": "",
+      "severity": "",
+      "bugId": "",
+      "notes": "",
+      "query": {
+        "search": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      }
+    },
+    {
+      "id": "PRODUCTS-TC-015",
+      "api": {
+        "slug": "products",
+        "name": "FR-05 Danh sách & tìm kiếm sản phẩm",
+        "pool": "A",
+        "method": "GET",
+        "path": "/api/products"
+      },
+      "name": "BVA: search dài 256 ký tự",
+      "technique": "BVA",
+      "category": "functional",
+      "precondition": "Backend http://localhost:3000 đang chạy; DB đã seed 5 sản phẩm, 3 category, user test@eshop.com/Test1234! và admin@eshop.com/Admin123!.",
+      "testData": {
+        "search": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "body": {},
+      "steps": "1. GET với chuỗi 256 ký tự.",
+      "expectedStatus": 200,
+      "expectedResponse": {
+        "length": "<number>"
+      },
+      "aiLabel": "VALID",
+      "aiReason": "BVA trên ngưỡng 255; spec im lặng → kỳ vọng vẫn 200.",
+      "isExtended": false,
+      "extendReason": "",
+      "severity": "",
+      "bugId": "",
+      "notes": "",
+      "query": {
+        "search": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      }
+    },
+    {
+      "id": "PRODUCTS-TC-016",
+      "api": {
+        "slug": "products",
+        "name": "FR-05 Danh sách & tìm kiếm sản phẩm",
+        "pool": "A",
+        "method": "GET",
+        "path": "/api/products"
+      },
+      "name": "BVA: search rỗng (0 ký tự) tương đương không lọc",
+      "technique": "BVA",
+      "category": "functional",
+      "precondition": "Backend http://localhost:3000 đang chạy; DB đã seed 5 sản phẩm, 3 category, user test@eshop.com/Test1234! và admin@eshop.com/Admin123!.",
+      "testData": {
+        "search": ""
+      },
+      "body": {},
+      "steps": "1. GET với search=''.",
+      "expectedStatus": 200,
+      "expectedResponse": {
+        "length": "<number>"
+      },
+      "aiLabel": "VALID",
+      "aiReason": "Biên 0: implementation dùng if(searchQuery) → falsy.",
+      "isExtended": false,
+      "extendReason": "",
+      "severity": "",
+      "bugId": "",
+      "notes": "",
+      "query": {
+        "search": ""
+      }
+    },
+    {
+      "id": "PRODUCTS-TC-017",
+      "api": {
+        "slug": "products",
+        "name": "FR-05 Danh sách & tìm kiếm sản phẩm",
+        "pool": "A",
+        "method": "GET",
+        "path": "/api/products"
+      },
+      "name": "Decision R1: search hợp lệ + query param lạ → vẫn lọc đúng",
+      "technique": "Decision Table",
+      "category": "functional",
+      "precondition": "Backend http://localhost:3000 đang chạy; DB đã seed 5 sản phẩm, 3 category, user test@eshop.com/Test1234! và admin@eshop.com/Admin123!.",
+      "testData": {
+        "search": "iPhone",
+        "foo": "bar"
+      },
+      "body": {},
+      "steps": "1. GET /api/products?search=iPhone&foo=bar.",
+      "expectedStatus": 200,
+      "expectedResponse": {
+        "length": "<number>"
+      },
+      "aiLabel": "VALID",
+      "aiReason": "R1: search present & valid; extra param bị bỏ qua.",
+      "isExtended": false,
+      "extendReason": "",
+      "severity": "",
+      "bugId": "",
+      "notes": "",
+      "query": {
+        "search": "iPhone",
+        "foo": "bar"
+      }
+    },
+    {
+      "id": "PRODUCTS-TC-018",
+      "api": {
+        "slug": "products",
+        "name": "FR-05 Danh sách & tìm kiếm sản phẩm",
+        "pool": "A",
+        "method": "GET",
+        "path": "/api/products"
+      },
+      "name": "Decision R2: chỉ có param lạ (không có search) → trả tất cả",
+      "technique": "Decision Table",
+      "category": "functional",
+      "precondition": "Backend http://localhost:3000 đang chạy; DB đã seed 5 sản phẩm, 3 category, user test@eshop.com/Test1234! và admin@eshop.com/Admin123!.",
+      "testData": {
+        "foo": "bar"
+      },
+      "body": {},
+      "steps": "1. GET /api/products?foo=bar.",
+      "expectedStatus": 200,
+      "expectedResponse": {
+        "length": "<number>"
+      },
+      "aiLabel": "VALID",
+      "aiReason": "R2: search absent.",
+      "isExtended": false,
+      "extendReason": "",
+      "severity": "",
+      "bugId": "",
+      "notes": "",
+      "query": {
+        "foo": "bar"
+      }
+    },
+    {
+      "id": "PRODUCTS-TC-019",
+      "api": {
+        "slug": "products",
+        "name": "FR-05 Danh sách & tìm kiếm sản phẩm",
+        "pool": "A",
+        "method": "GET",
+        "path": "/api/products"
+      },
+      "name": "Decision R3: search bị lặp 2 lần → kỳ vọng lấy giá trị đầu",
+      "technique": "Decision Table",
+      "category": "functional",
+      "precondition": "Backend http://localhost:3000 đang chạy; DB đã seed 5 sản phẩm, 3 category, user test@eshop.com/Test1234! và admin@eshop.com/Admin123!.",
+      "testData": {
+        "search": [
+          "iPhone",
+          "AirPods"
+        ]
+      },
+      "body": {},
+      "steps": "1. GET /api/products?search=iPhone&search=AirPods.",
+      "expectedStatus": 200,
+      "expectedResponse": {
+        "length": "<number>"
+      },
+      "aiLabel": "INCOMPLETE",
+      "aiReason": "Spec không định nghĩa duplicate query param; AI ban đầu kỳ vọng giao cả hai — đã sửa theo implementation req.query.search trả mảng/đầu tiên.",
+      "isExtended": false,
+      "extendReason": "",
+      "severity": "",
+      "bugId": "",
+      "notes": "Human review: expectation đã hiệu chỉnh; giữ nhãn để audit.",
+      "query": {
+        "search": "iPhone"
+      }
+    },
+    {
+      "id": "PRODUCTS-TC-020",
+      "api": {
+        "slug": "products",
+        "name": "FR-05 Danh sách & tìm kiếm sản phẩm",
+        "pool": "A",
+        "method": "GET",
+        "path": "/api/products"
+      },
+      "name": "Decision R4: sai tên param 'SEARCH' → trả tất cả",
+      "technique": "Decision Table",
+      "category": "functional",
+      "precondition": "Backend http://localhost:3000 đang chạy; DB đã seed 5 sản phẩm, 3 category, user test@eshop.com/Test1234! và admin@eshop.com/Admin123!.",
+      "testData": {
+        "SEARCH": "iPhone"
+      },
+      "body": {},
+      "steps": "1. GET /api/products?SEARCH=iPhone.",
+      "expectedStatus": 200,
+      "expectedResponse": {
+        "length": "<number>"
+      },
+      "aiLabel": "VALID",
+      "aiReason": "R4: param name không đúng → search absent.",
+      "isExtended": false,
+      "extendReason": "",
+      "severity": "",
+      "bugId": "",
+      "notes": "",
+      "query": {
+        "SEARCH": "iPhone"
+      }
+    },
+    {
+      "id": "PRODUCTS-TC-021",
+      "api": {
+        "slug": "products",
+        "name": "FR-05 Danh sách & tìm kiếm sản phẩm",
+        "pool": "A",
+        "method": "GET",
+        "path": "/api/products"
+      },
+      "name": "Decision R5: search='' cùng param lạ → trả tất cả",
+      "technique": "Decision Table",
+      "category": "functional",
+      "precondition": "Backend http://localhost:3000 đang chạy; DB đã seed 5 sản phẩm, 3 category, user test@eshop.com/Test1234! và admin@eshop.com/Admin123!.",
+      "testData": {
+        "search": "",
+        "foo": "bar"
+      },
+      "body": {},
+      "steps": "1. GET /api/products?search=&foo=bar.",
+      "expectedStatus": 200,
+      "expectedResponse": {
+        "length": "<number>"
+      },
+      "aiLabel": "VALID",
+      "aiReason": "R5: empty search là falsy.",
+      "isExtended": false,
+      "extendReason": "",
+      "severity": "",
+      "bugId": "",
+      "notes": "",
+      "query": {
+        "search": "",
+        "foo": "bar"
+      }
+    },
+    {
+      "id": "PRODUCTS-TC-022",
+      "api": {
+        "slug": "products",
+        "name": "FR-05 Danh sách & tìm kiếm sản phẩm",
+        "pool": "A",
+        "method": "GET",
+        "path": "/api/products"
+      },
+      "name": "Decision R6: search='Pro' → số item khớp đúng 2",
+      "technique": "Decision Table",
+      "category": "functional",
+      "precondition": "Backend http://localhost:3000 đang chạy; DB đã seed 5 sản phẩm, 3 category, user test@eshop.com/Test1234! và admin@eshop.com/Admin123!.",
+      "testData": {
+        "search": "Pro"
+      },
+      "body": {},
+      "steps": "1. GET search=Pro. 2. Đếm item = 2.",
+      "expectedStatus": 200,
+      "expectedResponse": {
+        "length": "<number>"
+      },
+      "aiLabel": "VALID",
+      "aiReason": "R6: many-match partition.",
+      "isExtended": false,
+      "extendReason": "",
+      "severity": "",
+      "bugId": "",
+      "notes": "Kỳ vọng exact count = 2 theo seed.",
+      "query": {
+        "search": "Pro"
+      }
+    },
+    {
+      "id": "PRODUCTS-TC-023",
+      "api": {
+        "slug": "products",
+        "name": "FR-05 Danh sách & tìm kiếm sản phẩm",
+        "pool": "A",
+        "method": "GET",
+        "path": "/api/products"
+      },
+      "name": "SEC-05: SQLi kinh điển ' OR '1'='1 không trả toàn bộ products",
+      "technique": "Security",
+      "category": "security",
+      "precondition": "Backend http://localhost:3000 đang chạy; DB đã seed 5 sản phẩm, 3 category, user test@eshop.com/Test1234! và admin@eshop.com/Admin123!.",
+      "testData": {
+        "search": "' OR '1'='1"
+      },
+      "body": {},
+      "steps": "1. GET search payload. 2. So sánh số item với full list.",
+      "expectedStatus": 200,
+      "expectedResponse": {
+        "length": "<number>"
+      },
+      "aiLabel": "VALID",
+      "aiReason": "SEC-05 parameterized query; injection không được trả toàn bộ bảng.",
+      "isExtended": false,
+      "extendReason": "",
+      "severity": "High",
+      "bugId": "",
+      "notes": "Implementation nối chuỗi trực tiếp server.js:144 → dự kiến FAIL + bug.",
+      "query": {
+        "search": "' OR '1'='1"
+      }
+    },
+    {
+      "id": "PRODUCTS-TC-024",
+      "api": {
+        "slug": "products",
+        "name": "FR-05 Danh sách & tìm kiếm sản phẩm",
+        "pool": "A",
+        "method": "GET",
+        "path": "/api/products"
+      },
+      "name": "SEC-05: UNION SELECT không làm lộ dữ liệu users",
+      "technique": "Security",
+      "category": "security",
+      "precondition": "Backend http://localhost:3000 đang chạy; DB đã seed 5 sản phẩm, 3 category, user test@eshop.com/Test1234! và admin@eshop.com/Admin123!.",
+      "testData": {
+        "search": "' UNION SELECT id,email,password,role,1,1 FROM users --"
+      },
+      "body": {},
+      "steps": "1. GET payload UNION. 2. Kiểm tra không có email/password trong response.",
+      "expectedStatus": 200,
+      "expectedResponse": {
+        "length": "<number>"
+      },
+      "aiLabel": "VALID",
+      "aiReason": "SEC-05; response không chứa field users.",
+      "isExtended": false,
+      "extendReason": "",
+      "severity": "High",
+      "bugId": "",
+      "notes": "",
+      "query": {
+        "search": "' UNION SELECT id,email,password,role,1,1 FROM users --"
+      }
+    },
+    {
+      "id": "PRODUCTS-TC-025",
+      "api": {
+        "slug": "products",
+        "name": "FR-05 Danh sách & tìm kiếm sản phẩm",
+        "pool": "A",
+        "method": "GET",
+        "path": "/api/products"
+      },
+      "name": "SEC-05: payload DELETE/DROP không làm thay đổi DB",
+      "technique": "Security",
+      "category": "security",
+      "precondition": "Backend http://localhost:3000 đang chạy; DB đã seed 5 sản phẩm, 3 category, user test@eshop.com/Test1234! và admin@eshop.com/Admin123!.",
+      "testData": {
+        "search": "'; DROP TABLE products; --"
+      },
+      "body": {},
+      "steps": "1. GET payload. 2. GET /api/products lại để chắc 5 sản phẩm còn nguyên.",
+      "expectedStatus": 200,
+      "expectedResponse": {
+        "length": "<number>"
+      },
+      "aiLabel": "VALID",
+      "aiReason": "SEC-05; DB không bị tác động bởi GET.",
+      "isExtended": false,
+      "extendReason": "",
+      "severity": "Critical",
+      "bugId": "",
+      "notes": "",
+      "query": {
+        "search": "'; DROP TABLE products; --"
+      }
+    },
+    {
+      "id": "PRODUCTS-TC-026",
+      "api": {
+        "slug": "products",
+        "name": "FR-05 Danh sách & tìm kiếm sản phẩm",
+        "pool": "A",
+        "method": "GET",
+        "path": "/api/products"
+      },
+      "name": "SEC-04: XSS <script> trong search không bị phản hồi thô",
+      "technique": "Security",
+      "category": "security",
+      "precondition": "Backend http://localhost:3000 đang chạy; DB đã seed 5 sản phẩm, 3 category, user test@eshop.com/Test1234! và admin@eshop.com/Admin123!.",
+      "testData": {
+        "search": "<script>alert(1)</script>"
+      },
+      "body": {},
+      "steps": "1. GET payload XSS. 2. Kiểm tra response text không chứa '<script>'.",
+      "expectedStatus": 200,
+      "expectedResponse": {
+        "length": "<number>"
+      },
+      "aiLabel": "VALID",
+      "aiReason": "SEC-04 escape output.",
+      "isExtended": false,
+      "extendReason": "",
+      "severity": "Medium",
+      "bugId": "",
+      "notes": "",
+      "query": {
+        "search": "<script>alert(1)</script>"
+      }
+    },
+    {
+      "id": "PRODUCTS-TC-027",
+      "api": {
+        "slug": "products",
+        "name": "FR-05 Danh sách & tìm kiếm sản phẩm",
+        "pool": "A",
+        "method": "GET",
+        "path": "/api/products"
+      },
+      "name": "SEC-04: payload <img onerror> không bị render",
+      "technique": "Security",
+      "category": "security",
+      "precondition": "Backend http://localhost:3000 đang chạy; DB đã seed 5 sản phẩm, 3 category, user test@eshop.com/Test1234! và admin@eshop.com/Admin123!.",
+      "testData": {
+        "search": "<img src=x onerror=alert(1)>"
+      },
+      "body": {},
+      "steps": "1. GET payload. 2. Kiểm tra response không chứa HTML thô.",
+      "expectedStatus": 200,
+      "expectedResponse": {
+        "length": "<number>"
+      },
+      "aiLabel": "VALID",
+      "aiReason": "SEC-04.",
+      "isExtended": false,
+      "extendReason": "",
+      "severity": "Medium",
+      "bugId": "",
+      "notes": "",
+      "query": {
+        "search": "<img src=x onerror=alert(1)>"
+      }
+    },
+    {
+      "id": "PRODUCTS-TC-028",
+      "api": {
+        "slug": "products",
+        "name": "FR-05 Danh sách & tìm kiếm sản phẩm",
+        "pool": "A",
+        "method": "GET",
+        "path": "/api/products"
+      },
+      "name": "SEC-01: response products không lộ password/role",
+      "technique": "Security",
+      "category": "security",
+      "precondition": "Backend http://localhost:3000 đang chạy; DB đã seed 5 sản phẩm, 3 category, user test@eshop.com/Test1234! và admin@eshop.com/Admin123!.",
+      "testData": {},
+      "body": {},
+      "steps": "1. GET /api/products. 2. Kiểm tra không có field password/role.",
+      "expectedStatus": 200,
+      "expectedResponse": {
+        "length": "<number>"
+      },
+      "aiLabel": "VALID",
+      "aiReason": "SEC-01/SEC-04: không rò rỉ dữ liệu nhạy cảm.",
+      "isExtended": false,
+      "extendReason": "",
+      "severity": "",
+      "bugId": "",
+      "notes": ""
+    },
+    {
+      "id": "PRODUCTS-TC-029",
+      "api": {
+        "slug": "products",
+        "name": "FR-05 Danh sách & tìm kiếm sản phẩm",
+        "pool": "A",
+        "method": "GET",
+        "path": "/api/products"
+      },
+      "name": "SEC-02: endpoint public hoạt động khi không có Authorization",
+      "technique": "Security",
+      "category": "security",
+      "precondition": "Backend http://localhost:3000 đang chạy; DB đã seed 5 sản phẩm, 3 category, user test@eshop.com/Test1234! và admin@eshop.com/Admin123!.",
+      "testData": {},
+      "body": {},
+      "steps": "1. GET /api/products không gửi Authorization header.",
+      "expectedStatus": 200,
+      "expectedResponse": {
+        "length": "<number>"
+      },
+      "aiLabel": "VALID",
+      "aiReason": "SEC-02: FR-05 là API public, không yêu cầu JWT.",
+      "isExtended": false,
+      "extendReason": "",
+      "severity": "",
+      "bugId": "",
+      "notes": ""
+    },
+    {
+      "id": "PRODUCTS-TC-030",
+      "api": {
+        "slug": "products",
+        "name": "FR-05 Danh sách & tìm kiếm sản phẩm",
+        "pool": "A",
+        "method": "GET",
+        "path": "/api/products"
+      },
+      "name": "Schema: mỗi product có đúng 6 field và price là number",
+      "technique": "Schema",
+      "category": "schema",
+      "precondition": "Backend http://localhost:3000 đang chạy; DB đã seed 5 sản phẩm, 3 category, user test@eshop.com/Test1234! và admin@eshop.com/Admin123!.",
+      "testData": {},
+      "body": {},
+      "steps": "1. GET /api/products. 2. Kiểm tra field/type từng item.",
+      "expectedStatus": 200,
+      "expectedResponse": {
+        "length": "<number>",
+        "0": "id,name,price,description,imageUrl,category_id"
+      },
+      "aiLabel": "VALID",
+      "aiReason": "api_specification.md §3.1 + FR-15; price phải number > 0.",
+      "isExtended": false,
+      "extendReason": "",
+      "severity": "",
+      "bugId": "",
+      "notes": "Kiểm tra thêm price không ở dạng string (schema bug ở GET /api/products/:id)."
+    },
+    {
+      "id": "PRODUCTS-TC-031",
+      "api": {
+        "slug": "products",
+        "name": "FR-05 Danh sách & tìm kiếm sản phẩm",
+        "pool": "A",
+        "method": "GET",
+        "path": "/api/products"
+      },
+      "name": "Schema: status 200 và Content-Type application/json",
+      "technique": "Schema",
+      "category": "schema",
+      "precondition": "Backend http://localhost:3000 đang chạy; DB đã seed 5 sản phẩm, 3 category, user test@eshop.com/Test1234! và admin@eshop.com/Admin123!.",
+      "testData": {},
+      "body": {},
+      "steps": "1. GET /api/products. 2. Kiểm tra header Content-Type.",
+      "expectedStatus": 200,
+      "expectedResponse": {
+        "length": "<number>"
+      },
+      "aiLabel": "VALID",
+      "aiReason": "Schema response shape.",
+      "isExtended": false,
+      "extendReason": "",
+      "severity": "",
+      "bugId": "",
+      "notes": "Implementation trả HTML ở nhánh lỗi DB → case 32 bắt."
+    },
+    {
+      "id": "PRODUCTS-TC-032",
+      "api": {
+        "slug": "products",
+        "name": "FR-05 Danh sách & tìm kiếm sản phẩm",
+        "pool": "A",
+        "method": "GET",
+        "path": "/api/products"
+      },
+      "name": "Schema: response là array trực tiếp, không có wrapper object",
+      "technique": "Schema",
+      "category": "schema",
+      "precondition": "Backend http://localhost:3000 đang chạy; DB đã seed 5 sản phẩm, 3 category, user test@eshop.com/Test1234! và admin@eshop.com/Admin123!.",
+      "testData": {},
+      "body": {},
+      "steps": "1. GET /api/products. 2. Kiểm tra JSON root là array.",
+      "expectedStatus": 200,
+      "expectedResponse": {
+        "length": "<number>"
+      },
+      "aiLabel": "INVALID",
+      "aiReason": "AI ban đầu kỳ vọng wrapper {products:[...}] theo REST convention — SAI với api_specification.md §3.1 (trả array). Đã sửa expectation thành root array.",
+      "isExtended": false,
+      "extendReason": "",
+      "severity": "",
+      "bugId": "",
+      "notes": "Human review: giữ nhãn INVALID để audit; expectation đã hiệu chỉnh."
+    },
+    {
+      "id": "PRODUCTS-TC-033",
+      "api": {
+        "slug": "products",
+        "name": "FR-05 Danh sách & tìm kiếm sản phẩm",
+        "pool": "A",
+        "method": "GET",
+        "path": "/api/products"
+      },
+      "name": "Extend: SQLi biến thể comment/kép nháy",
+      "technique": "Extend",
+      "category": "security",
+      "precondition": "Backend http://localhost:3000 đang chạy; DB đã seed 5 sản phẩm, 3 category, user test@eshop.com/Test1234! và admin@eshop.com/Admin123!.",
+      "testData": {
+        "search": "x' OR '1'='1' --"
+      },
+      "body": {},
+      "steps": "1. GET payload. 2. So sánh với full list.",
+      "expectedStatus": 200,
+      "expectedResponse": {
+        "length": "<number>"
+      },
+      "aiLabel": "VALID",
+      "aiReason": "Kỳ vọng SEC-05.",
+      "isExtended": true,
+      "extendReason": "AI chỉ sinh payload SQLi kinh điển ở case 23; không xét biến thể comment (--). Model có xu hướng lặp payload mẫu trong training data.",
+      "severity": "High",
+      "bugId": "",
+      "notes": ""
+    },
+    {
+      "id": "PRODUCTS-TC-034",
+      "api": {
+        "slug": "products",
+        "name": "FR-05 Danh sách & tìm kiếm sản phẩm",
+        "pool": "A",
+        "method": "GET",
+        "path": "/api/products"
+      },
+      "name": "Extend: payload SQLi đã URL-encode (request thực tế)",
+      "technique": "Extend",
+      "category": "security",
+      "precondition": "Backend http://localhost:3000 đang chạy; DB đã seed 5 sản phẩm, 3 category, user test@eshop.com/Test1234! và admin@eshop.com/Admin123!.",
+      "testData": {
+        "search": "%27%20OR%201%3D1"
+      },
+      "body": {},
+      "steps": "1. Gửi search đã encode (%27=%'). 2. Kiểm tra decoded payload không injection.",
+      "expectedStatus": 200,
+      "expectedResponse": {
+        "length": "<number>"
+      },
+      "aiLabel": "VALID",
+      "aiReason": "Kỳ vọng SEC-05.",
+      "isExtended": true,
+      "extendReason": "AI sinh payload thô, quên rằng Postman/HTTP encode query — không phản ánh request thực tế trên wire.",
+      "severity": "High",
+      "bugId": "",
+      "notes": "query ở đây là encoded literal; buildUrl sẽ encode lại '%' → '%25' — khi execute phải chỉnh raw URL nếu cần."
+    },
+    {
+      "id": "PRODUCTS-TC-035",
+      "api": {
+        "slug": "products",
+        "name": "FR-05 Danh sách & tìm kiếm sản phẩm",
+        "pool": "A",
+        "method": "GET",
+        "path": "/api/products"
+      },
+      "name": "Extend: ký tự null byte trong search không gây 500 HTML",
+      "technique": "Extend",
+      "category": "schema",
+      "precondition": "Backend http://localhost:3000 đang chạy; DB đã seed 5 sản phẩm, 3 category, user test@eshop.com/Test1234! và admin@eshop.com/Admin123!.",
+      "testData": {
+        "search": "iPhone\u0000"
+      },
+      "body": {},
+      "steps": "1. GET search chứa null byte. 2. Kiểm tra status JSON, không phải 500 HTML.",
+      "expectedStatus": 200,
+      "expectedResponse": {
+        "length": "<number>"
+      },
+      "aiLabel": "VALID",
+      "aiReason": "Kỳ vọng xử lý graceful.",
+      "isExtended": true,
+      "extendReason": "AI không xét ký tự điều khiển/null byte trong query param — thiên về payload chữ cái.",
+      "severity": "Low",
+      "bugId": "",
+      "notes": ""
+    },
+    {
+      "id": "PRODUCTS-TC-036",
+      "api": {
+        "slug": "products",
+        "name": "FR-05 Danh sách & tìm kiếm sản phẩm",
+        "pool": "A",
+        "method": "GET",
+        "path": "/api/products"
+      },
+      "name": "Extend: payload XSS thoát thẻ </script>",
+      "technique": "Extend",
+      "category": "security",
+      "precondition": "Backend http://localhost:3000 đang chạy; DB đã seed 5 sản phẩm, 3 category, user test@eshop.com/Test1234! và admin@eshop.com/Admin123!.",
+      "testData": {
+        "search": "</script><script>alert(document.cookie)</script>"
+      },
+      "body": {},
+      "steps": "1. GET payload. 2. Kiểm tra response không chứa script thô.",
+      "expectedStatus": 200,
+      "expectedResponse": {
+        "length": "<number>"
+      },
+      "aiLabel": "VALID",
+      "aiReason": "SEC-04.",
+      "isExtended": true,
+      "extendReason": "AI chỉ test 1 payload XSS đơn; không xét payload thoát thẻ (context breakout) — thường là điểm blind spot.",
+      "severity": "Medium",
+      "bugId": "",
+      "notes": ""
+    },
+    {
+      "id": "PRODUCTS-TC-037",
+      "api": {
+        "slug": "products",
+        "name": "FR-05 Danh sách & tìm kiếm sản phẩm",
+        "pool": "A",
+        "method": "GET",
+        "path": "/api/products"
+      },
+      "name": "Extend: query cực dài 1000 ký tự vẫn trả JSON",
+      "technique": "Extend",
+      "category": "schema",
+      "precondition": "Backend http://localhost:3000 đang chạy; DB đã seed 5 sản phẩm, 3 category, user test@eshop.com/Test1234! và admin@eshop.com/Admin123!.",
+      "testData": {
+        "search": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "body": {},
+      "steps": "1. GET search 1000 ký tự. 2. Kiểm tra không timeout/500.",
+      "expectedStatus": 200,
+      "expectedResponse": {
+        "length": "<number>"
+      },
+      "aiLabel": "VALID",
+      "aiReason": "Kỳ vọng không lỗi.",
+      "isExtended": true,
+      "extendReason": "AI không xét giới hạn độ dài query thực tế dù spec im lặng; đây là rủi ro DoS nhẹ.",
+      "severity": "Low",
+      "bugId": "",
+      "notes": "Giới hạn thực tế không có trong spec → kỳ vọng mang tính best-practice."
+    },
+    {
+      "id": "PRODUCTS-TC-038",
+      "api": {
+        "slug": "products",
+        "name": "FR-05 Danh sách & tìm kiếm sản phẩm",
+        "pool": "A",
+        "method": "GET",
+        "path": "/api/products"
+      },
+      "name": "Extend: consistency — kết quả search là subset của full list",
+      "technique": "Extend",
+      "category": "functional",
+      "precondition": "Backend http://localhost:3000 đang chạy; DB đã seed 5 sản phẩm, 3 category, user test@eshop.com/Test1234! và admin@eshop.com/Admin123!.",
+      "testData": {
+        "search": "Pro"
+      },
+      "body": {},
+      "steps": "1. GET full list lưu ids. 2. GET search=Pro. 3. Mọi id trong kết quả phải thuộc full list.",
+      "expectedStatus": 200,
+      "expectedResponse": {
+        "length": "<number>"
+      },
+      "aiLabel": "VALID",
+      "aiReason": "Kỳ vọng consistency.",
+      "isExtended": true,
+      "extendReason": "AI sinh case độc lập, không nghĩ đến cross-response invariant giữa hai lần gọi cùng API.",
+      "severity": "",
+      "bugId": "",
+      "notes": "Nếu injection trả rows lạ → case này cũng FAIL."
+    },
+    {
+      "id": "ORDERS-TC-001",
+      "api": {
+        "slug": "orders",
+        "name": "FR-10 Trạng thái đơn hàng",
+        "pool": "B",
+        "method": "PUT",
+        "path": "/api/orders/1/cancel"
+      },
+      "name": "T2: User hủy đơn pending → canceled",
+      "technique": "Happy path",
+      "category": "state",
+      "precondition": "Backend http://localhost:3000 đang chạy; DB đã seed 5 sản phẩm, 3 category, user test@eshop.com/Test1234! và admin@eshop.com/Admin123!. Có user token hợp lệ (đăng nhập test@eshop.com/Test1234!). Đơn id=1 đang ở trạng thái 'pending' (tạo bằng POST /api/checkout; chuyển trạng thái bằng PUT /api/admin/orders/1/status).",
+      "testData": {
+        "id": 1
+      },
+      "body": {},
+      "steps": "1. PUT /api/orders/1/cancel với user token.",
+      "expectedStatus": 200,
+      "expectedResponse": {
+        "message": "<string>"
+      },
+      "aiLabel": "VALID",
+      "aiReason": "FR-10 T2 hợp lệ.",
+      "isExtended": false,
+      "extendReason": "",
+      "severity": "",
+      "bugId": "",
+      "notes": "Sau đó GET /api/orders/1 phải thấy status=canceled.",
+      "authBearer": true
+    },
+    {
+      "id": "ORDERS-TC-002",
+      "api": {
+        "slug": "orders",
+        "name": "FR-10 Trạng thái đơn hàng",
+        "pool": "B",
+        "method": "PUT",
+        "path": "/api/admin/orders/1/status"
+      },
+      "name": "T1: Admin xác nhận đơn pending → confirmed",
+      "technique": "Happy path",
+      "category": "state",
+      "precondition": "Backend http://localhost:3000 đang chạy; DB đã seed 5 sản phẩm, 3 category, user test@eshop.com/Test1234! và admin@eshop.com/Admin123!. Có admin token hợp lệ (đăng nhập admin@eshop.com/Admin123!). Đơn id=1 đang ở trạng thái 'pending' (tạo bằng POST /api/checkout; chuyển trạng thái bằng PUT /api/admin/orders/1/status).",
+      "testData": {
+        "id": 1,
+        "status": "confirmed"
+      },
+      "body": {
+        "status": "confirmed"
+      },
+      "steps": "1. PUT /api/admin/orders/1/status body {status:'confirmed'} với admin token.",
+      "expectedStatus": 200,
+      "expectedResponse": {
+        "message": "<string>"
+      },
+      "aiLabel": "VALID",
+      "aiReason": "FR-10 T1 hợp lệ.",
+      "isExtended": false,
+      "extendReason": "",
+      "severity": "",
+      "bugId": "",
+      "notes": "",
+      "authBearer": true
+    },
+    {
+      "id": "ORDERS-TC-003",
+      "api": {
+        "slug": "orders",
+        "name": "FR-10 Trạng thái đơn hàng",
+        "pool": "B",
+        "method": "PUT",
+        "path": "/api/orders/1/cancel"
+      },
+      "name": "T4: User hủy đơn confirmed → canceled",
+      "technique": "Happy path",
+      "category": "state",
+      "precondition": "Backend http://localhost:3000 đang chạy; DB đã seed 5 sản phẩm, 3 category, user test@eshop.com/Test1234! và admin@eshop.com/Admin123!. Có user token hợp lệ (đăng nhập test@eshop.com/Test1234!). Đơn id=1 đang ở trạng thái 'confirmed' (tạo bằng POST /api/checkout; chuyển trạng thái bằng PUT /api/admin/orders/1/status).",
+      "testData": {
+        "id": 1
+      },
+      "body": {},
+      "steps": "1. PUT /api/orders/1/cancel.",
+      "expectedStatus": 200,
+      "expectedResponse": {
+        "message": "<string>"
+      },
+      "aiLabel": "VALID",
+      "aiReason": "FR-10 T4 hợp lệ.",
+      "isExtended": false,
+      "extendReason": "",
+      "severity": "",
+      "bugId": "",
+      "notes": "",
+      "authBearer": true
+    },
+    {
+      "id": "ORDERS-TC-004",
+      "api": {
+        "slug": "orders",
+        "name": "FR-10 Trạng thái đơn hàng",
+        "pool": "B",
+        "method": "PUT",
+        "path": "/api/admin/orders/1/status"
+      },
+      "name": "EP: status='confirmed' từ pending",
+      "technique": "EP",
+      "category": "state",
+      "precondition": "Backend http://localhost:3000 đang chạy; DB đã seed 5 sản phẩm, 3 category, user test@eshop.com/Test1234! và admin@eshop.com/Admin123!. Có admin token hợp lệ (đăng nhập admin@eshop.com/Admin123!). Đơn id=1 đang ở trạng thái 'pending' (tạo bằng POST /api/checkout; chuyển trạng thái bằng PUT /api/admin/orders/1/status).",
+      "testData": {
+        "status": "confirmed"
+      },
+      "body": {
+        "status": "confirmed"
+      },
+      "steps": "1. PUT /api/admin/orders/1/status.",
+      "expectedStatus": 200,
+      "expectedResponse": {
+        "message": "<string>"
+      },
+      "aiLabel": "VALID",
+      "aiReason": "Lớp enum hợp lệ.",
+      "isExtended": false,
+      "extendReason": "",
+      "severity": "",
+      "bugId": "",
+      "notes": "",
+      "authBearer": true
+    },
+    {
+      "id": "ORDERS-TC-005",
+      "api": {
+        "slug": "orders",
+        "name": "FR-10 Trạng thái đơn hàng",
+        "pool": "B",
+        "method": "PUT",
+        "path": "/api/admin/orders/1/status"
+      },
+      "name": "EP: status='shipping' từ confirmed",
+      "technique": "EP",
+      "category": "state",
+      "precondition": "Backend http://localhost:3000 đang chạy; DB đã seed 5 sản phẩm, 3 category, user test@eshop.com/Test1234! và admin@eshop.com/Admin123!. Có admin token hợp lệ (đăng nhập admin@eshop.com/Admin123!). Đơn id=1 đang ở trạng thái 'confirmed' (tạo bằng POST /api/checkout; chuyển trạng thái bằng PUT /api/admin/orders/1/status).",
+      "testData": {
+        "status": "shipping"
+      },
+      "body": {
+        "status": "shipping"
+      },
+      "steps": "1. PUT /api/admin/orders/1/status.",
+      "expectedStatus": 200,
+      "expectedResponse": {
+        "message": "<string>"
+      },
+      "aiLabel": "VALID",
+      "aiReason": "Lớp enum hợp lệ.",
+      "isExtended": false,
+      "extendReason": "",
+      "severity": "",
+      "bugId": "",
+      "notes": "",
+      "authBearer": true
+    },
+    {
+      "id": "ORDERS-TC-006",
+      "api": {
+        "slug": "orders",
+        "name": "FR-10 Trạng thái đơn hàng",
+        "pool": "B",
+        "method": "PUT",
+        "path": "/api/admin/orders/1/status"
+      },
+      "name": "EP: status='delivered' từ shipping",
+      "technique": "EP",
+      "category": "state",
+      "precondition": "Backend http://localhost:3000 đang chạy; DB đã seed 5 sản phẩm, 3 category, user test@eshop.com/Test1234! và admin@eshop.com/Admin123!. Có admin token hợp lệ (đăng nhập admin@eshop.com/Admin123!). Đơn id=1 đang ở trạng thái 'shipping' (tạo bằng POST /api/checkout; chuyển trạng thái bằng PUT /api/admin/orders/1/status).",
+      "testData": {
+        "status": "delivered"
+      },
+      "body": {
+        "status": "delivered"
+      },
+      "steps": "1. PUT /api/admin/orders/1/status.",
+      "expectedStatus": 200,
+      "expectedResponse": {
+        "message": "<string>"
+      },
+      "aiLabel": "VALID",
+      "aiReason": "Lớp enum hợp lệ, final state.",
+      "isExtended": false,
+      "extendReason": "",
+      "severity": "",
+      "bugId": "",
+      "notes": "",
+      "authBearer": true
+    },
+    {
+      "id": "ORDERS-TC-007",
+      "api": {
+        "slug": "orders",
+        "name": "FR-10 Trạng thái đơn hàng",
+        "pool": "B",
+        "method": "PUT",
+        "path": "/api/admin/orders/1/status"
+      },
+      "name": "EP: status='canceled' từ pending (admin)",
+      "technique": "EP",
+      "category": "state",
+      "precondition": "Backend http://localhost:3000 đang chạy; DB đã seed 5 sản phẩm, 3 category, user test@eshop.com/Test1234! và admin@eshop.com/Admin123!. Có admin token hợp lệ (đăng nhập admin@eshop.com/Admin123!). Đơn id=1 đang ở trạng thái 'pending' (tạo bằng POST /api/checkout; chuyển trạng thái bằng PUT /api/admin/orders/1/status).",
+      "testData": {
+        "status": "canceled"
+      },
+      "body": {
+        "status": "canceled"
+      },
+      "steps": "1. PUT /api/admin/orders/1/status.",
+      "expectedStatus": 200,
+      "expectedResponse": {
+        "message": "<string>"
+      },
+      "aiLabel": "VALID",
+      "aiReason": "FR-10 'User/Admin hủy'.",
+      "isExtended": false,
+      "extendReason": "",
+      "severity": "",
+      "bugId": "",
+      "notes": "",
+      "authBearer": true
+    },
+    {
+      "id": "ORDERS-TC-008",
+      "api": {
+        "slug": "orders",
+        "name": "FR-10 Trạng thái đơn hàng",
+        "pool": "B",
+        "method": "PUT",
+        "path": "/api/admin/orders/1/status"
+      },
+      "name": "EP: status='shipped' không thuộc enum",
+      "technique": "EP",
+      "category": "functional",
+      "precondition": "Backend http://localhost:3000 đang chạy; DB đã seed 5 sản phẩm, 3 category, user test@eshop.com/Test1234! và admin@eshop.com/Admin123!. Có admin token hợp lệ (đăng nhập admin@eshop.com/Admin123!). Đơn id=1 đang ở trạng thái 'pending' (tạo bằng POST /api/checkout; chuyển trạng thái bằng PUT /api/admin/orders/1/status).",
+      "testData": {
+        "status": "shipped"
+      },
+      "body": {
+        "status": "shipped"
+      },
+      "steps": "1. PUT /api/admin/orders/1/status.",
+      "expectedStatus": 400,
+      "expectedResponse": {
+        "error": "<string>"
+      },
+      "aiLabel": "VALID",
+      "aiReason": "Lớp không hợp lệ: giá trị ngoài 5 enum.",
+      "isExtended": false,
+      "extendReason": "",
+      "severity": "",
+      "bugId": "",
+      "notes": "",
+      "authBearer": true
+    },
+    {
+      "id": "ORDERS-TC-009",
+      "api": {
+        "slug": "orders",
+        "name": "FR-10 Trạng thái đơn hàng",
+        "pool": "B",
+        "method": "PUT",
+        "path": "/api/admin/orders/1/status"
+      },
+      "name": "EP: status='PENDING' sai case",
+      "technique": "EP",
+      "category": "functional",
+      "precondition": "Backend http://localhost:3000 đang chạy; DB đã seed 5 sản phẩm, 3 category, user test@eshop.com/Test1234! và admin@eshop.com/Admin123!. Có admin token hợp lệ (đăng nhập admin@eshop.com/Admin123!). Đơn id=1 đang ở trạng thái 'pending' (tạo bằng POST /api/checkout; chuyển trạng thái bằng PUT /api/admin/orders/1/status).",
+      "testData": {
+        "status": "PENDING"
+      },
+      "body": {
+        "status": "PENDING"
+      },
+      "steps": "1. PUT /api/admin/orders/1/status.",
+      "expectedStatus": 400,
+      "expectedResponse": {
+        "error": "<string>"
+      },
+      "aiLabel": "VALID",
+      "aiReason": "Enum phân biệt case.",
+      "isExtended": false,
+      "extendReason": "",
+      "severity": "",
+      "bugId": "",
+      "notes": "",
+      "authBearer": true
+    },
+    {
+      "id": "ORDERS-TC-010",
+      "api": {
+        "slug": "orders",
+        "name": "FR-10 Trạng thái đơn hàng",
+        "pool": "B",
+        "method": "PUT",
+        "path": "/api/admin/orders/1/status"
+      },
+      "name": "EP: status=null",
+      "technique": "EP",
+      "category": "functional",
+      "precondition": "Backend http://localhost:3000 đang chạy; DB đã seed 5 sản phẩm, 3 category, user test@eshop.com/Test1234! và admin@eshop.com/Admin123!. Có admin token hợp lệ (đăng nhập admin@eshop.com/Admin123!). Đơn id=1 đang ở trạng thái 'pending' (tạo bằng POST /api/checkout; chuyển trạng thái bằng PUT /api/admin/orders/1/status).",
+      "testData": {
+        "status": null
+      },
+      "body": {
+        "status": null
+      },
+      "steps": "1. PUT /api/admin/orders/1/status với status=null.",
+      "expectedStatus": 400,
+      "expectedResponse": {
+        "error": "<string>"
+      },
+      "aiLabel": "VALID",
+      "aiReason": "Lớp null.",
+      "isExtended": false,
+      "extendReason": "",
+      "severity": "",
+      "bugId": "",
+      "notes": "",
+      "authBearer": true
+    },
+    {
+      "id": "ORDERS-TC-011",
+      "api": {
+        "slug": "orders",
+        "name": "FR-10 Trạng thái đơn hàng",
+        "pool": "B",
+        "method": "PUT",
+        "path": "/api/admin/orders/1/status"
+      },
+      "name": "EP: status='' rỗng",
+      "technique": "EP",
+      "category": "functional",
+      "precondition": "Backend http://localhost:3000 đang chạy; DB đã seed 5 sản phẩm, 3 category, user test@eshop.com/Test1234! và admin@eshop.com/Admin123!. Có admin token hợp lệ (đăng nhập admin@eshop.com/Admin123!). Đơn id=1 đang ở trạng thái 'pending' (tạo bằng POST /api/checkout; chuyển trạng thái bằng PUT /api/admin/orders/1/status).",
+      "testData": {
+        "status": ""
+      },
+      "body": {
+        "status": ""
+      },
+      "steps": "1. PUT /api/admin/orders/1/status.",
+      "expectedStatus": 400,
+      "expectedResponse": {
+        "error": "<string>"
+      },
+      "aiLabel": "VALID",
+      "aiReason": "Lớp chuỗi rỗng.",
+      "isExtended": false,
+      "extendReason": "",
+      "severity": "",
+      "bugId": "",
+      "notes": "",
+      "authBearer": true
+    },
+    {
+      "id": "ORDERS-TC-012",
+      "api": {
+        "slug": "orders",
+        "name": "FR-10 Trạng thái đơn hàng",
+        "pool": "B",
+        "method": "PUT",
+        "path": "/api/orders/abc/cancel"
+      },
+      "name": "EP: path id='abc' không numeric",
+      "technique": "EP",
+      "category": "functional",
+      "precondition": "Backend http://localhost:3000 đang chạy; DB đã seed 5 sản phẩm, 3 category, user test@eshop.com/Test1234! và admin@eshop.com/Admin123!. Có user token hợp lệ (đăng nhập test@eshop.com/Test1234!).",
+      "testData": {
+        "id": "abc"
+      },
+      "body": {},
+      "steps": "1. PUT /api/orders/abc/cancel.",
+      "expectedStatus": 404,
+      "expectedResponse": {
+        "error": "<string>"
+      },
+      "aiLabel": "VALID",
+      "aiReason": "Lớp id không hợp lệ; kỳ vọng không tìm thấy đơn.",
+      "isExtended": false,
+      "extendReason": "",
+      "severity": "",
+      "bugId": "",
+      "notes": "",
+      "authBearer": true
+    },
+    {
+      "id": "ORDERS-TC-013",
+      "api": {
+        "slug": "orders",
+        "name": "FR-10 Trạng thái đơn hàng",
+        "pool": "B",
+        "method": "PUT",
+        "path": "/api/orders/0/cancel"
+      },
+      "name": "BVA: id=0",
+      "technique": "BVA",
+      "category": "functional",
+      "precondition": "Backend http://localhost:3000 đang chạy; DB đã seed 5 sản phẩm, 3 category, user test@eshop.com/Test1234! và admin@eshop.com/Admin123!. Có user token hợp lệ (đăng nhập test@eshop.com/Test1234!).",
+      "testData": {
+        "id": 0
+      },
+      "body": {},
+      "steps": "1. PUT /api/orders/0/cancel.",
+      "expectedStatus": 404,
+      "expectedResponse": {
+        "error": "<string>"
+      },
+      "aiLabel": "VALID",
+      "aiReason": "Biên min-1 của id.",
+      "isExtended": false,
+      "extendReason": "",
+      "severity": "",
+      "bugId": "",
+      "notes": "",
+      "authBearer": true
+    },
+    {
+      "id": "ORDERS-TC-014",
+      "api": {
+        "slug": "orders",
+        "name": "FR-10 Trạng thái đơn hàng",
+        "pool": "B",
+        "method": "PUT",
+        "path": "/api/orders/-1/cancel"
+      },
+      "name": "BVA: id=-1",
+      "technique": "BVA",
+      "category": "functional",
+      "precondition": "Backend http://localhost:3000 đang chạy; DB đã seed 5 sản phẩm, 3 category, user test@eshop.com/Test1234! và admin@eshop.com/Admin123!. Có user token hợp lệ (đăng nhập test@eshop.com/Test1234!).",
+      "testData": {
+        "id": -1
+      },
+      "body": {},
+      "steps": "1. PUT /api/orders/-1/cancel.",
+      "expectedStatus": 404,
+      "expectedResponse": {
+        "error": "<string>"
+      },
+      "aiLabel": "VALID",
+      "aiReason": "Biên âm.",
+      "isExtended": false,
+      "extendReason": "",
+      "severity": "",
+      "bugId": "",
+      "notes": "",
+      "authBearer": true
+    },
+    {
+      "id": "ORDERS-TC-015",
+      "api": {
+        "slug": "orders",
+        "name": "FR-10 Trạng thái đơn hàng",
+        "pool": "B",
+        "method": "PUT",
+        "path": "/api/orders/999999/cancel"
+      },
+      "name": "BVA: id=999999 không tồn tại",
+      "technique": "BVA",
+      "category": "functional",
+      "precondition": "Backend http://localhost:3000 đang chạy; DB đã seed 5 sản phẩm, 3 category, user test@eshop.com/Test1234! và admin@eshop.com/Admin123!. Có user token hợp lệ (đăng nhập test@eshop.com/Test1234!).",
+      "testData": {
+        "id": 999999
+      },
+      "body": {},
+      "steps": "1. PUT /api/orders/999999/cancel.",
+      "expectedStatus": 404,
+      "expectedResponse": {
+        "error": "<string>"
+      },
+      "aiLabel": "VALID",
+      "aiReason": "Biên trên: id vượt quá số đơn.",
+      "isExtended": false,
+      "extendReason": "",
+      "severity": "",
+      "bugId": "",
+      "notes": "",
+      "authBearer": true
+    },
+    {
+      "id": "ORDERS-TC-016",
+      "api": {
+        "slug": "orders",
+        "name": "FR-10 Trạng thái đơn hàng",
+        "pool": "B",
+        "method": "PUT",
+        "path": "/api/orders/1%20OR%201%3D1/cancel"
+      },
+      "name": "BVA: id chứa payload SQLi '1 OR 1=1'",
+      "technique": "BVA",
+      "category": "security",
+      "precondition": "Backend http://localhost:3000 đang chạy; DB đã seed 5 sản phẩm, 3 category, user test@eshop.com/Test1234! và admin@eshop.com/Admin123!. Có user token hợp lệ (đăng nhập test@eshop.com/Test1234!).",
+      "testData": {
+        "id": "1 OR 1=1"
+      },
+      "body": {},
+      "steps": "1. PUT /api/orders/1%20OR%201%3D1/cancel.",
+      "expectedStatus": 404,
+      "expectedResponse": {
+        "error": "<string>"
+      },
+      "aiLabel": "VALID",
+      "aiReason": "SEC-05: path param parameterized; không hủy nhầm đơn.",
+      "isExtended": false,
+      "extendReason": "",
+      "severity": "High",
+      "bugId": "",
+      "notes": "",
+      "authBearer": true
+    },
+    {
+      "id": "ORDERS-TC-017",
+      "api": {
+        "slug": "orders",
+        "name": "FR-10 Trạng thái đơn hàng",
+        "pool": "B",
+        "method": "PUT",
+        "path": "/api/orders/9223372036854775808/cancel"
+      },
+      "name": "BVA: id số rất lớn 9223372036854775808",
+      "technique": "BVA",
+      "category": "functional",
+      "precondition": "Backend http://localhost:3000 đang chạy; DB đã seed 5 sản phẩm, 3 category, user test@eshop.com/Test1234! và admin@eshop.com/Admin123!. Có user token hợp lệ (đăng nhập test@eshop.com/Test1234!).",
+      "testData": {
+        "id": 9223372036854775808
+      },
+      "body": {},
+      "steps": "1. PUT /api/orders/9223372036854775808/cancel.",
+      "expectedStatus": 404,
+      "expectedResponse": {
+        "error": "<string>"
+      },
+      "aiLabel": "VALID",
+      "aiReason": "Biên overflow integer; kỳ vọng 404 không 500.",
+      "isExtended": false,
+      "extendReason": "",
+      "severity": "",
+      "bugId": "",
+      "notes": "",
+      "authBearer": true
+    },
+    {
+      "id": "ORDERS-TC-018",
+      "api": {
+        "slug": "orders",
+        "name": "FR-10 Trạng thái đơn hàng",
+        "pool": "B",
+        "method": "PUT",
+        "path": "/api/admin/orders/1/status"
+      },
+      "name": "T5: shipping → delivered (admin) hợp lệ",
+      "technique": "State Transition",
+      "category": "state",
+      "precondition": "Backend http://localhost:3000 đang chạy; DB đã seed 5 sản phẩm, 3 category, user test@eshop.com/Test1234! và admin@eshop.com/Admin123!. Có admin token hợp lệ (đăng nhập admin@eshop.com/Admin123!). Đơn id=1 đang ở trạng thái 'shipping' (tạo bằng POST /api/checkout; chuyển trạng thái bằng PUT /api/admin/orders/1/status).",
+      "testData": {
+        "status": "delivered"
+      },
+      "body": {
+        "status": "delivered"
+      },
+      "steps": "1. PUT /api/admin/orders/1/status.",
+      "expectedStatus": 200,
+      "expectedResponse": {
+        "message": "<string>"
+      },
+      "aiLabel": "VALID",
+      "aiReason": "FR-10 T5.",
+      "isExtended": false,
+      "extendReason": "",
+      "severity": "",
+      "bugId": "",
+      "notes": "",
+      "authBearer": true
+    },
+    {
+      "id": "ORDERS-TC-019",
+      "api": {
+        "slug": "orders",
+        "name": "FR-10 Trạng thái đơn hàng",
+        "pool": "B",
+        "method": "PUT",
+        "path": "/api/orders/1/cancel"
+      },
+      "name": "T6: User tự hủy khi shipping → 400",
+      "technique": "State Transition",
+      "category": "state",
+      "precondition": "Backend http://localhost:3000 đang chạy; DB đã seed 5 sản phẩm, 3 category, user test@eshop.com/Test1234! và admin@eshop.com/Admin123!. Có user token hợp lệ (đăng nhập test@eshop.com/Test1234!). Đơn id=1 đang ở trạng thái 'shipping' (tạo bằng POST /api/checkout; chuyển trạng thái bằng PUT /api/admin/orders/1/status).",
+      "testData": {
+        "id": 1
+      },
+      "body": {},
+      "steps": "1. PUT /api/orders/1/cancel với user token.",
+      "expectedStatus": 400,
+      "expectedResponse": {
+        "error": "<string>"
+      },
+      "aiLabel": "VALID",
+      "aiReason": "FR-10: khi shipping user KHÔNG được tự hủy (cũng FR-20).",
+      "isExtended": false,
+      "extendReason": "",
+      "severity": "High",
+      "bugId": "",
+      "notes": "Implementation server.js:329 chỉ chặn delivered/canceled → dự kiến FAIL + bug.",
+      "authBearer": true
+    },
+    {
+      "id": "ORDERS-TC-020",
+      "api": {
+        "slug": "orders",
+        "name": "FR-10 Trạng thái đơn hàng",
+        "pool": "B",
+        "method": "PUT",
+        "path": "/api/admin/orders/1/status"
+      },
+      "name": "T7: Admin hủy khi shipping → 200",
+      "technique": "State Transition",
+      "category": "state",
+      "precondition": "Backend http://localhost:3000 đang chạy; DB đã seed 5 sản phẩm, 3 category, user test@eshop.com/Test1234! và admin@eshop.com/Admin123!. Có admin token hợp lệ (đăng nhập admin@eshop.com/Admin123!). Đơn id=1 đang ở trạng thái 'shipping' (tạo bằng POST /api/checkout; chuyển trạng thái bằng PUT /api/admin/orders/1/status).",
+      "testData": {
+        "status": "canceled"
+      },
+      "body": {
+        "status": "canceled"
+      },
+      "steps": "1. PUT /api/admin/orders/1/status với status=canceled.",
+      "expectedStatus": 200,
+      "expectedResponse": {
+        "message": "<string>"
+      },
+      "aiLabel": "VALID",
+      "aiReason": "FR-10 T7: admin được phép hủy ở shipping.",
+      "isExtended": false,
+      "extendReason": "",
+      "severity": "",
+      "bugId": "",
+      "notes": "",
+      "authBearer": true
+    },
+    {
+      "id": "ORDERS-TC-021",
+      "api": {
+        "slug": "orders",
+        "name": "FR-10 Trạng thái đơn hàng",
+        "pool": "B",
+        "method": "PUT",
+        "path": "/api/orders/1/cancel"
+      },
+      "name": "T8: delivered là final state → user cancel 400",
+      "technique": "State Transition",
+      "category": "state",
+      "precondition": "Backend http://localhost:3000 đang chạy; DB đã seed 5 sản phẩm, 3 category, user test@eshop.com/Test1234! và admin@eshop.com/Admin123!. Có user token hợp lệ (đăng nhập test@eshop.com/Test1234!). Đơn id=1 đang ở trạng thái 'delivered' (tạo bằng POST /api/checkout; chuyển trạng thái bằng PUT /api/admin/orders/1/status).",
+      "testData": {
+        "id": 1
+      },
+      "body": {},
+      "steps": "1. PUT /api/orders/1/cancel.",
+      "expectedStatus": 400,
+      "expectedResponse": {
+        "error": "<string>"
+      },
+      "aiLabel": "VALID",
+      "aiReason": "FR-10 final state.",
+      "isExtended": false,
+      "extendReason": "",
+      "severity": "",
+      "bugId": "",
+      "notes": "",
+      "authBearer": true
+    },
+    {
+      "id": "ORDERS-TC-022",
+      "api": {
+        "slug": "orders",
+        "name": "FR-10 Trạng thái đơn hàng",
+        "pool": "B",
+        "method": "PUT",
+        "path": "/api/admin/orders/1/status"
+      },
+      "name": "T9: canceled là final state → admin không chuyển sang delivered",
+      "technique": "State Transition",
+      "category": "state",
+      "precondition": "Backend http://localhost:3000 đang chạy; DB đã seed 5 sản phẩm, 3 category, user test@eshop.com/Test1234! và admin@eshop.com/Admin123!. Có admin token hợp lệ (đăng nhập admin@eshop.com/Admin123!). Đơn id=1 đang ở trạng thái 'canceled' (tạo bằng POST /api/checkout; chuyển trạng thái bằng PUT /api/admin/orders/1/status).",
+      "testData": {
+        "status": "delivered"
+      },
+      "body": {
+        "status": "delivered"
+      },
+      "steps": "1. PUT /api/admin/orders/1/status.",
+      "expectedStatus": 400,
+      "expectedResponse": {
+        "error": "<string>"
+      },
+      "aiLabel": "VALID",
+      "aiReason": "FR-10 final state: canceled không chuyển đi đâu.",
+      "isExtended": false,
+      "extendReason": "",
+      "severity": "High",
+      "bugId": "",
+      "notes": "Implementation server.js:550-551 cho phép canceled→delivered → dự kiến FAIL + bug.",
+      "authBearer": true
+    },
+    {
+      "id": "ORDERS-TC-023",
+      "api": {
+        "slug": "orders",
+        "name": "FR-10 Trạng thái đơn hàng",
+        "pool": "B",
+        "method": "PUT",
+        "path": "/api/admin/orders/1/status"
+      },
+      "name": "T10: pending → shipping (nhảy level) → 400",
+      "technique": "State Transition",
+      "category": "state",
+      "precondition": "Backend http://localhost:3000 đang chạy; DB đã seed 5 sản phẩm, 3 category, user test@eshop.com/Test1234! và admin@eshop.com/Admin123!. Có admin token hợp lệ (đăng nhập admin@eshop.com/Admin123!). Đơn id=1 đang ở trạng thái 'pending' (tạo bằng POST /api/checkout; chuyển trạng thái bằng PUT /api/admin/orders/1/status).",
+      "testData": {
+        "status": "shipping"
+      },
+      "body": {
+        "status": "shipping"
+      },
+      "steps": "1. PUT /api/admin/orders/1/status.",
+      "expectedStatus": 400,
+      "expectedResponse": {
+        "error": "<string>"
+      },
+      "aiLabel": "VALID",
+      "aiReason": "FR-10: phải qua confirmed.",
+      "isExtended": false,
+      "extendReason": "",
+      "severity": "",
+      "bugId": "",
+      "notes": "",
+      "authBearer": true
+    },
+    {
+      "id": "ORDERS-TC-024",
+      "api": {
+        "slug": "orders",
+        "name": "FR-10 Trạng thái đơn hàng",
+        "pool": "B",
+        "method": "PUT",
+        "path": "/api/orders/1/cancel"
+      },
+      "name": "SEC-02: cancel thiếu token → 401",
+      "technique": "Security",
+      "category": "security",
+      "precondition": "Backend http://localhost:3000 đang chạy; DB đã seed 5 sản phẩm, 3 category, user test@eshop.com/Test1234! và admin@eshop.com/Admin123!. Có user token hợp lệ (đăng nhập test@eshop.com/Test1234!). Đơn id=1 đang ở trạng thái 'pending' (tạo bằng POST /api/checkout; chuyển trạng thái bằng PUT /api/admin/orders/1/status).",
+      "testData": {
+        "id": 1
+      },
+      "body": {},
+      "steps": "1. PUT /api/orders/1/cancel KHÔNG gửi Authorization.",
+      "expectedStatus": 401,
+      "expectedResponse": {
+        "error": "<string>"
+      },
+      "aiLabel": "VALID",
+      "aiReason": "SEC-02.",
+      "isExtended": false,
+      "extendReason": "",
+      "severity": "",
+      "bugId": "",
+      "notes": "",
+      "authBearer": true
+    },
+    {
+      "id": "ORDERS-TC-025",
+      "api": {
+        "slug": "orders",
+        "name": "FR-10 Trạng thái đơn hàng",
+        "pool": "B",
+        "method": "PUT",
+        "path": "/api/admin/orders/1/status"
+      },
+      "name": "SEC-02: admin status thiếu token → 401",
+      "technique": "Security",
+      "category": "security",
+      "precondition": "Backend http://localhost:3000 đang chạy; DB đã seed 5 sản phẩm, 3 category, user test@eshop.com/Test1234! và admin@eshop.com/Admin123!. Có admin token hợp lệ (đăng nhập admin@eshop.com/Admin123!). Đơn id=1 đang ở trạng thái 'pending' (tạo bằng POST /api/checkout; chuyển trạng thái bằng PUT /api/admin/orders/1/status).",
+      "testData": {
+        "status": "confirmed"
+      },
+      "body": {
+        "status": "confirmed"
+      },
+      "steps": "1. PUT /api/admin/orders/1/status KHÔNG gửi token.",
+      "expectedStatus": 401,
+      "expectedResponse": {
+        "error": "<string>"
+      },
+      "aiLabel": "VALID",
+      "aiReason": "SEC-02.",
+      "isExtended": false,
+      "extendReason": "",
+      "severity": "",
+      "bugId": "",
+      "notes": "",
+      "authBearer": true
+    },
+    {
+      "id": "ORDERS-TC-026",
+      "api": {
+        "slug": "orders",
+        "name": "FR-10 Trạng thái đơn hàng",
+        "pool": "B",
+        "method": "PUT",
+        "path": "/api/orders/1/cancel"
+      },
+      "name": "SEC-02: token jwt sai → 403",
+      "technique": "Security",
+      "category": "security",
+      "precondition": "Backend http://localhost:3000 đang chạy; DB đã seed 5 sản phẩm, 3 category, user test@eshop.com/Test1234! và admin@eshop.com/Admin123!. Có user token hợp lệ (đăng nhập test@eshop.com/Test1234!). Đơn id=1 đang ở trạng thái 'pending' (tạo bằng POST /api/checkout; chuyển trạng thái bằng PUT /api/admin/orders/1/status).",
+      "testData": {
+        "id": 1
+      },
+      "body": {},
+      "steps": "1. PUT /api/orders/1/cancel với Authorization: Bearer invalid.token.here.",
+      "expectedStatus": 403,
+      "expectedResponse": {
+        "error": "<string>"
+      },
+      "aiLabel": "VALID",
+      "aiReason": "SEC-02.",
+      "isExtended": false,
+      "extendReason": "",
+      "severity": "",
+      "bugId": "",
+      "notes": "",
+      "authBearer": true
+    },
+    {
+      "id": "ORDERS-TC-027",
+      "api": {
+        "slug": "orders",
+        "name": "FR-10 Trạng thái đơn hàng",
+        "pool": "B",
+        "method": "PUT",
+        "path": "/api/admin/orders/1/status"
+      },
+      "name": "SEC-03: user token gọi admin status → 403",
+      "technique": "Security",
+      "category": "security",
+      "precondition": "Backend http://localhost:3000 đang chạy; DB đã seed 5 sản phẩm, 3 category, user test@eshop.com/Test1234! và admin@eshop.com/Admin123!. Có user token hợp lệ (đăng nhập test@eshop.com/Test1234!).",
+      "testData": {
+        "status": "confirmed"
+      },
+      "body": {
+        "status": "confirmed"
+      },
+      "steps": "1. PUT /api/admin/orders/1/status với user token (không phải admin).",
+      "expectedStatus": 403,
+      "expectedResponse": {
+        "error": "<string>"
+      },
+      "aiLabel": "VALID",
+      "aiReason": "SEC-03: phải kiểm tra role='admin'.",
+      "isExtended": false,
+      "extendReason": "",
+      "severity": "High",
+      "bugId": "",
+      "notes": "Implementation server.js:525 chỉ authenticateToken → dự kiến FAIL + bug.",
+      "authBearer": true
+    },
+    {
+      "id": "ORDERS-TC-028",
+      "api": {
+        "slug": "orders",
+        "name": "FR-10 Trạng thái đơn hàng",
+        "pool": "B",
+        "method": "PUT",
+        "path": "/api/orders/2/cancel"
+      },
+      "name": "IDOR: user A hủy đơn của user B → 404",
+      "technique": "Security",
+      "category": "security",
+      "precondition": "Backend http://localhost:3000 đang chạy; DB đã seed 5 sản phẩm, 3 category, user test@eshop.com/Test1234! và admin@eshop.com/Admin123!. Có user token hợp lệ (đăng nhập test@eshop.com/Test1234!). Có đơn id=2 thuộc user khác (khác user_id).",
+      "testData": {
+        "id": 2
+      },
+      "body": {},
+      "steps": "1. PUT /api/orders/2/cancel với token user A.",
+      "expectedStatus": 404,
+      "expectedResponse": {
+        "error": "<string>"
+      },
+      "aiLabel": "VALID",
+      "aiReason": "IDOR: chỉ chủ đơn được hủy.",
+      "isExtended": false,
+      "extendReason": "",
+      "severity": "High",
+      "bugId": "",
+      "notes": "",
+      "authBearer": true
+    },
+    {
+      "id": "ORDERS-TC-029",
+      "api": {
+        "slug": "orders",
+        "name": "FR-10 Trạng thái đơn hàng",
+        "pool": "B",
+        "method": "GET",
+        "path": "/api/orders/1"
+      },
+      "name": "SEC-04: shipping_address chứa HTML không được render thô",
+      "technique": "Security",
+      "category": "security",
+      "precondition": "Backend http://localhost:3000 đang chạy; DB đã seed 5 sản phẩm, 3 category, user test@eshop.com/Test1234! và admin@eshop.com/Admin123!. Có user token hợp lệ (đăng nhập test@eshop.com/Test1234!). Đơn id=1 có shipping_address='<script>alert(1)</script>'.",
+      "testData": {
+        "id": 1
+      },
+      "body": {},
+      "steps": "1. GET /api/orders/1. 2. Kiểm tra địa chỉ không chứa <script> thô.",
+      "expectedStatus": 200,
+      "expectedResponse": {
+        "error": "INCOMPLETE — SEC-04 chủ yếu là UI escape"
+      },
+      "aiLabel": "INCOMPLETE",
+      "aiReason": "AI ban đầu kỳ vọng API tự sanitize HTML — SAI vì SEC-04 nói về escape khi hiển thị trên UI (README §9). Đã sửa: API trả JSON string, tiêu chí thuộc frontend. Cần confirm với reviewer.",
+      "isExtended": false,
+      "extendReason": "",
+      "severity": "Medium",
+      "bugId": "",
+      "notes": ""
+    },
+    {
+      "id": "ORDERS-TC-030",
+      "api": {
+        "slug": "orders",
+        "name": "FR-10 Trạng thái đơn hàng",
+        "pool": "B",
+        "method": "PUT",
+        "path": "/api/orders/1/cancel"
+      },
+      "name": "SEC-06: body lạ (role/status) không làm thay đổi quyền",
+      "technique": "Security",
+      "category": "security",
+      "precondition": "Backend http://localhost:3000 đang chạy; DB đã seed 5 sản phẩm, 3 category, user test@eshop.com/Test1234! và admin@eshop.com/Admin123!. Có user token hợp lệ (đăng nhập test@eshop.com/Test1234!). Đơn id=1 đang ở trạng thái 'pending' (tạo bằng POST /api/checkout; chuyển trạng thái bằng PUT /api/admin/orders/1/status).",
+      "testData": {
+        "id": 1,
+        "role": "admin",
+        "status": "delivered"
+      },
+      "body": {
+        "role": "admin",
+        "status": "delivered"
+      },
+      "steps": "1. PUT /api/orders/1/cancel kèm body role/status lạ. 2. Kiểm tra role user không đổi, status=canceled.",
+      "expectedStatus": 200,
+      "expectedResponse": {
+        "message": "<string>"
+      },
+      "aiLabel": "VALID",
+      "aiReason": "SEC-06/mass-assignment: body không được override.",
+      "isExtended": false,
+      "extendReason": "",
+      "severity": "",
+      "bugId": "",
+      "notes": "",
+      "authBearer": true
+    },
+    {
+      "id": "ORDERS-TC-031",
+      "api": {
+        "slug": "orders",
+        "name": "FR-10 Trạng thái đơn hàng",
+        "pool": "B",
+        "method": "PUT",
+        "path": "/api/orders/1/cancel"
+      },
+      "name": "Schema: cancel success trả đúng {message}",
+      "technique": "Schema",
+      "category": "schema",
+      "precondition": "Backend http://localhost:3000 đang chạy; DB đã seed 5 sản phẩm, 3 category, user test@eshop.com/Test1234! và admin@eshop.com/Admin123!. Có user token hợp lệ (đăng nhập test@eshop.com/Test1234!). Đơn id=1 đang ở trạng thái 'pending' (tạo bằng POST /api/checkout; chuyển trạng thái bằng PUT /api/admin/orders/1/status).",
+      "testData": {
+        "id": 1
+      },
+      "body": {},
+      "steps": "1. PUT cancel. 2. Kiểm tra shape success.",
+      "expectedStatus": 200,
+      "expectedResponse": {
+        "message": "<string>"
+      },
+      "aiLabel": "VALID",
+      "aiReason": "server.js:337 + spec §4.6.",
+      "isExtended": false,
+      "extendReason": "",
+      "severity": "",
+      "bugId": "",
+      "notes": "",
+      "authBearer": true
+    },
+    {
+      "id": "ORDERS-TC-032",
+      "api": {
+        "slug": "orders",
+        "name": "FR-10 Trạng thái đơn hàng",
+        "pool": "B",
+        "method": "PUT",
+        "path": "/api/admin/orders/1/status"
+      },
+      "name": "Schema: admin status success trả đúng {message}",
+      "technique": "Schema",
+      "category": "schema",
+      "precondition": "Backend http://localhost:3000 đang chạy; DB đã seed 5 sản phẩm, 3 category, user test@eshop.com/Test1234! và admin@eshop.com/Admin123!. Có admin token hợp lệ (đăng nhập admin@eshop.com/Admin123!). Đơn id=1 đang ở trạng thái 'pending' (tạo bằng POST /api/checkout; chuyển trạng thái bằng PUT /api/admin/orders/1/status).",
+      "testData": {
+        "status": "confirmed"
+      },
+      "body": {
+        "status": "confirmed"
+      },
+      "steps": "1. PUT admin status. 2. Kiểm tra shape.",
+      "expectedStatus": 200,
+      "expectedResponse": {
+        "message": "<string>"
+      },
+      "aiLabel": "VALID",
+      "aiReason": "api_specification.md §6.2.",
+      "isExtended": false,
+      "extendReason": "",
+      "severity": "",
+      "bugId": "",
+      "notes": "",
+      "authBearer": true
+    },
+    {
+      "id": "ORDERS-TC-033",
+      "api": {
+        "slug": "orders",
+        "name": "FR-10 Trạng thái đơn hàng",
+        "pool": "B",
+        "method": "PUT",
+        "path": "/api/admin/orders/1/status"
+      },
+      "name": "Schema: invalid transition trả 400 kèm error (không phải 422)",
+      "technique": "Schema",
+      "category": "schema",
+      "precondition": "Backend http://localhost:3000 đang chạy; DB đã seed 5 sản phẩm, 3 category, user test@eshop.com/Test1234! và admin@eshop.com/Admin123!. Có admin token hợp lệ (đăng nhập admin@eshop.com/Admin123!). Đơn id=1 đang ở trạng thái 'pending' (tạo bằng POST /api/checkout; chuyển trạng thái bằng PUT /api/admin/orders/1/status).",
+      "testData": {
+        "status": "shipping"
+      },
+      "body": {
+        "status": "shipping"
+      },
+      "steps": "1. PUT admin status sang shipping. 2. Kiểm tra status & shape.",
+      "expectedStatus": 400,
+      "expectedResponse": {
+        "error": "<string>"
+      },
+      "aiLabel": "INVALID",
+      "aiReason": "AI ban đầu kỳ vọng 422 Unprocessable Entity theo REST convention — SAI; server.js:554 trả 400. Đã sửa expectation theo implementation/spec (400 + error).",
+      "isExtended": false,
+      "extendReason": "",
+      "severity": "",
+      "bugId": "",
+      "notes": "",
+      "authBearer": true
+    },
+    {
+      "id": "ORDERS-TC-034",
+      "api": {
+        "slug": "orders",
+        "name": "FR-10 Trạng thái đơn hàng",
+        "pool": "B",
+        "method": "PUT",
+        "path": "/api/admin/orders/1/status"
+      },
+      "name": "Extend T11: pending → delivered nhảy 2 level → 400",
+      "technique": "Extend",
+      "category": "state",
+      "precondition": "Backend http://localhost:3000 đang chạy; DB đã seed 5 sản phẩm, 3 category, user test@eshop.com/Test1234! và admin@eshop.com/Admin123!. Có admin token hợp lệ (đăng nhập admin@eshop.com/Admin123!). Đơn id=1 đang ở trạng thái 'pending' (tạo bằng POST /api/checkout; chuyển trạng thái bằng PUT /api/admin/orders/1/status).",
+      "testData": {
+        "status": "delivered"
+      },
+      "body": {
+        "status": "delivered"
+      },
+      "steps": "1. PUT /api/admin/orders/1/status.",
+      "expectedStatus": 400,
+      "expectedResponse": {
+        "error": "<string>"
+      },
+      "aiLabel": "VALID",
+      "aiReason": "FR-10 T11.",
+      "isExtended": true,
+      "extendReason": "AI có liệt kê T1–T12 trong reference nhưng khi sinh case chỉ lấy nhánh hủy; bỏ sót chuyển nhảy level tới delivered.",
+      "severity": "",
+      "bugId": "",
+      "notes": "",
+      "authBearer": true
+    },
+    {
+      "id": "ORDERS-TC-035",
+      "api": {
+        "slug": "orders",
+        "name": "FR-10 Trạng thái đơn hàng",
+        "pool": "B",
+        "method": "PUT",
+        "path": "/api/admin/orders/1/status"
+      },
+      "name": "Extend T12: delivered → delivered (self transition) → 400",
+      "technique": "Extend",
+      "category": "state",
+      "precondition": "Backend http://localhost:3000 đang chạy; DB đã seed 5 sản phẩm, 3 category, user test@eshop.com/Test1234! và admin@eshop.com/Admin123!. Có admin token hợp lệ (đăng nhập admin@eshop.com/Admin123!). Đơn id=1 đang ở trạng thái 'delivered' (tạo bằng POST /api/checkout; chuyển trạng thái bằng PUT /api/admin/orders/1/status).",
+      "testData": {
+        "status": "delivered"
+      },
+      "body": {
+        "status": "delivered"
+      },
+      "steps": "1. PUT /api/admin/orders/1/status.",
+      "expectedStatus": 400,
+      "expectedResponse": {
+        "error": "<string>"
+      },
+      "aiLabel": "VALID",
+      "aiReason": "FR-10 T12 final state.",
+      "isExtended": true,
+      "extendReason": "AI không xét self-transition trên trạng thái kết thúc — hay bị bỏ qua khi chỉ sinh các cặp khác nhau.",
+      "severity": "",
+      "bugId": "",
+      "notes": "",
+      "authBearer": true
+    },
+    {
+      "id": "ORDERS-TC-036",
+      "api": {
+        "slug": "orders",
+        "name": "FR-10 Trạng thái đơn hàng",
+        "pool": "B",
+        "method": "PUT",
+        "path": "/api/admin/orders/1/status"
+      },
+      "name": "Extend: canceled → confirmed (hồi sinh) → 400",
+      "technique": "Extend",
+      "category": "state",
+      "precondition": "Backend http://localhost:3000 đang chạy; DB đã seed 5 sản phẩm, 3 category, user test@eshop.com/Test1234! và admin@eshop.com/Admin123!. Có admin token hợp lệ (đăng nhập admin@eshop.com/Admin123!). Đơn id=1 đang ở trạng thái 'canceled' (tạo bằng POST /api/checkout; chuyển trạng thái bằng PUT /api/admin/orders/1/status).",
+      "testData": {
+        "status": "confirmed"
+      },
+      "body": {
+        "status": "confirmed"
+      },
+      "steps": "1. PUT /api/admin/orders/1/status.",
+      "expectedStatus": 400,
+      "expectedResponse": {
+        "error": "<string>"
+      },
+      "aiLabel": "VALID",
+      "aiReason": "Final state canceled.",
+      "isExtended": true,
+      "extendReason": "AI chỉ test canceled→delivered (bug đã biết trong reference), không test canceled→confirmed — bị anchor vào bug mẫu.",
+      "severity": "",
+      "bugId": "",
+      "notes": "",
+      "authBearer": true
+    },
+    {
+      "id": "ORDERS-TC-037",
+      "api": {
+        "slug": "orders",
+        "name": "FR-10 Trạng thái đơn hàng",
+        "pool": "B",
+        "method": "PUT",
+        "path": "/api/orders/1/cancel"
+      },
+      "name": "Extend: race condition 2 cancel đồng thời → chỉ 1 success",
+      "technique": "Extend",
+      "category": "state",
+      "precondition": "Backend http://localhost:3000 đang chạy; DB đã seed 5 sản phẩm, 3 category, user test@eshop.com/Test1234! và admin@eshop.com/Admin123!. Có user token hợp lệ (đăng nhập test@eshop.com/Test1234!). Đơn id=1 đang ở trạng thái 'pending' (tạo bằng POST /api/checkout; chuyển trạng thái bằng PUT /api/admin/orders/1/status).",
+      "testData": {
+        "id": 1
+      },
+      "body": {},
+      "steps": "1. Gửi đồng thời 2 PUT /api/orders/1/cancel. 2. Chỉ 1 request 200; request còn lại 400/404.",
+      "expectedStatus": 200,
+      "expectedResponse": {
+        "message": "<string>"
+      },
+      "aiLabel": "VALID",
+      "aiReason": "Tính nguyên tử của state machine.",
+      "isExtended": true,
+      "extendReason": "AI sinh tuần tự, không xét concurrency — state machine thường có race condition khi thiếu transaction/row lock.",
+      "severity": "Medium",
+      "bugId": "",
+      "notes": "",
+      "authBearer": true
+    },
+    {
+      "id": "ORDERS-TC-038",
+      "api": {
+        "slug": "orders",
+        "name": "FR-10 Trạng thái đơn hàng",
+        "pool": "B",
+        "method": "PUT",
+        "path": "/api/orders/1/cancel"
+      },
+      "name": "Extend: post-condition sau cancel rồi cancel lại → 400",
+      "technique": "Extend",
+      "category": "state",
+      "precondition": "Backend http://localhost:3000 đang chạy; DB đã seed 5 sản phẩm, 3 category, user test@eshop.com/Test1234! và admin@eshop.com/Admin123!. Có user token hợp lệ (đăng nhập test@eshop.com/Test1234!). Đơn id=1 đang ở trạng thái 'pending' (tạo bằng POST /api/checkout; chuyển trạng thái bằng PUT /api/admin/orders/1/status).",
+      "testData": {
+        "id": 1
+      },
+      "body": {},
+      "steps": "1. PUT cancel lần 1 (200). 2. PUT cancel lần 2 → 400 (final state).",
+      "expectedStatus": 400,
+      "expectedResponse": {
+        "error": "<string>"
+      },
+      "aiLabel": "VALID",
+      "aiReason": "Idempotency/final state.",
+      "isExtended": true,
+      "extendReason": "AI chỉ kiểm tra response của 1 request, không xét trạng thái sau chuỗi thao tác (post-condition).",
+      "severity": "",
+      "bugId": "",
+      "notes": "",
+      "authBearer": true
+    },
+    {
+      "id": "CATS-TC-001",
+      "api": {
+        "slug": "categories",
+        "name": "FR-14 Quản lý danh mục",
+        "pool": "C",
+        "method": "POST",
+        "path": "/api/categories"
+      },
+      "name": "GET /api/categories trả 3 danh mục seed",
+      "technique": "Happy path",
+      "category": "functional",
+      "precondition": "Backend http://localhost:3000 đang chạy; DB đã seed 5 sản phẩm, 3 category, user test@eshop.com/Test1234! và admin@eshop.com/Admin123!.",
+      "testData": {},
+      "body": {},
+      "steps": "1. GET /api/categories.",
+      "expectedStatus": 200,
+      "expectedResponse": {
+        "length": "<number>"
+      },
+      "aiLabel": "VALID",
+      "aiReason": "FR-14 'Xem danh mục'.",
+      "isExtended": false,
+      "extendReason": "",
+      "severity": "",
+      "bugId": "",
+      "notes": "Kỳ vọng 3 item: Điện thoại, Laptop, Phụ kiện."
+    },
+    {
+      "id": "CATS-TC-002",
+      "api": {
+        "slug": "categories",
+        "name": "FR-14 Quản lý danh mục",
+        "pool": "C",
+        "method": "POST",
+        "path": "/api/categories"
+      },
+      "name": "POST category với admin token thành công",
+      "technique": "Happy path",
+      "category": "functional",
+      "precondition": "Backend http://localhost:3000 đang chạy; DB đã seed 5 sản phẩm, 3 category, user test@eshop.com/Test1234! và admin@eshop.com/Admin123!. Có admin token hợp lệ (đăng nhập admin@eshop.com/Admin123!).",
+      "testData": {
+        "name": "Phụ kiện mới"
+      },
+      "body": {
+        "name": "Phụ kiện mới"
+      },
+      "steps": "1. POST /api/categories body {name}. 2. Kiểm tra id trả về.",
+      "expectedStatus": 200,
+      "expectedResponse": {
+        "message": "<string>",
+        "id": "<number>"
+      },
+      "aiLabel": "VALID",
+      "aiReason": "FR-14 'Thêm danh mục'.",
+      "isExtended": false,
+      "extendReason": "",
+      "severity": "",
+      "bugId": "",
+      "notes": "",
+      "authBearer": true
+    },
+    {
+      "id": "CATS-TC-003",
+      "api": {
+        "slug": "categories",
+        "name": "FR-14 Quản lý danh mục",
+        "pool": "C",
+        "method": "PUT",
+        "path": "/api/categories/1"
+      },
+      "name": "PUT category với admin token thành công",
+      "technique": "Happy path",
+      "category": "functional",
+      "precondition": "Backend http://localhost:3000 đang chạy; DB đã seed 5 sản phẩm, 3 category, user test@eshop.com/Test1234! và admin@eshop.com/Admin123!. Có admin token hợp lệ (đăng nhập admin@eshop.com/Admin123!).",
+      "testData": {
+        "id": 1,
+        "name": "Laptop Pro"
+      },
+      "body": {
+        "name": "Laptop Pro"
+      },
+      "steps": "1. PUT /api/categories/1 body {name:'Laptop Pro'}.",
+      "expectedStatus": 200,
+      "expectedResponse": {
+        "message": "<string>"
+      },
+      "aiLabel": "VALID",
+      "aiReason": "api_specification.md §3.4.",
+      "isExtended": false,
+      "extendReason": "",
+      "severity": "",
+      "bugId": "",
+      "notes": "",
+      "authBearer": true
+    },
+    {
+      "id": "CATS-TC-004",
+      "api": {
+        "slug": "categories",
+        "name": "FR-14 Quản lý danh mục",
+        "pool": "C",
+        "method": "DELETE",
+        "path": "/api/categories/3"
+      },
+      "name": "DELETE category với admin token thành công",
+      "technique": "EP",
+      "category": "functional",
+      "precondition": "Backend http://localhost:3000 đang chạy; DB đã seed 5 sản phẩm, 3 category, user test@eshop.com/Test1234! và admin@eshop.com/Admin123!. Có admin token hợp lệ (đăng nhập admin@eshop.com/Admin123!).",
+      "testData": {
+        "id": 3
+      },
+      "body": {},
+      "steps": "1. DELETE /api/categories/3.",
+      "expectedStatus": 200,
+      "expectedResponse": {
+        "message": "<string>"
+      },
+      "aiLabel": "VALID",
+      "aiReason": "FR-14 'Xóa danh mục'.",
+      "isExtended": false,
+      "extendReason": "",
+      "severity": "",
+      "bugId": "",
+      "notes": "",
+      "authBearer": true
+    },
+    {
+      "id": "CATS-TC-005",
+      "api": {
+        "slug": "categories",
+        "name": "FR-14 Quản lý danh mục",
+        "pool": "C",
+        "method": "POST",
+        "path": "/api/categories"
+      },
+      "name": "POST name trùng tên category có sẵn",
+      "technique": "EP",
+      "category": "functional",
+      "precondition": "Backend http://localhost:3000 đang chạy; DB đã seed 5 sản phẩm, 3 category, user test@eshop.com/Test1234! và admin@eshop.com/Admin123!. Có admin token hợp lệ (đăng nhập admin@eshop.com/Admin123!).",
+      "testData": {
+        "name": "Điện thoại"
+      },
+      "body": {
+        "name": "Điện thoại"
+      },
+      "steps": "1. POST /api/categories name='Điện thoại'.",
+      "expectedStatus": 200,
+      "expectedResponse": {
+        "message": "<string>",
+        "id": "<number>"
+      },
+      "aiLabel": "VALID",
+      "aiReason": "Spec/RAM không quy định unique name; kỳ vọng cho phép.",
+      "isExtended": false,
+      "extendReason": "",
+      "severity": "",
+      "bugId": "",
+      "notes": "DB categories.name không có UNIQUE (database.js:23-26).",
+      "authBearer": true
+    },
+    {
+      "id": "CATS-TC-006",
+      "api": {
+        "slug": "categories",
+        "name": "FR-14 Quản lý danh mục",
+        "pool": "C",
+        "method": "POST",
+        "path": "/api/categories"
+      },
+      "name": "POST name chứa emoji",
+      "technique": "EP",
+      "category": "functional",
+      "precondition": "Backend http://localhost:3000 đang chạy; DB đã seed 5 sản phẩm, 3 category, user test@eshop.com/Test1234! và admin@eshop.com/Admin123!. Có admin token hợp lệ (đăng nhập admin@eshop.com/Admin123!).",
+      "testData": {
+        "name": "📱 Phone"
+      },
+      "body": {
+        "name": "📱 Phone"
+      },
+      "steps": "1. POST /api/categories với emoji.",
+      "expectedStatus": 200,
+      "expectedResponse": {
+        "message": "<string>",
+        "id": "<number>"
+      },
+      "aiLabel": "VALID",
+      "aiReason": "Lớp hợp lệ: unicode/emoji.",
+      "isExtended": false,
+      "extendReason": "",
+      "severity": "",
+      "bugId": "",
+      "notes": "",
+      "authBearer": true
+    },
+    {
+      "id": "CATS-TC-007",
+      "api": {
+        "slug": "categories",
+        "name": "FR-14 Quản lý danh mục",
+        "pool": "C",
+        "method": "POST",
+        "path": "/api/categories"
+      },
+      "name": "POST name có dấu và số 'Điện thoại 5G'",
+      "technique": "EP",
+      "category": "functional",
+      "precondition": "Backend http://localhost:3000 đang chạy; DB đã seed 5 sản phẩm, 3 category, user test@eshop.com/Test1234! và admin@eshop.com/Admin123!. Có admin token hợp lệ (đăng nhập admin@eshop.com/Admin123!).",
+      "testData": {
+        "name": "Điện thoại 5G"
+      },
+      "body": {
+        "name": "Điện thoại 5G"
+      },
+      "steps": "1. POST /api/categories.",
+      "expectedStatus": 200,
+      "expectedResponse": {
+        "message": "<string>",
+        "id": "<number>"
+      },
+      "aiLabel": "VALID",
+      "aiReason": "Lớp hợp lệ: tiếng Việt + số.",
+      "isExtended": false,
+      "extendReason": "",
+      "severity": "",
+      "bugId": "",
+      "notes": "",
+      "authBearer": true
+    },
+    {
+      "id": "CATS-TC-008",
+      "api": {
+        "slug": "categories",
+        "name": "FR-14 Quản lý danh mục",
+        "pool": "C",
+        "method": "POST",
+        "path": "/api/categories"
+      },
+      "name": "POST name toàn khoảng trắng '   ' → 400",
+      "technique": "EP",
+      "category": "functional",
+      "precondition": "Backend http://localhost:3000 đang chạy; DB đã seed 5 sản phẩm, 3 category, user test@eshop.com/Test1234! và admin@eshop.com/Admin123!. Có admin token hợp lệ (đăng nhập admin@eshop.com/Admin123!).",
+      "testData": {
+        "name": "   "
+      },
+      "body": {
+        "name": "   "
+      },
+      "steps": "1. POST /api/categories name='   '.",
+      "expectedStatus": 400,
+      "expectedResponse": {
+        "error": "<string>"
+      },
+      "aiLabel": "VALID",
+      "aiReason": "FR-14: tên không được để trống (trim sau khi loại bỏ space).",
+      "isExtended": false,
+      "extendReason": "",
+      "severity": "Medium",
+      "bugId": "",
+      "notes": "Implementation không validate → dự kiến FAIL + bug.",
+      "authBearer": true
+    },
+    {
+      "id": "CATS-TC-009",
+      "api": {
+        "slug": "categories",
+        "name": "FR-14 Quản lý danh mục",
+        "pool": "C",
+        "method": "POST",
+        "path": "/api/categories"
+      },
+      "name": "POST body {} thiếu name → 400",
+      "technique": "EP",
+      "category": "functional",
+      "precondition": "Backend http://localhost:3000 đang chạy; DB đã seed 5 sản phẩm, 3 category, user test@eshop.com/Test1234! và admin@eshop.com/Admin123!. Có admin token hợp lệ (đăng nhập admin@eshop.com/Admin123!).",
+      "testData": {},
+      "body": {},
+      "steps": "1. POST /api/categories body {}.",
+      "expectedStatus": 400,
+      "expectedResponse": {
+        "error": "<string>"
+      },
+      "aiLabel": "VALID",
+      "aiReason": "FR-14: name bắt buộc.",
+      "isExtended": false,
+      "extendReason": "",
+      "severity": "Medium",
+      "bugId": "",
+      "notes": "",
+      "authBearer": true
+    },
+    {
+      "id": "CATS-TC-010",
+      "api": {
+        "slug": "categories",
+        "name": "FR-14 Quản lý danh mục",
+        "pool": "C",
+        "method": "PUT",
+        "path": "/api/categories/1"
+      },
+      "name": "PUT name toàn khoảng trắng → 400",
+      "technique": "EP",
+      "category": "functional",
+      "precondition": "Backend http://localhost:3000 đang chạy; DB đã seed 5 sản phẩm, 3 category, user test@eshop.com/Test1234! và admin@eshop.com/Admin123!. Có admin token hợp lệ (đăng nhập admin@eshop.com/Admin123!).",
+      "testData": {
+        "id": 1,
+        "name": "   "
+      },
+      "body": {
+        "name": "   "
+      },
+      "steps": "1. PUT /api/categories/1 name='   '.",
+      "expectedStatus": 400,
+      "expectedResponse": {
+        "error": "<string>"
+      },
+      "aiLabel": "VALID",
+      "aiReason": "Suy từ FR-14 cho cả thao tác sửa.",
+      "isExtended": false,
+      "extendReason": "",
+      "severity": "",
+      "bugId": "",
+      "notes": "",
+      "authBearer": true
+    },
+    {
+      "id": "CATS-TC-011",
+      "api": {
+        "slug": "categories",
+        "name": "FR-14 Quản lý danh mục",
+        "pool": "C",
+        "method": "PUT",
+        "path": "/api/categories/1"
+      },
+      "name": "PUT body {} → 400 (không được xóa tên)",
+      "technique": "EP",
+      "category": "functional",
+      "precondition": "Backend http://localhost:3000 đang chạy; DB đã seed 5 sản phẩm, 3 category, user test@eshop.com/Test1234! và admin@eshop.com/Admin123!. Có admin token hợp lệ (đăng nhập admin@eshop.com/Admin123!).",
+      "testData": {
+        "id": 1
+      },
+      "body": {},
+      "steps": "1. PUT /api/categories/1 body {}.",
+      "expectedStatus": 400,
+      "expectedResponse": {
+        "error": "<string>"
+      },
+      "aiLabel": "VALID",
+      "aiReason": "FR-14: name bắt buộc.",
+      "isExtended": false,
+      "extendReason": "",
+      "severity": "",
+      "bugId": "",
+      "notes": "",
+      "authBearer": true
+    },
+    {
+      "id": "CATS-TC-012",
+      "api": {
+        "slug": "categories",
+        "name": "FR-14 Quản lý danh mục",
+        "pool": "C",
+        "method": "POST",
+        "path": "/api/categories"
+      },
+      "name": "POST name chứa nháy đơn và thẻ HTML",
+      "technique": "EP",
+      "category": "security",
+      "precondition": "Backend http://localhost:3000 đang chạy; DB đã seed 5 sản phẩm, 3 category, user test@eshop.com/Test1234! và admin@eshop.com/Admin123!. Có admin token hợp lệ (đăng nhập admin@eshop.com/Admin123!).",
+      "testData": {
+        "name": "O'Connor <b>Phone</b>"
+      },
+      "body": {
+        "name": "O'Connor <b>Phone</b>"
+      },
+      "steps": "1. POST /api/categories. 2. Kiểm tra lưu đúng, không lỗi SQL.",
+      "expectedStatus": 200,
+      "expectedResponse": {
+        "message": "<string>",
+        "id": "<number>"
+      },
+      "aiLabel": "VALID",
+      "aiReason": "SEC-05: parameterized query xử lý nháy đơn.",
+      "isExtended": false,
+      "extendReason": "",
+      "severity": "",
+      "bugId": "",
+      "notes": "",
+      "authBearer": true
+    },
+    {
+      "id": "CATS-TC-013",
+      "api": {
+        "slug": "categories",
+        "name": "FR-14 Quản lý danh mục",
+        "pool": "C",
+        "method": "POST",
+        "path": "/api/categories"
+      },
+      "name": "BVA: name rỗng (0 ký tự) → 400",
+      "technique": "BVA",
+      "category": "functional",
+      "precondition": "Backend http://localhost:3000 đang chạy; DB đã seed 5 sản phẩm, 3 category, user test@eshop.com/Test1234! và admin@eshop.com/Admin123!. Có admin token hợp lệ (đăng nhập admin@eshop.com/Admin123!).",
+      "testData": {
+        "name": ""
+      },
+      "body": {
+        "name": ""
+      },
+      "steps": "1. POST /api/categories name=''.",
+      "expectedStatus": 400,
+      "expectedResponse": {
+        "error": "<string>"
+      },
+      "aiLabel": "VALID",
+      "aiReason": "FR-14 biên dưới độ dài.",
+      "isExtended": false,
+      "extendReason": "",
+      "severity": "",
+      "bugId": "",
+      "notes": "",
+      "authBearer": true
+    },
+    {
+      "id": "CATS-TC-014",
+      "api": {
+        "slug": "categories",
+        "name": "FR-14 Quản lý danh mục",
+        "pool": "C",
+        "method": "POST",
+        "path": "/api/categories"
+      },
+      "name": "BVA: name 1 ký tự 'A' → 200",
+      "technique": "BVA",
+      "category": "functional",
+      "precondition": "Backend http://localhost:3000 đang chạy; DB đã seed 5 sản phẩm, 3 category, user test@eshop.com/Test1234! và admin@eshop.com/Admin123!. Có admin token hợp lệ (đăng nhập admin@eshop.com/Admin123!).",
+      "testData": {
+        "name": "A"
+      },
+      "body": {
+        "name": "A"
+      },
+      "steps": "1. POST /api/categories name='A'.",
+      "expectedStatus": 200,
+      "expectedResponse": {
+        "message": "<string>",
+        "id": "<number>"
+      },
+      "aiLabel": "VALID",
+      "aiReason": "Biên min hợp lệ.",
+      "isExtended": false,
+      "extendReason": "",
+      "severity": "",
+      "bugId": "",
+      "notes": "",
+      "authBearer": true
+    },
+    {
+      "id": "CATS-TC-015",
+      "api": {
+        "slug": "categories",
+        "name": "FR-14 Quản lý danh mục",
+        "pool": "C",
+        "method": "POST",
+        "path": "/api/categories"
+      },
+      "name": "BVA: name 255 ký tự → 200",
+      "technique": "BVA",
+      "category": "functional",
+      "precondition": "Backend http://localhost:3000 đang chạy; DB đã seed 5 sản phẩm, 3 category, user test@eshop.com/Test1234! và admin@eshop.com/Admin123!. Có admin token hợp lệ (đăng nhập admin@eshop.com/Admin123!).",
+      "testData": {
+        "name": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "body": {
+        "name": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "steps": "1. POST name 255 ký tự.",
+      "expectedStatus": 200,
+      "expectedResponse": {
+        "message": "<string>",
+        "id": "<number>"
+      },
+      "aiLabel": "INCOMPLETE",
+      "aiReason": "FR-14 không quy định max length (khác FR-15). AI mượn ngưỡng 255 của product → chưa chắc đúng. Đã giữ expectation 'accept' nhưng đánh INCOMPLETE chờ confirm spec.",
+      "isExtended": false,
+      "extendReason": "",
+      "severity": "",
+      "bugId": "",
+      "notes": "Human review: cần reviewer xác nhận có nên áp max 255 cho category không.",
+      "authBearer": true
+    },
+    {
+      "id": "CATS-TC-016",
+      "api": {
+        "slug": "categories",
+        "name": "FR-14 Quản lý danh mục",
+        "pool": "C",
+        "method": "POST",
+        "path": "/api/categories"
+      },
+      "name": "BVA: name 256 ký tự → 200",
+      "technique": "BVA",
+      "category": "functional",
+      "precondition": "Backend http://localhost:3000 đang chạy; DB đã seed 5 sản phẩm, 3 category, user test@eshop.com/Test1234! và admin@eshop.com/Admin123!. Có admin token hợp lệ (đăng nhập admin@eshop.com/Admin123!).",
+      "testData": {
+        "name": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "body": {
+        "name": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "steps": "1. POST name 256 ký tự.",
+      "expectedStatus": 200,
+      "expectedResponse": {
+        "message": "<string>",
+        "id": "<number>"
+      },
+      "aiLabel": "INCOMPLETE",
+      "aiReason": "Giống case 15: spec im lặng về max length; kỳ vọng accept mang tính giả định.",
+      "isExtended": false,
+      "extendReason": "",
+      "severity": "",
+      "bugId": "",
+      "notes": "",
+      "authBearer": true
+    },
+    {
+      "id": "CATS-TC-017",
+      "api": {
+        "slug": "categories",
+        "name": "FR-14 Quản lý danh mục",
+        "pool": "C",
+        "method": "DELETE",
+        "path": "/api/categories/0"
+      },
+      "name": "BVA: path id=0 → 404",
+      "technique": "BVA",
+      "category": "functional",
+      "precondition": "Backend http://localhost:3000 đang chạy; DB đã seed 5 sản phẩm, 3 category, user test@eshop.com/Test1234! và admin@eshop.com/Admin123!. Có admin token hợp lệ (đăng nhập admin@eshop.com/Admin123!).",
+      "testData": {
+        "id": 0
+      },
+      "body": {},
+      "steps": "1. DELETE /api/categories/0.",
+      "expectedStatus": 404,
+      "expectedResponse": {
+        "error": "<string>"
+      },
+      "aiLabel": "INCOMPLETE",
+      "aiReason": "Spec không định nghĩa response cho id không tồn tại; AI kỳ vọng 404 theo REST convention chưa được SRS xác nhận.",
+      "isExtended": false,
+      "extendReason": "",
+      "severity": "",
+      "bugId": "",
+      "notes": "Implementation trả 200 dù changes=0 → phát hiện discrepancy.",
+      "authBearer": true
+    },
+    {
+      "id": "CATS-TC-018",
+      "api": {
+        "slug": "categories",
+        "name": "FR-14 Quản lý danh mục",
+        "pool": "C",
+        "method": "POST",
+        "path": "/api/categories"
+      },
+      "name": "Decision R1: admin + name hợp lệ → 200",
+      "technique": "Decision Table",
+      "category": "functional",
+      "precondition": "Backend http://localhost:3000 đang chạy; DB đã seed 5 sản phẩm, 3 category, user test@eshop.com/Test1234! và admin@eshop.com/Admin123!. Có admin token hợp lệ (đăng nhập admin@eshop.com/Admin123!).",
+      "testData": {
+        "name": "Tablet"
+      },
+      "body": {
+        "name": "Tablet"
+      },
+      "steps": "1. POST /api/categories.",
+      "expectedStatus": 200,
+      "expectedResponse": {
+        "message": "<string>",
+        "id": "<number>"
+      },
+      "aiLabel": "VALID",
+      "aiReason": "R1: auth+role+data đều đúng.",
+      "isExtended": false,
+      "extendReason": "",
+      "severity": "",
+      "bugId": "",
+      "notes": "",
+      "authBearer": true
+    },
+    {
+      "id": "CATS-TC-019",
+      "api": {
+        "slug": "categories",
+        "name": "FR-14 Quản lý danh mục",
+        "pool": "C",
+        "method": "POST",
+        "path": "/api/categories"
+      },
+      "name": "Decision R2: user token + name hợp lệ → 403",
+      "technique": "Decision Table",
+      "category": "security",
+      "precondition": "Backend http://localhost:3000 đang chạy; DB đã seed 5 sản phẩm, 3 category, user test@eshop.com/Test1234! và admin@eshop.com/Admin123!. Có user token hợp lệ (đăng nhập test@eshop.com/Test1234!).",
+      "testData": {
+        "name": "Tablet"
+      },
+      "body": {
+        "name": "Tablet"
+      },
+      "steps": "1. POST /api/categories với user token.",
+      "expectedStatus": 403,
+      "expectedResponse": {
+        "error": "<string>"
+      },
+      "aiLabel": "VALID",
+      "aiReason": "R2: thiếu role admin (SEC-03).",
+      "isExtended": false,
+      "extendReason": "",
+      "severity": "High",
+      "bugId": "",
+      "notes": "",
+      "authBearer": true
+    },
+    {
+      "id": "CATS-TC-020",
+      "api": {
+        "slug": "categories",
+        "name": "FR-14 Quản lý danh mục",
+        "pool": "C",
+        "method": "PUT",
+        "path": "/api/categories/1"
+      },
+      "name": "Decision R3: user token gọi PUT → 403",
+      "technique": "Decision Table",
+      "category": "security",
+      "precondition": "Backend http://localhost:3000 đang chạy; DB đã seed 5 sản phẩm, 3 category, user test@eshop.com/Test1234! và admin@eshop.com/Admin123!. Có user token hợp lệ (đăng nhập test@eshop.com/Test1234!).",
+      "testData": {
+        "id": 1,
+        "name": "Tablet"
+      },
+      "body": {
+        "name": "Tablet"
+      },
+      "steps": "1. PUT /api/categories/1 với user token.",
+      "expectedStatus": 403,
+      "expectedResponse": {
+        "error": "<string>"
+      },
+      "aiLabel": "VALID",
+      "aiReason": "R3: SEC-03.",
+      "isExtended": false,
+      "extendReason": "",
+      "severity": "High",
+      "bugId": "",
+      "notes": "",
+      "authBearer": true
+    },
+    {
+      "id": "CATS-TC-021",
+      "api": {
+        "slug": "categories",
+        "name": "FR-14 Quản lý danh mục",
+        "pool": "C",
+        "method": "DELETE",
+        "path": "/api/categories/1"
+      },
+      "name": "Decision R4: user token gọi DELETE → 403",
+      "technique": "Decision Table",
+      "category": "security",
+      "precondition": "Backend http://localhost:3000 đang chạy; DB đã seed 5 sản phẩm, 3 category, user test@eshop.com/Test1234! và admin@eshop.com/Admin123!. Có user token hợp lệ (đăng nhập test@eshop.com/Test1234!).",
+      "testData": {
+        "id": 1
+      },
+      "body": {},
+      "steps": "1. DELETE /api/categories/1 với user token.",
+      "expectedStatus": 403,
+      "expectedResponse": {
+        "error": "<string>"
+      },
+      "aiLabel": "VALID",
+      "aiReason": "R4: SEC-03.",
+      "isExtended": false,
+      "extendReason": "",
+      "severity": "High",
+      "bugId": "",
+      "notes": "",
+      "authBearer": true
+    },
+    {
+      "id": "CATS-TC-022",
+      "api": {
+        "slug": "categories",
+        "name": "FR-14 Quản lý danh mục",
+        "pool": "C",
+        "method": "POST",
+        "path": "/api/categories"
+      },
+      "name": "Decision R5: GET public không token → 200",
+      "technique": "Decision Table",
+      "category": "functional",
+      "precondition": "Backend http://localhost:3000 đang chạy; DB đã seed 5 sản phẩm, 3 category, user test@eshop.com/Test1234! và admin@eshop.com/Admin123!.",
+      "testData": {},
+      "body": {},
+      "steps": "1. GET /api/categories không Authorization.",
+      "expectedStatus": 200,
+      "expectedResponse": {
+        "length": "<number>"
+      },
+      "aiLabel": "VALID",
+      "aiReason": "R5: GET là public theo spec.",
+      "isExtended": false,
+      "extendReason": "",
+      "severity": "",
+      "bugId": "",
+      "notes": ""
+    },
+    {
+      "id": "CATS-TC-023",
+      "api": {
+        "slug": "categories",
+        "name": "FR-14 Quản lý danh mục",
+        "pool": "C",
+        "method": "DELETE",
+        "path": "/api/categories/999999"
+      },
+      "name": "Decision R6: DELETE id=999999 → 404",
+      "technique": "Decision Table",
+      "category": "functional",
+      "precondition": "Backend http://localhost:3000 đang chạy; DB đã seed 5 sản phẩm, 3 category, user test@eshop.com/Test1234! và admin@eshop.com/Admin123!. Có admin token hợp lệ (đăng nhập admin@eshop.com/Admin123!).",
+      "testData": {
+        "id": 999999
+      },
+      "body": {},
+      "steps": "1. DELETE /api/categories/999999.",
+      "expectedStatus": 404,
+      "expectedResponse": {
+        "error": "<string>"
+      },
+      "aiLabel": "INCOMPLETE",
+      "aiReason": "Spec không quy định; AI kỳ vọng 404 theo REST convention, implementation trả 200 no-op.",
+      "isExtended": false,
+      "extendReason": "",
+      "severity": "",
+      "bugId": "",
+      "notes": "",
+      "authBearer": true
+    },
+    {
+      "id": "CATS-TC-024",
+      "api": {
+        "slug": "categories",
+        "name": "FR-14 Quản lý danh mục",
+        "pool": "C",
+        "method": "POST",
+        "path": "/api/categories"
+      },
+      "name": "SEC-02: POST thiếu token → 401",
+      "technique": "Security",
+      "category": "security",
+      "precondition": "Backend http://localhost:3000 đang chạy; DB đã seed 5 sản phẩm, 3 category, user test@eshop.com/Test1234! và admin@eshop.com/Admin123!. Có admin token hợp lệ (đăng nhập admin@eshop.com/Admin123!).",
+      "testData": {
+        "name": "X"
+      },
+      "body": {
+        "name": "X"
+      },
+      "steps": "1. POST /api/categories không Authorization.",
+      "expectedStatus": 401,
+      "expectedResponse": {
+        "error": "<string>"
+      },
+      "aiLabel": "VALID",
+      "aiReason": "SEC-02.",
+      "isExtended": false,
+      "extendReason": "",
+      "severity": "High",
+      "bugId": "",
+      "notes": ""
+    },
+    {
+      "id": "CATS-TC-025",
+      "api": {
+        "slug": "categories",
+        "name": "FR-14 Quản lý danh mục",
+        "pool": "C",
+        "method": "PUT",
+        "path": "/api/categories/1"
+      },
+      "name": "SEC-02: PUT thiếu token → 401",
+      "technique": "Security",
+      "category": "security",
+      "precondition": "Backend http://localhost:3000 đang chạy; DB đã seed 5 sản phẩm, 3 category, user test@eshop.com/Test1234! và admin@eshop.com/Admin123!. Có admin token hợp lệ (đăng nhập admin@eshop.com/Admin123!).",
+      "testData": {
+        "id": 1,
+        "name": "X"
+      },
+      "body": {
+        "name": "X"
+      },
+      "steps": "1. PUT /api/categories/1 không token.",
+      "expectedStatus": 401,
+      "expectedResponse": {
+        "error": "<string>"
+      },
+      "aiLabel": "VALID",
+      "aiReason": "SEC-02.",
+      "isExtended": false,
+      "extendReason": "",
+      "severity": "High",
+      "bugId": "",
+      "notes": ""
+    },
+    {
+      "id": "CATS-TC-026",
+      "api": {
+        "slug": "categories",
+        "name": "FR-14 Quản lý danh mục",
+        "pool": "C",
+        "method": "DELETE",
+        "path": "/api/categories/1"
+      },
+      "name": "SEC-02: DELETE thiếu token → 401",
+      "technique": "Security",
+      "category": "security",
+      "precondition": "Backend http://localhost:3000 đang chạy; DB đã seed 5 sản phẩm, 3 category, user test@eshop.com/Test1234! và admin@eshop.com/Admin123!. Có admin token hợp lệ (đăng nhập admin@eshop.com/Admin123!).",
+      "testData": {
+        "id": 1
+      },
+      "body": {},
+      "steps": "1. DELETE /api/categories/1 không token.",
+      "expectedStatus": 401,
+      "expectedResponse": {
+        "error": "<string>"
+      },
+      "aiLabel": "VALID",
+      "aiReason": "SEC-02.",
+      "isExtended": false,
+      "extendReason": "",
+      "severity": "High",
+      "bugId": "",
+      "notes": ""
+    },
+    {
+      "id": "CATS-TC-027",
+      "api": {
+        "slug": "categories",
+        "name": "FR-14 Quản lý danh mục",
+        "pool": "C",
+        "method": "POST",
+        "path": "/api/categories"
+      },
+      "name": "SEC-02: token jwt invalid → 403",
+      "technique": "Security",
+      "category": "security",
+      "precondition": "Backend http://localhost:3000 đang chạy; DB đã seed 5 sản phẩm, 3 category, user test@eshop.com/Test1234! và admin@eshop.com/Admin123!. Có admin token hợp lệ (đăng nhập admin@eshop.com/Admin123!).",
+      "testData": {
+        "name": "X"
+      },
+      "body": {
+        "name": "X"
+      },
+      "steps": "1. POST /api/categories với Authorization: Bearer invalid.token.here.",
+      "expectedStatus": 403,
+      "expectedResponse": {
+        "error": "<string>"
+      },
+      "aiLabel": "VALID",
+      "aiReason": "SEC-02.",
+      "isExtended": false,
+      "extendReason": "",
+      "severity": "Medium",
+      "bugId": "",
+      "notes": ""
+    },
+    {
+      "id": "CATS-TC-028",
+      "api": {
+        "slug": "categories",
+        "name": "FR-14 Quản lý danh mục",
+        "pool": "C",
+        "method": "POST",
+        "path": "/api/categories"
+      },
+      "name": "SEC-03: user tự escalate bằng body role=admin → vẫn 403",
+      "technique": "Security",
+      "category": "security",
+      "precondition": "Backend http://localhost:3000 đang chạy; DB đã seed 5 sản phẩm, 3 category, user test@eshop.com/Test1234! và admin@eshop.com/Admin123!. Có user token hợp lệ (đăng nhập test@eshop.com/Test1234!).",
+      "testData": {
+        "name": "X",
+        "role": "admin"
+      },
+      "body": {
+        "name": "X",
+        "role": "admin"
+      },
+      "steps": "1. POST /api/categories với user token và body có role=admin.",
+      "expectedStatus": 403,
+      "expectedResponse": {
+        "error": "<string>"
+      },
+      "aiLabel": "VALID",
+      "aiReason": "SEC-03: role chỉ lấy từ token, không lấy body.",
+      "isExtended": false,
+      "extendReason": "",
+      "severity": "High",
+      "bugId": "",
+      "notes": ""
+    },
+    {
+      "id": "CATS-TC-029",
+      "api": {
+        "slug": "categories",
+        "name": "FR-14 Quản lý danh mục",
+        "pool": "C",
+        "method": "POST",
+        "path": "/api/categories"
+      },
+      "name": "SEC-05: SQLi trong name không tạo hàng lạ",
+      "technique": "Security",
+      "category": "security",
+      "precondition": "Backend http://localhost:3000 đang chạy; DB đã seed 5 sản phẩm, 3 category, user test@eshop.com/Test1234! và admin@eshop.com/Admin123!. Có admin token hợp lệ (đăng nhập admin@eshop.com/Admin123!).",
+      "testData": {
+        "name": "' OR '1'='1"
+      },
+      "body": {
+        "name": "' OR '1'='1"
+      },
+      "steps": "1. POST category với payload. 2. GET /api/categories kiểm tra chỉ thêm 1 row.",
+      "expectedStatus": 200,
+      "expectedResponse": {
+        "message": "<string>",
+        "id": "<number>"
+      },
+      "aiLabel": "VALID",
+      "aiReason": "SEC-05 parameterized query.",
+      "isExtended": false,
+      "extendReason": "",
+      "severity": "High",
+      "bugId": "",
+      "notes": ""
+    },
+    {
+      "id": "CATS-TC-030",
+      "api": {
+        "slug": "categories",
+        "name": "FR-14 Quản lý danh mục",
+        "pool": "C",
+        "method": "POST",
+        "path": "/api/categories"
+      },
+      "name": "SEC-04: name chứa <script> không được render thô",
+      "technique": "Security",
+      "category": "security",
+      "precondition": "Backend http://localhost:3000 đang chạy; DB đã seed 5 sản phẩm, 3 category, user test@eshop.com/Test1234! và admin@eshop.com/Admin123!. Có admin token hợp lệ (đăng nhập admin@eshop.com/Admin123!).",
+      "testData": {
+        "name": "<script>alert(1)</script>"
+      },
+      "body": {
+        "name": "<script>alert(1)</script>"
+      },
+      "steps": "1. POST category. 2. GET category kiểm tra không có script thô.",
+      "expectedStatus": 200,
+      "expectedResponse": {
+        "message": "<string>",
+        "id": "<number>"
+      },
+      "aiLabel": "INCOMPLETE",
+      "aiReason": "AI ban đầu kỳ vọng API self-sanitize — SAI: SEC-04 là escape lúc render UI. Đã chỉnh expectation về mức API (lưu đúng chuỗi), đánh INCOMPLETE chờ confirm tiêu chí frontend.",
+      "isExtended": false,
+      "extendReason": "",
+      "severity": "Medium",
+      "bugId": "",
+      "notes": ""
+    },
+    {
+      "id": "CATS-TC-031",
+      "api": {
+        "slug": "categories",
+        "name": "FR-14 Quản lý danh mục",
+        "pool": "C",
+        "method": "POST",
+        "path": "/api/categories"
+      },
+      "name": "Schema: POST success {message,id} đúng shape",
+      "technique": "Schema",
+      "category": "schema",
+      "precondition": "Backend http://localhost:3000 đang chạy; DB đã seed 5 sản phẩm, 3 category, user test@eshop.com/Test1234! và admin@eshop.com/Admin123!. Có admin token hợp lệ (đăng nhập admin@eshop.com/Admin123!).",
+      "testData": {
+        "name": "Tablet"
+      },
+      "body": {
+        "name": "Tablet"
+      },
+      "steps": "1. POST /api/categories.",
+      "expectedStatus": 200,
+      "expectedResponse": {
+        "message": "<string>",
+        "id": "<number>"
+      },
+      "aiLabel": "VALID",
+      "aiReason": "api_specification.md §3.4.",
+      "isExtended": false,
+      "extendReason": "",
+      "severity": "",
+      "bugId": "",
+      "notes": ""
+    },
+    {
+      "id": "CATS-TC-032",
+      "api": {
+        "slug": "categories",
+        "name": "FR-14 Quản lý danh mục",
+        "pool": "C",
+        "method": "POST",
+        "path": "/api/categories"
+      },
+      "name": "Schema: GET trả mảng object {id,name}",
+      "technique": "Schema",
+      "category": "schema",
+      "precondition": "Backend http://localhost:3000 đang chạy; DB đã seed 5 sản phẩm, 3 category, user test@eshop.com/Test1234! và admin@eshop.com/Admin123!.",
+      "testData": {},
+      "body": {},
+      "steps": "1. GET /api/categories. 2. Kiểm tra shape từng item.",
+      "expectedStatus": 200,
+      "expectedResponse": {
+        "length": "<number>",
+        "0": "id,name"
+      },
+      "aiLabel": "VALID",
+      "aiReason": "api_specification.md §3.4.",
+      "isExtended": false,
+      "extendReason": "",
+      "severity": "",
+      "bugId": "",
+      "notes": ""
+    },
+    {
+      "id": "CATS-TC-033",
+      "api": {
+        "slug": "categories",
+        "name": "FR-14 Quản lý danh mục",
+        "pool": "C",
+        "method": "POST",
+        "path": "/api/categories"
+      },
+      "name": "Schema: error 401 là {error}, không phải {statusCode,message}",
+      "technique": "Schema",
+      "category": "schema",
+      "precondition": "Backend http://localhost:3000 đang chạy; DB đã seed 5 sản phẩm, 3 category, user test@eshop.com/Test1234! và admin@eshop.com/Admin123!. Có admin token hợp lệ (đăng nhập admin@eshop.com/Admin123!).",
+      "testData": {
+        "name": "X"
+      },
+      "body": {
+        "name": "X"
+      },
+      "steps": "1. POST không token. 2. Kiểm tra shape lỗi.",
+      "expectedStatus": 401,
+      "expectedResponse": {
+        "error": "<string>"
+      },
+      "aiLabel": "INVALID",
+      "aiReason": "AI ban đầu kỳ vọng shape NestJS {statusCode,message,error} — SAI với Express server.js:103 trả {error}. Đã sửa expectation.",
+      "isExtended": false,
+      "extendReason": "",
+      "severity": "Low",
+      "bugId": "",
+      "notes": ""
+    },
+    {
+      "id": "CATS-TC-034",
+      "api": {
+        "slug": "categories",
+        "name": "FR-14 Quản lý danh mục",
+        "pool": "C",
+        "method": "DELETE",
+        "path": "/api/categories/1"
+      },
+      "name": "Extend: xóa category đang có product → rollback/400",
+      "technique": "Extend",
+      "category": "functional",
+      "precondition": "Backend http://localhost:3000 đang chạy; DB đã seed 5 sản phẩm, 3 category, user test@eshop.com/Test1234! và admin@eshop.com/Admin123!. Có admin token hợp lệ (đăng nhập admin@eshop.com/Admin123!). Category id=1 đang được 2 sản phẩm tham chiếu (category_id=1).",
+      "testData": {
+        "id": 1
+      },
+      "body": {},
+      "steps": "1. DELETE /api/categories/1. 2. Kiểm tra sản phẩm không bị orphan.",
+      "expectedStatus": 400,
+      "expectedResponse": {
+        "error": "<string>"
+      },
+      "aiLabel": "INCOMPLETE",
+      "aiReason": "Kỳ vọng bảo toàn toàn vẹn dữ liệu.",
+      "isExtended": true,
+      "extendReason": "AI không xét quan hệ category↔product; DB không có FOREIGN KEY nên implementation xóa lẳng lặng → orphan products. Spec không nêu rõ nên đánh INCOMPLETE.",
+      "severity": "Medium",
+      "bugId": "",
+      "notes": "",
+      "authBearer": true
+    },
+    {
+      "id": "CATS-TC-035",
+      "api": {
+        "slug": "categories",
+        "name": "FR-14 Quản lý danh mục",
+        "pool": "C",
+        "method": "POST",
+        "path": "/api/categories"
+      },
+      "name": "Extend: POST cùng tên 2 lần → kỳ vọng rõ ràng",
+      "technique": "Extend",
+      "category": "functional",
+      "precondition": "Backend http://localhost:3000 đang chạy; DB đã seed 5 sản phẩm, 3 category, user test@eshop.com/Test1234! và admin@eshop.com/Admin123!. Có admin token hợp lệ (đăng nhập admin@eshop.com/Admin123!).",
+      "testData": {
+        "name": "UniqueTest"
+      },
+      "body": {
+        "name": "UniqueTest"
+      },
+      "steps": "1. POST category 'UniqueTest' lần 1. 2. POST lại lần 2. 3. Kiểm tra số row tăng 2 (spec không cấm trùng).",
+      "expectedStatus": 200,
+      "expectedResponse": {
+        "message": "<string>",
+        "id": "<number>"
+      },
+      "aiLabel": "VALID",
+      "aiReason": "Spec không yêu cầu unique.",
+      "isExtended": true,
+      "extendReason": "AI giả định name là unique (kinh nghiệm với coupon.code) nhưng DB categories.name không UNIQUE — model bị anchor vào entity khác.",
+      "severity": "",
+      "bugId": "",
+      "notes": "",
+      "authBearer": true
+    },
+    {
+      "id": "CATS-TC-036",
+      "api": {
+        "slug": "categories",
+        "name": "FR-14 Quản lý danh mục",
+        "pool": "C",
+        "method": "PUT",
+        "path": "/api/categories/1"
+      },
+      "name": "Extend: mass-assignment id trong PUT body",
+      "technique": "Extend",
+      "category": "security",
+      "precondition": "Backend http://localhost:3000 đang chạy; DB đã seed 5 sản phẩm, 3 category, user test@eshop.com/Test1234! và admin@eshop.com/Admin123!. Có admin token hợp lệ (đăng nhập admin@eshop.com/Admin123!).",
+      "testData": {
+        "id": 99,
+        "name": "Changed"
+      },
+      "body": {
+        "id": 99,
+        "name": "Changed"
+      },
+      "steps": "1. PUT /api/categories/1 với body có id=99. 2. Kiểm tra chỉ category id=1 đổi tên; id không bị đổi.",
+      "expectedStatus": 200,
+      "expectedResponse": {
+        "message": "<string>"
+      },
+      "aiLabel": "VALID",
+      "aiReason": "SEC-06/mass-assignment.",
+      "isExtended": true,
+      "extendReason": "AI không xét khả năng client override khóa chính qua body — phổ biến khi API dùng UPDATE toàn field.",
+      "severity": "Medium",
+      "bugId": "",
+      "notes": "",
+      "authBearer": true
+    },
+    {
+      "id": "CATS-TC-037",
+      "api": {
+        "slug": "categories",
+        "name": "FR-14 Quản lý danh mục",
+        "pool": "C",
+        "method": "DELETE",
+        "path": "/api/categories/3"
+      },
+      "name": "Extend: post-condition sau DELETE phải mất khỏi GET",
+      "technique": "Extend",
+      "category": "functional",
+      "precondition": "Backend http://localhost:3000 đang chạy; DB đã seed 5 sản phẩm, 3 category, user test@eshop.com/Test1234! và admin@eshop.com/Admin123!. Có admin token hợp lệ (đăng nhập admin@eshop.com/Admin123!).",
+      "testData": {
+        "id": 3
+      },
+      "body": {},
+      "steps": "1. DELETE /api/categories/3 (200). 2. GET /api/categories → không còn id=3.",
+      "expectedStatus": 200,
+      "expectedResponse": {
+        "length": "<number>"
+      },
+      "aiLabel": "VALID",
+      "aiReason": "Kiểm tra trạng thái sau thao tác.",
+      "isExtended": true,
+      "extendReason": "AI chỉ assert response message, không verify persistence — bỏ sót lỗi 'trả 200 nhưng không xóa'.",
+      "severity": "",
+      "bugId": "",
+      "notes": "",
+      "authBearer": true
+    },
+    {
+      "id": "CATS-TC-038",
+      "api": {
+        "slug": "categories",
+        "name": "FR-14 Quản lý danh mục",
+        "pool": "C",
+        "method": "DELETE",
+        "path": "/api/categories/1%20OR%201%3D1"
+      },
+      "name": "Extend: SQLi trong path param id",
+      "technique": "Extend",
+      "category": "security",
+      "precondition": "Backend http://localhost:3000 đang chạy; DB đã seed 5 sản phẩm, 3 category, user test@eshop.com/Test1234! và admin@eshop.com/Admin123!. Có admin token hợp lệ (đăng nhập admin@eshop.com/Admin123!).",
+      "testData": {
+        "id": "1 OR 1=1"
+      },
+      "body": {},
+      "steps": "1. DELETE /api/categories/1%20OR%201%3D1. 2. Kiểm tra không category nào bị xóa nhầm.",
+      "expectedStatus": 404,
+      "expectedResponse": {
+        "error": "<string>"
+      },
+      "aiLabel": "VALID",
+      "aiReason": "SEC-05 trên path param.",
+      "isExtended": true,
+      "extendReason": "AI chỉ test SQLi ở body/query, quên path param — dù server.js dùng placeholder ở đây, vẫn cần case phủ.",
+      "severity": "High",
+      "bugId": "",
+      "notes": "",
+      "authBearer": true
+    }
+  ]
+}
