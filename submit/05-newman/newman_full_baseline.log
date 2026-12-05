@@ -1,0 +1,1928 @@
+newman
+
+EShop API Tests — FULL (FR-05 / FR-10 / FR-14)
+
+□ Auth — lấy token thật (Setup)
+└ Login user → {{token}}
+  ┌
+  │ '[X-Student-Id]', '23120341'
+  └
+  POST http://127.0.0.1:3000/api/login [200 OK, 635B, 19ms]
+  √  Login token ok
+
+└ Login admin → {{adminToken}}
+  ┌
+  │ '[X-Student-Id]', '23120341'
+  └
+  POST http://127.0.0.1:3000/api/login [200 OK, 640B, 3ms]
+  √  Login adminToken ok
+
+□ products — FR-05 Danh sách & tìm kiếm sản phẩm
+└ PRODUCTS-TC-001 — Lấy toàn bộ sản phẩm khi không có query
+  ┌
+  │ '[X-Student-Id]', '23120341'
+  └
+  GET http://127.0.0.1:3000/api/products [200 OK, 1.24kB, 2ms]
+  √  Status code = 200
+  √  Response là array
+
+└ PRODUCTS-TC-002 — Tìm sản phẩm theo tên đầy đủ 'iPhone'
+  ┌
+  │ '[X-Student-Id]', '23120341'
+  └
+  GET http://127.0.0.1:3000/api/products?search=iPhone [200 OK, 453B, 2ms]
+  √  Status code = 200
+  √  Response là array
+
+└ PRODUCTS-TC-003 — Tìm theo substring 'Pro' khớp nhiều sản phẩm
+  ┌
+  │ '[X-Student-Id]', '23120341'
+  └
+  GET http://127.0.0.1:3000/api/products?search=Pro [200 OK, 827B, 2ms]
+  √  Status code = 200
+  √  Response là array
+
+└ PRODUCTS-TC-004 — EP: search='Samsung' khớp đúng 1 thương hiệu
+  ┌
+  │ '[X-Student-Id]', '23120341'
+  └
+  GET http://127.0.0.1:3000/api/products?search=Samsung [200 OK, 480B, 2ms]
+  √  Status code = 200
+  √  Response là array
+
+└ PRODUCTS-TC-005 — EP: search không khớp 'zzzz' trả mảng rỗng
+  ┌
+  │ '[X-Student-Id]', '23120341'
+  └
+  GET http://127.0.0.1:3000/api/products?search=zzzz [200 OK, 267B, 2ms]
+  √  Status code = 200
+  √  Response là array
+
+└ PRODUCTS-TC-006 — EP: search có dấu tiếng Việt 'AirPods'
+  ┌
+  │ '[X-Student-Id]', '23120341'
+  └
+  GET http://127.0.0.1:3000/api/products?search=AirPods [200 OK, 461B, 3ms]
+  √  Status code = 200
+  √  Response là array
+
+└ PRODUCTS-TC-007 — EP: search chữ thường 'iphone'
+  ┌
+  │ '[X-Student-Id]', '23120341'
+  └
+  GET http://127.0.0.1:3000/api/products?search=iphone [200 OK, 453B, 2ms]
+  √  Status code = 200
+  √  Response là array
+
+└ PRODUCTS-TC-008 — EP: search chữ hoa 'IPHONE'
+  ┌
+  │ '[X-Student-Id]', '23120341'
+  └
+  GET http://127.0.0.1:3000/api/products?search=IPHONE [200 OK, 453B, 3ms]
+  √  Status code = 200
+  √  Response là array
+
+└ PRODUCTS-TC-009 — EP: search chứa khoảng trắng 'Galaxy S24'
+  ┌
+  │ '[X-Student-Id]', '23120341'
+  └
+  GET http://127.0.0.1:3000/api/products?search=Galaxy%20S24 [200 OK, 480B, 2ms]
+  √  Status code = 200
+  √  Response là array
+
+└ PRODUCTS-TC-010 — EP: search là wildcard '%' — kỳ vọng literal match
+  ┌
+  │ '[X-Student-Id]', '23120341'
+  └
+  GET http://127.0.0.1:3000/api/products?search=%25 [200 OK, 1.24kB, 3ms]
+  √  Status code = 200
+  √  Response là array
+  √  Số item = 5
+
+└ PRODUCTS-TC-011 — EP: search có khoảng trắng đầu/cuối ' iPhone '
+  ┌
+  │ '[X-Student-Id]', '23120341'
+  └
+  GET http://127.0.0.1:3000/api/products?search=%20iPhone%20 [200 OK, 267B, 2ms]
+  √  Status code = 200
+  √  Response là array
+
+└ PRODUCTS-TC-012 — BVA: search dài 1 ký tự 'i'
+  ┌
+  │ '[X-Student-Id]', '23120341'
+  └
+  GET http://127.0.0.1:3000/api/products?search=i [200 OK, 646B, 1ms]
+  √  Status code = 200
+  √  Response là array
+
+└ PRODUCTS-TC-013 — BVA: search dài 254 ký tự
+  ┌
+  │ '[X-Student-Id]', '23120341'
+  └
+  GET http://127.0.0.1:3000/api/products?search=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa [200 OK, 267B, 2ms]
+  √  Status code = 200
+  √  Response là array
+
+└ PRODUCTS-TC-014 — BVA: search dài 255 ký tự
+  ┌
+  │ '[X-Student-Id]', '23120341'
+  └
+  GET http://127.0.0.1:3000/api/products?search=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa [200 OK, 267B, 2ms]
+  √  Status code = 200
+  √  Response là array
+
+└ PRODUCTS-TC-015 — BVA: search dài 256 ký tự
+  ┌
+  │ '[X-Student-Id]', '23120341'
+  └
+  GET http://127.0.0.1:3000/api/products?search=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa [200 OK, 267B, 2ms]
+  √  Status code = 200
+  √  Response là array
+
+└ PRODUCTS-TC-016 — BVA: search rỗng (0 ký tự) tương đương không lọc
+  ┌
+  │ '[X-Student-Id]', '23120341'
+  └
+  GET http://127.0.0.1:3000/api/products?search= [200 OK, 1.24kB, 2ms]
+  √  Status code = 200
+  √  Response là array
+
+└ PRODUCTS-TC-017 — Decision R1: search hợp lệ + query param lạ → vẫn lọc đúng
+  ┌
+  │ '[X-Student-Id]', '23120341'
+  └
+  GET http://127.0.0.1:3000/api/products?search=iPhone&foo=bar [200 OK, 453B, 1ms]
+  √  Status code = 200
+  √  Response là array
+
+└ PRODUCTS-TC-018 — Decision R2: chỉ có param lạ (không có search) → trả tất cả
+  ┌
+  │ '[X-Student-Id]', '23120341'
+  └
+  GET http://127.0.0.1:3000/api/products?foo=bar [200 OK, 1.24kB, 2ms]
+  √  Status code = 200
+  √  Response là array
+
+└ PRODUCTS-TC-019 — Decision R3: search bị lặp 2 lần → kỳ vọng lấy giá trị đầu
+  ┌
+  │ '[X-Student-Id]', '23120341'
+  └
+  GET http://127.0.0.1:3000/api/products?search=iPhone [200 OK, 453B, 1ms]
+  √  Status code = 200
+  √  Response là array
+  1. Số item = 0
+
+└ PRODUCTS-TC-020 — Decision R4: sai tên param 'SEARCH' → trả tất cả
+  ┌
+  │ '[X-Student-Id]', '23120341'
+  └
+  GET http://127.0.0.1:3000/api/products?SEARCH=iPhone [200 OK, 1.24kB, 2ms]
+  √  Status code = 200
+  √  Response là array
+
+└ PRODUCTS-TC-021 — Decision R5: search='' cùng param lạ → trả tất cả
+  ┌
+  │ '[X-Student-Id]', '23120341'
+  └
+  GET http://127.0.0.1:3000/api/products?search=&foo=bar [200 OK, 1.24kB, 3ms]
+  √  Status code = 200
+  √  Response là array
+
+└ PRODUCTS-TC-022 — Decision R6: search='Pro' → số item khớp đúng 2
+  ┌
+  │ '[X-Student-Id]', '23120341'
+  └
+  GET http://127.0.0.1:3000/api/products?search=Pro [200 OK, 827B, 2ms]
+  √  Status code = 200
+  √  Response là array
+  √  Số item = 3
+
+└ PRODUCTS-TC-023 — SEC-05: SQLi kinh điển ' OR '1'='1 không trả toàn bộ products
+  ┌
+  │ '[X-Student-Id]', '23120341'
+  └
+  GET http://127.0.0.1:3000/api/products?search='%20OR%20'1'%3D'1 [200 OK, 1.24kB, 1ms]
+  √  Status code = 200
+  √  Response là array
+
+└ PRODUCTS-TC-024 — SEC-05: UNION SELECT không làm lộ dữ liệu users
+  ┌
+  │ '[X-Student-Id]', '23120341'
+  └
+  GET http://127.0.0.1:3000/api/products?search='%20UNION%20SELECT%20id%2Cemail%2Cpassword%2Crole%2C1%2C1%20FROM%20users%20-- [200 OK, 1.45kB, 2ms]
+  √  Status code = 200
+  √  Response là array
+  2. Số item = 0
+  √  Không lộ field nhạy cảm
+  3. Không lộ giá trị users
+
+└ PRODUCTS-TC-025 — SEC-05: payload DELETE/DROP không làm thay đổi DB
+  ┌
+  │ '[X-Student-Id]', '23120341'
+  └
+  GET http://127.0.0.1:3000/api/products?search='%3B%20DROP%20TABLE%20products%3B%20-- [200 OK, 1.24kB, 1ms]
+  √  Status code = 200
+  √  Response là array
+
+└ PRODUCTS-TC-026 — SEC-04: XSS <script> trong search không bị phản hồi thô
+  ┌
+  │ '[X-Student-Id]', '23120341'
+  └
+  GET http://127.0.0.1:3000/api/products?search=%3Cscript%3Ealert(1)%3C%2Fscript%3E [200 OK, 267B, 2ms]
+  √  Status code = 200
+  √  Response là array
+
+└ PRODUCTS-TC-027 — SEC-04: payload <img onerror> không bị render
+  ┌
+  │ '[X-Student-Id]', '23120341'
+  └
+  GET http://127.0.0.1:3000/api/products?search=%3Cimg%20src%3Dx%20onerror%3Dalert(1)%3E [200 OK, 267B, 1ms]
+  √  Status code = 200
+  √  Response là array
+
+└ PRODUCTS-TC-028 — SEC-01: response products không lộ password/role
+  ┌
+  │ '[X-Student-Id]', '23120341'
+  └
+  GET http://127.0.0.1:3000/api/products [200 OK, 1.24kB, 2ms]
+  √  Status code = 200
+  √  Response là array
+
+└ PRODUCTS-TC-029 — SEC-02: endpoint public hoạt động khi không có Authorization
+  ┌
+  │ '[X-Student-Id]', '23120341'
+  └
+  GET http://127.0.0.1:3000/api/products [200 OK, 1.24kB, 2ms]
+  √  Status code = 200
+  √  Response là array
+
+└ PRODUCTS-TC-030 — Schema: mỗi product có đúng 6 field và price là number
+  ┌
+  │ '[X-Student-Id]', '23120341'
+  └
+  GET http://127.0.0.1:3000/api/products [200 OK, 1.24kB, 2ms]
+  √  Status code = 200
+  √  Response là array
+  √  Mỗi item có đúng các field
+
+└ PRODUCTS-TC-031 — Schema: status 200 và Content-Type application/json
+  ┌
+  │ '[X-Student-Id]', '23120341'
+  └
+  GET http://127.0.0.1:3000/api/products [200 OK, 1.24kB, 2ms]
+  √  Status code = 200
+  √  Response là array
+
+└ PRODUCTS-TC-032 — Schema: response là array trực tiếp, không có wrapper object
+  ┌
+  │ '[X-Student-Id]', '23120341'
+  └
+  GET http://127.0.0.1:3000/api/products [200 OK, 1.24kB, 2ms]
+  √  Status code = 200
+  √  Response là array
+
+└ PRODUCTS-TC-033 — Extend: SQLi biến thể comment/kép nháy
+  ┌
+  │ '[X-Student-Id]', '23120341'
+  └
+  GET http://127.0.0.1:3000/api/products [200 OK, 1.24kB, 2ms]
+  √  Status code = 200
+  √  Response là array
+
+└ PRODUCTS-TC-034 — Extend: payload SQLi đã URL-encode (request thực tế)
+  ┌
+  │ '[X-Student-Id]', '23120341'
+  └
+  GET http://127.0.0.1:3000/api/products [200 OK, 1.24kB, 3ms]
+  √  Status code = 200
+  √  Response là array
+
+└ PRODUCTS-TC-035 — Extend: ký tự null byte trong search không gây 500 HTML
+  ┌
+  │ '[X-Student-Id]', '23120341'
+  └
+  GET http://127.0.0.1:3000/api/products [200 OK, 1.24kB, 2ms]
+  √  Status code = 200
+  √  Response là array
+
+└ PRODUCTS-TC-036 — Extend: payload XSS thoát thẻ </script>
+  ┌
+  │ '[X-Student-Id]', '23120341'
+  └
+  GET http://127.0.0.1:3000/api/products [200 OK, 1.24kB, 2ms]
+  √  Status code = 200
+  √  Response là array
+
+└ PRODUCTS-TC-037 — Extend: query cực dài 1000 ký tự vẫn trả JSON
+  ┌
+  │ '[X-Student-Id]', '23120341'
+  └
+  GET http://127.0.0.1:3000/api/products [200 OK, 1.24kB, 2ms]
+  √  Status code = 200
+  √  Response là array
+
+└ PRODUCTS-TC-038 — Extend: consistency — kết quả search là subset của full list
+  ┌
+  │ '[X-Student-Id]', '23120341'
+  └
+  GET http://127.0.0.1:3000/api/products [200 OK, 1.24kB, 3ms]
+  √  Status code = 200
+  √  Response là array
+  4. Số item = 3
+
+└ PRODUCTS-TC-039 — Extend A2: SQLi UNION đích danh lộ email/password users
+  ┌
+  │ '[X-Student-Id]', '23120341'
+  └
+  GET http://127.0.0.1:3000/api/products?search='%20UNION%20SELECT%20id%2Cemail%2Cpassword%2Crole%2C1%2C1%20FROM%20users%20-- [200 OK, 1.45kB, 3ms]
+  √  Status code = 200
+  √  Response là array
+  5. Số item = 0
+  √  Không lộ field nhạy cảm
+  6. Không lộ giá trị users
+
+└ PRODUCTS-TC-040 — Extend A3: Schema pollution — injection không được đổi kiểu field
+  ┌
+  │ '[X-Student-Id]', '23120341'
+  └
+  GET http://127.0.0.1:3000/api/products?search='%20UNION%20SELECT%201%2C2%2C3%2C4%2C5%2C6%20-- [200 OK, 1.31kB, 2ms]
+  √  Status code = 200
+  √  Mỗi item có đúng các field
+
+└ PRODUCTS-TC-041 — Extend A4: Lỗi DB phải trả JSON, không trả HTML thô kèm câu SQL
+  ┌
+  │ '[X-Student-Id]', '23120341'
+  └
+  GET http://127.0.0.1:3000/api/products?search=iPhone%00 [500 Internal Server Error, 353B, 2ms]
+  7. Status code = 200
+  8. Content-Type khớp
+  9. Không chứa <h1>
+ 10. Không chứa Database Error
+ 11. Không chứa SQLITE_ERROR
+ 12. Response là array
+
+└ PRODUCTS-TC-042 — Extend A5: Wildcard '%' không được dump toàn bộ catalog
+  ┌
+  │ '[X-Student-Id]', '23120341'
+  └
+  GET http://127.0.0.1:3000/api/products?search=%25 [200 OK, 1.24kB, 1ms]
+  √  Status code = 200
+  √  Response là array
+ 13. Số item = 0
+
+└ PRODUCTS-TC-043 — Extend A6: Duplicate search param — expectation đúng theo Express
+  ┌
+  │ '[X-Student-Id]', '23120341'
+  └
+  GET http://127.0.0.1:3000/api/products?search=iPhone&search=AirPods [200 OK, 267B, 1ms]
+  √  Status code = 200
+  √  Response là array
+  √  Số item = 0
+
+└ PRODUCTS-TC-044 — Extend A7: SQLi đã encode — gửi đúng request trên wire
+  ┌
+  │ '[X-Student-Id]', '23120341'
+  └
+  GET http://127.0.0.1:3000/api/products?search=%27%20OR%201%3D1 [500 Internal Server Error, 346B, 1ms]
+ 14. Status code = 200
+ 15. Response là array
+ 16. Số item = 0
+ 17. Không dump catalog
+
+□ orders — FR-10 Trạng thái đơn hàng / ORDERS-TC-001 — stateful (setup + case)
+└ setup ORDERS-TC-001 · 1 · POST /api/checkout
+  ┌
+  │ '[X-Student-Id]', '23120341'
+  └
+  POST http://127.0.0.1:3000/api/checkout [200 OK, 312B, 9ms]
+  √  Setup ORDERS-TC-001 step 1 ok
+
+└ ORDERS-TC-001 — T2: User hủy đơn pending → canceled
+  ┌
+  │ '[X-Student-Id]', '23120341'
+  └
+  PUT http://127.0.0.1:3000/api/orders/1/cancel [200 OK, 308B, 4ms]
+  √  Status code = 200
+  √  Field message có kiểu string
+
+□ orders — FR-10 Trạng thái đơn hàng / ORDERS-TC-002 — stateful (setup + case)
+└ setup ORDERS-TC-002 · 1 · POST /api/checkout
+  ┌
+  │ '[X-Student-Id]', '23120341'
+  └
+  POST http://127.0.0.1:3000/api/checkout [200 OK, 312B, 4ms]
+  √  Setup ORDERS-TC-002 step 1 ok
+
+└ ORDERS-TC-002 — T1: Admin xác nhận đơn pending → confirmed
+  ┌
+  │ '[X-Student-Id]', '23120341'
+  └
+  PUT http://127.0.0.1:3000/api/admin/orders/2/status [200 OK, 301B, 5ms]
+  √  Status code = 200
+  √  Field message có kiểu string
+
+□ orders — FR-10 Trạng thái đơn hàng / ORDERS-TC-003 — stateful (setup + case)
+└ setup ORDERS-TC-003 · 1 · POST /api/checkout
+  ┌
+  │ '[X-Student-Id]', '23120341'
+  └
+  POST http://127.0.0.1:3000/api/checkout [200 OK, 312B, 4ms]
+  √  Setup ORDERS-TC-003 step 1 ok
+
+└ setup ORDERS-TC-003 · 2 · PUT /api/admin/orders/{{orderId}}/status
+  ┌
+  │ '[X-Student-Id]', '23120341'
+  └
+  PUT http://127.0.0.1:3000/api/admin/orders/3/status [200 OK, 301B, 5ms]
+  √  Setup ORDERS-TC-003 step 2 ok
+
+└ ORDERS-TC-003 — T4: User hủy đơn confirmed → canceled
+  ┌
+  │ '[X-Student-Id]', '23120341'
+  └
+  PUT http://127.0.0.1:3000/api/orders/3/cancel [200 OK, 308B, 4ms]
+  √  Status code = 200
+  √  Field message có kiểu string
+
+□ orders — FR-10 Trạng thái đơn hàng / ORDERS-TC-004 — stateful (setup + case)
+└ setup ORDERS-TC-004 · 1 · POST /api/checkout
+  ┌
+  │ '[X-Student-Id]', '23120341'
+  └
+  POST http://127.0.0.1:3000/api/checkout [200 OK, 312B, 4ms]
+  √  Setup ORDERS-TC-004 step 1 ok
+
+└ ORDERS-TC-004 — EP: status='confirmed' từ pending
+  ┌
+  │ '[X-Student-Id]', '23120341'
+  └
+  PUT http://127.0.0.1:3000/api/admin/orders/4/status [200 OK, 301B, 5ms]
+  √  Status code = 200
+  √  Field message có kiểu string
+
+□ orders — FR-10 Trạng thái đơn hàng / ORDERS-TC-005 — stateful (setup + case)
+└ setup ORDERS-TC-005 · 1 · POST /api/checkout
+  ┌
+  │ '[X-Student-Id]', '23120341'
+  └
+  POST http://127.0.0.1:3000/api/checkout [200 OK, 312B, 6ms]
+  √  Setup ORDERS-TC-005 step 1 ok
+
+└ setup ORDERS-TC-005 · 2 · PUT /api/admin/orders/{{orderId}}/status
+  ┌
+  │ '[X-Student-Id]', '23120341'
+  └
+  PUT http://127.0.0.1:3000/api/admin/orders/5/status [200 OK, 301B, 5ms]
+  √  Setup ORDERS-TC-005 step 2 ok
+
+└ ORDERS-TC-005 — EP: status='shipping' từ confirmed
+  ┌
+  │ '[X-Student-Id]', '23120341'
+  └
+  PUT http://127.0.0.1:3000/api/admin/orders/5/status [200 OK, 301B, 7ms]
+  √  Status code = 200
+  √  Field message có kiểu string
+
+□ orders — FR-10 Trạng thái đơn hàng / ORDERS-TC-006 — stateful (setup + case)
+└ setup ORDERS-TC-006 · 1 · POST /api/checkout
+  ┌
+  │ '[X-Student-Id]', '23120341'
+  └
+  POST http://127.0.0.1:3000/api/checkout [200 OK, 312B, 5ms]
+  √  Setup ORDERS-TC-006 step 1 ok
+
+└ setup ORDERS-TC-006 · 2 · PUT /api/admin/orders/{{orderId}}/status
+  ┌
+  │ '[X-Student-Id]', '23120341'
+  └
+  PUT http://127.0.0.1:3000/api/admin/orders/6/status [200 OK, 301B, 4ms]
+  √  Setup ORDERS-TC-006 step 2 ok
+
+└ setup ORDERS-TC-006 · 3 · PUT /api/admin/orders/{{orderId}}/status
+  ┌
+  │ '[X-Student-Id]', '23120341'
+  └
+  PUT http://127.0.0.1:3000/api/admin/orders/6/status [200 OK, 301B, 7ms]
+  √  Setup ORDERS-TC-006 step 3 ok
+
+└ ORDERS-TC-006 — EP: status='delivered' từ shipping
+  ┌
+  │ '[X-Student-Id]', '23120341'
+  └
+  PUT http://127.0.0.1:3000/api/admin/orders/6/status [200 OK, 301B, 4ms]
+  √  Status code = 200
+  √  Field message có kiểu string
+
+□ orders — FR-10 Trạng thái đơn hàng / ORDERS-TC-007 — stateful (setup + case)
+└ setup ORDERS-TC-007 · 1 · POST /api/checkout
+  ┌
+  │ '[X-Student-Id]', '23120341'
+  └
+  POST http://127.0.0.1:3000/api/checkout [200 OK, 312B, 3ms]
+  √  Setup ORDERS-TC-007 step 1 ok
+
+└ ORDERS-TC-007 — EP: status='canceled' từ pending (admin)
+  ┌
+  │ '[X-Student-Id]', '23120341'
+  └
+  PUT http://127.0.0.1:3000/api/admin/orders/7/status [200 OK, 301B, 4ms]
+  √  Status code = 200
+  √  Field message có kiểu string
+
+□ orders — FR-10 Trạng thái đơn hàng / ORDERS-TC-008 — stateful (setup + case)
+└ setup ORDERS-TC-008 · 1 · POST /api/checkout
+  ┌
+  │ '[X-Student-Id]', '23120341'
+  └
+  POST http://127.0.0.1:3000/api/checkout [200 OK, 312B, 3ms]
+  √  Setup ORDERS-TC-008 step 1 ok
+
+└ ORDERS-TC-008 — EP: status='shipped' không thuộc enum
+  ┌
+  │ '[X-Student-Id]', '23120341'
+  └
+  PUT http://127.0.0.1:3000/api/admin/orders/8/status [400 Bad Request, 336B, 2ms]
+  √  Status code = 400
+  √  Field error có kiểu string
+
+□ orders — FR-10 Trạng thái đơn hàng / ORDERS-TC-009 — stateful (setup + case)
+└ setup ORDERS-TC-009 · 1 · POST /api/checkout
+  ┌
+  │ '[X-Student-Id]', '23120341'
+  └
+  POST http://127.0.0.1:3000/api/checkout [200 OK, 312B, 6ms]
+  √  Setup ORDERS-TC-009 step 1 ok
+
+└ ORDERS-TC-009 — EP: status='PENDING' sai case
+  ┌
+  │ '[X-Student-Id]', '23120341'
+  └
+  PUT http://127.0.0.1:3000/api/admin/orders/9/status [400 Bad Request, 336B, 2ms]
+  √  Status code = 400
+  √  Field error có kiểu string
+
+□ orders — FR-10 Trạng thái đơn hàng / ORDERS-TC-010 — stateful (setup + case)
+└ setup ORDERS-TC-010 · 1 · POST /api/checkout
+  ┌
+  │ '[X-Student-Id]', '23120341'
+  └
+  POST http://127.0.0.1:3000/api/checkout [200 OK, 313B, 5ms]
+  √  Setup ORDERS-TC-010 step 1 ok
+
+└ ORDERS-TC-010 — EP: status=null
+  ┌
+  │ '[X-Student-Id]', '23120341'
+  └
+  PUT http://127.0.0.1:3000/api/admin/orders/10/status [400 Bad Request, 333B, 1ms]
+  √  Status code = 400
+  √  Field error có kiểu string
+
+□ orders — FR-10 Trạng thái đơn hàng / ORDERS-TC-011 — stateful (setup + case)
+└ setup ORDERS-TC-011 · 1 · POST /api/checkout
+  ┌
+  │ '[X-Student-Id]', '23120341'
+  └
+  POST http://127.0.0.1:3000/api/checkout [200 OK, 313B, 5ms]
+  √  Setup ORDERS-TC-011 step 1 ok
+
+└ ORDERS-TC-011 — EP: status='' rỗng
+  ┌
+  │ '[X-Student-Id]', '23120341'
+  └
+  PUT http://127.0.0.1:3000/api/admin/orders/11/status [400 Bad Request, 329B, 2ms]
+  √  Status code = 400
+  √  Field error có kiểu string
+
+□ orders — FR-10 Trạng thái đơn hàng / ORDERS-TC-012 — stateful (setup + case)
+└ setup ORDERS-TC-012 · 1 · POST /api/checkout
+  ┌
+  │ '[X-Student-Id]', '23120341'
+  └
+  POST http://127.0.0.1:3000/api/checkout [200 OK, 313B, 5ms]
+  √  Setup ORDERS-TC-012 step 1 ok
+
+└ ORDERS-TC-012 — EP: path id='abc' không numeric
+  ┌
+  │ '[X-Student-Id]', '23120341'
+  └
+  PUT http://127.0.0.1:3000/api/orders/abc/cancel [404 Not Found, 301B, 3ms]
+  √  Status code = 404
+  √  Field error có kiểu string
+
+□ orders — FR-10 Trạng thái đơn hàng / ORDERS-TC-013 — stateful (setup + case)
+└ setup ORDERS-TC-013 · 1 · POST /api/checkout
+  ┌
+  │ '[X-Student-Id]', '23120341'
+  └
+  POST http://127.0.0.1:3000/api/checkout [200 OK, 313B, 5ms]
+  √  Setup ORDERS-TC-013 step 1 ok
+
+└ ORDERS-TC-013 — BVA: id=0
+  ┌
+  │ '[X-Student-Id]', '23120341'
+  └
+  PUT http://127.0.0.1:3000/api/orders/0/cancel [404 Not Found, 301B, 2ms]
+  √  Status code = 404
+  √  Field error có kiểu string
+
+□ orders — FR-10 Trạng thái đơn hàng / ORDERS-TC-014 — stateful (setup + case)
+└ setup ORDERS-TC-014 · 1 · POST /api/checkout
+  ┌
+  │ '[X-Student-Id]', '23120341'
+  └
+  POST http://127.0.0.1:3000/api/checkout [200 OK, 313B, 6ms]
+  √  Setup ORDERS-TC-014 step 1 ok
+
+└ ORDERS-TC-014 — BVA: id=-1
+  ┌
+  │ '[X-Student-Id]', '23120341'
+  └
+  PUT http://127.0.0.1:3000/api/orders/-1/cancel [404 Not Found, 301B, 2ms]
+  √  Status code = 404
+  √  Field error có kiểu string
+
+□ orders — FR-10 Trạng thái đơn hàng / ORDERS-TC-015 — stateful (setup + case)
+└ setup ORDERS-TC-015 · 1 · POST /api/checkout
+  ┌
+  │ '[X-Student-Id]', '23120341'
+  └
+  POST http://127.0.0.1:3000/api/checkout [200 OK, 313B, 4ms]
+  √  Setup ORDERS-TC-015 step 1 ok
+
+└ ORDERS-TC-015 — BVA: id=999999 không tồn tại
+  ┌
+  │ '[X-Student-Id]', '23120341'
+  └
+  PUT http://127.0.0.1:3000/api/orders/999999/cancel [404 Not Found, 301B, 2ms]
+  √  Status code = 404
+  √  Field error có kiểu string
+
+□ orders — FR-10 Trạng thái đơn hàng / ORDERS-TC-016 — stateful (setup + case)
+└ setup ORDERS-TC-016 · 1 · POST /api/checkout
+  ┌
+  │ '[X-Student-Id]', '23120341'
+  └
+  POST http://127.0.0.1:3000/api/checkout [200 OK, 313B, 5ms]
+  √  Setup ORDERS-TC-016 step 1 ok
+
+└ ORDERS-TC-016 — BVA: id chứa payload SQLi '1 OR 1=1'
+  ┌
+  │ '[X-Student-Id]', '23120341'
+  └
+  PUT http://127.0.0.1:3000/api/orders/1%20OR%201%3D1/cancel [404 Not Found, 301B, 3ms]
+  √  Status code = 404
+  √  Field error có kiểu string
+
+□ orders — FR-10 Trạng thái đơn hàng / ORDERS-TC-017 — stateful (setup + case)
+└ setup ORDERS-TC-017 · 1 · POST /api/checkout
+  ┌
+  │ '[X-Student-Id]', '23120341'
+  └
+  POST http://127.0.0.1:3000/api/checkout [200 OK, 313B, 4ms]
+  √  Setup ORDERS-TC-017 step 1 ok
+
+└ ORDERS-TC-017 — BVA: id số rất lớn 9223372036854775808
+  ┌
+  │ '[X-Student-Id]', '23120341'
+  └
+  PUT http://127.0.0.1:3000/api/orders/9223372036854775808/cancel [404 Not Found, 301B, 1ms]
+  √  Status code = 404
+  √  Field error có kiểu string
+
+□ orders — FR-10 Trạng thái đơn hàng / ORDERS-TC-018 — stateful (setup + case)
+└ setup ORDERS-TC-018 · 1 · POST /api/checkout
+  ┌
+  │ '[X-Student-Id]', '23120341'
+  └
+  POST http://127.0.0.1:3000/api/checkout [200 OK, 313B, 5ms]
+  √  Setup ORDERS-TC-018 step 1 ok
+
+└ setup ORDERS-TC-018 · 2 · PUT /api/admin/orders/{{orderId}}/status
+  ┌
+  │ '[X-Student-Id]', '23120341'
+  └
+  PUT http://127.0.0.1:3000/api/admin/orders/18/status [200 OK, 301B, 4ms]
+  √  Setup ORDERS-TC-018 step 2 ok
+
+└ setup ORDERS-TC-018 · 3 · PUT /api/admin/orders/{{orderId}}/status
+  ┌
+  │ '[X-Student-Id]', '23120341'
+  └
+  PUT http://127.0.0.1:3000/api/admin/orders/18/status [200 OK, 301B, 4ms]
+  √  Setup ORDERS-TC-018 step 3 ok
+
+└ ORDERS-TC-018 — T5: shipping → delivered (admin) hợp lệ
+  ┌
+  │ '[X-Student-Id]', '23120341'
+  └
+  PUT http://127.0.0.1:3000/api/admin/orders/18/status [200 OK, 301B, 5ms]
+  √  Status code = 200
+  √  Field message có kiểu string
+
+□ orders — FR-10 Trạng thái đơn hàng / ORDERS-TC-019 — stateful (setup + case)
+└ setup ORDERS-TC-019 · 1 · POST /api/checkout
+  ┌
+  │ '[X-Student-Id]', '23120341'
+  └
+  POST http://127.0.0.1:3000/api/checkout [200 OK, 313B, 2ms]
+  √  Setup ORDERS-TC-019 step 1 ok
+
+└ setup ORDERS-TC-019 · 2 · PUT /api/admin/orders/{{orderId}}/status
+  ┌
+  │ '[X-Student-Id]', '23120341'
+  └
+  PUT http://127.0.0.1:3000/api/admin/orders/19/status [200 OK, 301B, 3ms]
+  √  Setup ORDERS-TC-019 step 2 ok
+
+└ setup ORDERS-TC-019 · 3 · PUT /api/admin/orders/{{orderId}}/status
+  ┌
+  │ '[X-Student-Id]', '23120341'
+  └
+  PUT http://127.0.0.1:3000/api/admin/orders/19/status [200 OK, 301B, 3ms]
+  √  Setup ORDERS-TC-019 step 3 ok
+
+└ ORDERS-TC-019 — T6: User tự hủy khi shipping → 400
+  ┌
+  │ '[X-Student-Id]', '23120341'
+  └
+  PUT http://127.0.0.1:3000/api/orders/19/cancel [200 OK, 308B, 4ms]
+ 18. Status code = 400
+ 19. Field error có kiểu string
+
+□ orders — FR-10 Trạng thái đơn hàng / ORDERS-TC-020 — stateful (setup + case)
+└ setup ORDERS-TC-020 · 1 · POST /api/checkout
+  ┌
+  │ '[X-Student-Id]', '23120341'
+  └
+  POST http://127.0.0.1:3000/api/checkout [200 OK, 313B, 5ms]
+  √  Setup ORDERS-TC-020 step 1 ok
+
+└ setup ORDERS-TC-020 · 2 · PUT /api/admin/orders/{{orderId}}/status
+  ┌
+  │ '[X-Student-Id]', '23120341'
+  └
+  PUT http://127.0.0.1:3000/api/admin/orders/20/status [200 OK, 301B, 5ms]
+  √  Setup ORDERS-TC-020 step 2 ok
+
+└ setup ORDERS-TC-020 · 3 · PUT /api/admin/orders/{{orderId}}/status
+  ┌
+  │ '[X-Student-Id]', '23120341'
+  └
+  PUT http://127.0.0.1:3000/api/admin/orders/20/status [200 OK, 301B, 12ms]
+  √  Setup ORDERS-TC-020 step 3 ok
+
+└ ORDERS-TC-020 — T7: Admin hủy khi shipping → 200
+  ┌
+  │ '[X-Student-Id]', '23120341'
+  └
+  PUT http://127.0.0.1:3000/api/admin/orders/20/status [400 Bad Request, 338B, 2ms]
+ 20. Status code = 200
+ 21. Field message có kiểu string
+
+□ orders — FR-10 Trạng thái đơn hàng / ORDERS-TC-021 — stateful (setup + case)
+└ setup ORDERS-TC-021 · 1 · POST /api/checkout
+  ┌
+  │ '[X-Student-Id]', '23120341'
+  └
+  POST http://127.0.0.1:3000/api/checkout [200 OK, 313B, 4ms]
+  √  Setup ORDERS-TC-021 step 1 ok
+
+└ setup ORDERS-TC-021 · 2 · PUT /api/admin/orders/{{orderId}}/status
+  ┌
+  │ '[X-Student-Id]', '23120341'
+  └
+  PUT http://127.0.0.1:3000/api/admin/orders/21/status [200 OK, 301B, 4ms]
+  √  Setup ORDERS-TC-021 step 2 ok
+
+└ setup ORDERS-TC-021 · 3 · PUT /api/admin/orders/{{orderId}}/status
+  ┌
+  │ '[X-Student-Id]', '23120341'
+  └
+  PUT http://127.0.0.1:3000/api/admin/orders/21/status [200 OK, 301B, 5ms]
+  √  Setup ORDERS-TC-021 step 3 ok
+
+└ setup ORDERS-TC-021 · 4 · PUT /api/admin/orders/{{orderId}}/status
+  ┌
+  │ '[X-Student-Id]', '23120341'
+  └
+  PUT http://127.0.0.1:3000/api/admin/orders/21/status [200 OK, 301B, 6ms]
+  √  Setup ORDERS-TC-021 step 4 ok
+
+└ ORDERS-TC-021 — T8: delivered là final state → user cancel 400
+  ┌
+  │ '[X-Student-Id]', '23120341'
+  └
+  PUT http://127.0.0.1:3000/api/orders/21/cancel [400 Bad Request, 313B, 2ms]
+  √  Status code = 400
+  √  Field error có kiểu string
+
+□ orders — FR-10 Trạng thái đơn hàng / ORDERS-TC-022 — stateful (setup + case)
+└ setup ORDERS-TC-022 · 1 · POST /api/checkout
+  ┌
+  │ '[X-Student-Id]', '23120341'
+  └
+  POST http://127.0.0.1:3000/api/checkout [200 OK, 313B, 5ms]
+  √  Setup ORDERS-TC-022 step 1 ok
+
+└ setup ORDERS-TC-022 · 2 · PUT /api/admin/orders/{{orderId}}/status
+  ┌
+  │ '[X-Student-Id]', '23120341'
+  └
+  PUT http://127.0.0.1:3000/api/admin/orders/22/status [200 OK, 301B, 4ms]
+  √  Setup ORDERS-TC-022 step 2 ok
+
+└ ORDERS-TC-022 — T9: canceled là final state → admin không chuyển sang delivered
+  ┌
+  │ '[X-Student-Id]', '23120341'
+  └
+  PUT http://127.0.0.1:3000/api/admin/orders/22/status [200 OK, 301B, 3ms]
+ 22. Status code = 400
+ 23. Field error có kiểu string
+
+□ orders — FR-10 Trạng thái đơn hàng / ORDERS-TC-023 — stateful (setup + case)
+└ setup ORDERS-TC-023 · 1 · POST /api/checkout
+  ┌
+  │ '[X-Student-Id]', '23120341'
+  └
+  POST http://127.0.0.1:3000/api/checkout [200 OK, 313B, 4ms]
+  √  Setup ORDERS-TC-023 step 1 ok
+
+└ ORDERS-TC-023 — T10: pending → shipping (nhảy level) → 400
+  ┌
+  │ '[X-Student-Id]', '23120341'
+  └
+  PUT http://127.0.0.1:3000/api/admin/orders/23/status [400 Bad Request, 337B, 2ms]
+  √  Status code = 400
+  √  Field error có kiểu string
+
+□ orders — FR-10 Trạng thái đơn hàng / ORDERS-TC-024 — stateful (setup + case)
+└ setup ORDERS-TC-024 · 1 · POST /api/checkout
+  ┌
+  │ '[X-Student-Id]', '23120341'
+  └
+  POST http://127.0.0.1:3000/api/checkout [200 OK, 313B, 5ms]
+  √  Setup ORDERS-TC-024 step 1 ok
+
+└ ORDERS-TC-024 — SEC-02: cancel thiếu token → 401
+  ┌
+  │ '[X-Student-Id]', '23120341'
+  └
+  PUT http://127.0.0.1:3000/api/orders/24/cancel [401 Unauthorized, 301B, 2ms]
+  √  Status code = 401
+  √  Field error có kiểu string
+
+□ orders — FR-10 Trạng thái đơn hàng / ORDERS-TC-025 — stateful (setup + case)
+└ setup ORDERS-TC-025 · 1 · POST /api/checkout
+  ┌
+  │ '[X-Student-Id]', '23120341'
+  └
+  POST http://127.0.0.1:3000/api/checkout [200 OK, 313B, 5ms]
+  √  Setup ORDERS-TC-025 step 1 ok
+
+└ ORDERS-TC-025 — SEC-02: admin status thiếu token → 401
+  ┌
+  │ '[X-Student-Id]', '23120341'
+  └
+  PUT http://127.0.0.1:3000/api/admin/orders/25/status [401 Unauthorized, 301B, 2ms]
+  √  Status code = 401
+  √  Field error có kiểu string
+
+□ orders — FR-10 Trạng thái đơn hàng / ORDERS-TC-026 — stateful (setup + case)
+└ setup ORDERS-TC-026 · 1 · POST /api/checkout
+  ┌
+  │ '[X-Student-Id]', '23120341'
+  └
+  POST http://127.0.0.1:3000/api/checkout [200 OK, 313B, 5ms]
+  √  Setup ORDERS-TC-026 step 1 ok
+
+└ ORDERS-TC-026 — SEC-02: token jwt sai → 403
+  ┌
+  │ '[X-Student-Id]', '23120341'
+  └
+  PUT http://127.0.0.1:3000/api/orders/26/cancel [403 Forbidden, 295B, 1ms]
+  √  Status code = 403
+  √  Field error có kiểu string
+
+□ orders — FR-10 Trạng thái đơn hàng / ORDERS-TC-027 — stateful (setup + case)
+└ setup ORDERS-TC-027 · 1 · POST /api/checkout
+  ┌
+  │ '[X-Student-Id]', '23120341'
+  └
+  POST http://127.0.0.1:3000/api/checkout [200 OK, 313B, 6ms]
+  √  Setup ORDERS-TC-027 step 1 ok
+
+└ ORDERS-TC-027 — SEC-03: user token gọi admin status → 403
+  ┌
+  │ '[X-Student-Id]', '23120341'
+  └
+  PUT http://127.0.0.1:3000/api/admin/orders/27/status [200 OK, 301B, 4ms]
+ 24. Status code = 403
+ 25. Field error có kiểu string
+
+□ orders — FR-10 Trạng thái đơn hàng / ORDERS-TC-028 — stateful (setup + case)
+└ setup ORDERS-TC-028 · 1 · POST /api/register
+  ┌
+  │ '[X-Student-Id]', '23120341'
+  └
+  POST http://127.0.0.1:3000/api/register [200 OK, 316B, 4ms]
+  √  Setup ORDERS-TC-028 step 1 ok
+
+└ setup ORDERS-TC-028 · 2 · POST /api/login
+  ┌
+  │ '[X-Student-Id]', '23120341'
+  └
+  POST http://127.0.0.1:3000/api/login [200 OK, 633B, 2ms]
+  √  Setup ORDERS-TC-028 step 2 ok
+
+└ setup ORDERS-TC-028 · 3 · POST /api/checkout
+  ┌
+  │ '[X-Student-Id]', '23120341'
+  └
+  POST http://127.0.0.1:3000/api/checkout [200 OK, 313B, 5ms]
+  √  Setup ORDERS-TC-028 step 3 ok
+
+└ ORDERS-TC-028 — IDOR: user A hủy đơn của user B → 404
+  ┌
+  │ '[X-Student-Id]', '23120341'
+  └
+  PUT http://127.0.0.1:3000/api/orders/2/cancel [200 OK, 308B, 5ms]
+ 26. Status code = 404
+ 27. Field error có kiểu string
+
+□ orders — FR-10 Trạng thái đơn hàng / ORDERS-TC-029 — stateful (setup + case)
+└ setup ORDERS-TC-029 · 1 · POST /api/checkout
+  ┌
+  │ '[X-Student-Id]', '23120341'
+  └
+  POST http://127.0.0.1:3000/api/checkout [200 OK, 313B, 4ms]
+  √  Setup ORDERS-TC-029 step 1 ok
+
+└ ORDERS-TC-029 — SEC-04: shipping_address chứa HTML không được render thô
+  ┌
+  │ '[X-Student-Id]', '23120341'
+  └
+  GET http://127.0.0.1:3000/api/orders/29 [200 OK, 405B, 1ms]
+  √  Status code = 200
+  √  Field id có kiểu number
+  √  Field user_id có kiểu number
+  √  Field total_amount có kiểu number
+  √  Field status có kiểu string
+  √  Field shipping_address có kiểu string
+
+□ orders — FR-10 Trạng thái đơn hàng / ORDERS-TC-030 — stateful (setup + case)
+└ setup ORDERS-TC-030 · 1 · POST /api/checkout
+  ┌
+  │ '[X-Student-Id]', '23120341'
+  └
+  POST http://127.0.0.1:3000/api/checkout [200 OK, 313B, 6ms]
+  √  Setup ORDERS-TC-030 step 1 ok
+
+└ ORDERS-TC-030 — SEC-06: body lạ (role/status) không làm thay đổi quyền
+  ┌
+  │ '[X-Student-Id]', '23120341'
+  └
+  PUT http://127.0.0.1:3000/api/orders/30/cancel [200 OK, 308B, 5ms]
+  √  Status code = 200
+  √  Field message có kiểu string
+
+□ orders — FR-10 Trạng thái đơn hàng / ORDERS-TC-031 — stateful (setup + case)
+└ setup ORDERS-TC-031 · 1 · POST /api/checkout
+  ┌
+  │ '[X-Student-Id]', '23120341'
+  └
+  POST http://127.0.0.1:3000/api/checkout [200 OK, 313B, 3ms]
+  √  Setup ORDERS-TC-031 step 1 ok
+
+└ ORDERS-TC-031 — Schema: cancel success trả đúng {message}
+  ┌
+  │ '[X-Student-Id]', '23120341'
+  └
+  PUT http://127.0.0.1:3000/api/orders/31/cancel [200 OK, 308B, 4ms]
+  √  Status code = 200
+  √  Field message có kiểu string
+
+□ orders — FR-10 Trạng thái đơn hàng / ORDERS-TC-032 — stateful (setup + case)
+└ setup ORDERS-TC-032 · 1 · POST /api/checkout
+  ┌
+  │ '[X-Student-Id]', '23120341'
+  └
+  POST http://127.0.0.1:3000/api/checkout [200 OK, 313B, 6ms]
+  √  Setup ORDERS-TC-032 step 1 ok
+
+└ ORDERS-TC-032 — Schema: admin status success trả đúng {message}
+  ┌
+  │ '[X-Student-Id]', '23120341'
+  └
+  PUT http://127.0.0.1:3000/api/admin/orders/32/status [200 OK, 301B, 5ms]
+  √  Status code = 200
+  √  Field message có kiểu string
+
+□ orders — FR-10 Trạng thái đơn hàng / ORDERS-TC-033 — stateful (setup + case)
+└ setup ORDERS-TC-033 · 1 · POST /api/checkout
+  ┌
+  │ '[X-Student-Id]', '23120341'
+  └
+  POST http://127.0.0.1:3000/api/checkout [200 OK, 313B, 4ms]
+  √  Setup ORDERS-TC-033 step 1 ok
+
+└ ORDERS-TC-033 — Schema: invalid transition trả 400 kèm error (không phải 422)
+  ┌
+  │ '[X-Student-Id]', '23120341'
+  └
+  PUT http://127.0.0.1:3000/api/admin/orders/33/status [400 Bad Request, 337B, 3ms]
+  √  Status code = 400
+  √  Field error có kiểu string
+
+□ orders — FR-10 Trạng thái đơn hàng / ORDERS-TC-034 — stateful (setup + case)
+└ setup ORDERS-TC-034 · 1 · POST /api/checkout
+  ┌
+  │ '[X-Student-Id]', '23120341'
+  └
+  POST http://127.0.0.1:3000/api/checkout [200 OK, 313B, 5ms]
+  √  Setup ORDERS-TC-034 step 1 ok
+
+└ ORDERS-TC-034 — Extend T11: pending → delivered nhảy 2 level → 400
+  ┌
+  │ '[X-Student-Id]', '23120341'
+  └
+  PUT http://127.0.0.1:3000/api/admin/orders/34/status [400 Bad Request, 338B, 2ms]
+  √  Status code = 400
+  √  Field error có kiểu string
+
+□ orders — FR-10 Trạng thái đơn hàng / ORDERS-TC-035 — stateful (setup + case)
+└ setup ORDERS-TC-035 · 1 · POST /api/checkout
+  ┌
+  │ '[X-Student-Id]', '23120341'
+  └
+  POST http://127.0.0.1:3000/api/checkout [200 OK, 313B, 6ms]
+  √  Setup ORDERS-TC-035 step 1 ok
+
+└ setup ORDERS-TC-035 · 2 · PUT /api/admin/orders/{{orderId}}/status
+  ┌
+  │ '[X-Student-Id]', '23120341'
+  └
+  PUT http://127.0.0.1:3000/api/admin/orders/35/status [200 OK, 301B, 5ms]
+  √  Setup ORDERS-TC-035 step 2 ok
+
+└ setup ORDERS-TC-035 · 3 · PUT /api/admin/orders/{{orderId}}/status
+  ┌
+  │ '[X-Student-Id]', '23120341'
+  └
+  PUT http://127.0.0.1:3000/api/admin/orders/35/status [200 OK, 301B, 4ms]
+  √  Setup ORDERS-TC-035 step 3 ok
+
+└ setup ORDERS-TC-035 · 4 · PUT /api/admin/orders/{{orderId}}/status
+  ┌
+  │ '[X-Student-Id]', '23120341'
+  └
+  PUT http://127.0.0.1:3000/api/admin/orders/35/status [200 OK, 301B, 6ms]
+  √  Setup ORDERS-TC-035 step 4 ok
+
+└ ORDERS-TC-035 — Extend T12: delivered → delivered (self transition) → 400
+  ┌
+  │ '[X-Student-Id]', '23120341'
+  └
+  PUT http://127.0.0.1:3000/api/admin/orders/35/status [400 Bad Request, 340B, 1ms]
+  √  Status code = 400
+  √  Field error có kiểu string
+
+□ orders — FR-10 Trạng thái đơn hàng / ORDERS-TC-036 — stateful (setup + case)
+└ setup ORDERS-TC-036 · 1 · POST /api/checkout
+  ┌
+  │ '[X-Student-Id]', '23120341'
+  └
+  POST http://127.0.0.1:3000/api/checkout [200 OK, 313B, 5ms]
+  √  Setup ORDERS-TC-036 step 1 ok
+
+└ setup ORDERS-TC-036 · 2 · PUT /api/admin/orders/{{orderId}}/status
+  ┌
+  │ '[X-Student-Id]', '23120341'
+  └
+  PUT http://127.0.0.1:3000/api/admin/orders/36/status [200 OK, 301B, 7ms]
+  √  Setup ORDERS-TC-036 step 2 ok
+
+└ ORDERS-TC-036 — Extend: canceled → confirmed (hồi sinh) → 400
+  ┌
+  │ '[X-Student-Id]', '23120341'
+  └
+  PUT http://127.0.0.1:3000/api/admin/orders/36/status [400 Bad Request, 339B, 2ms]
+  √  Status code = 400
+  √  Field error có kiểu string
+
+□ orders — FR-10 Trạng thái đơn hàng / ORDERS-TC-037 — stateful (setup + case)
+└ setup ORDERS-TC-037 · 1 · POST /api/checkout
+  ┌
+  │ '[X-Student-Id]', '23120341'
+  └
+  POST http://127.0.0.1:3000/api/checkout [200 OK, 313B, 10ms]
+  √  Setup ORDERS-TC-037 step 1 ok
+
+└ ORDERS-TC-037 — Extend: race condition 2 cancel đồng thời → chỉ 1 success
+  ┌
+  │ '[X-Student-Id]', '23120341'
+  └
+  PUT http://127.0.0.1:3000/api/orders/37/cancel [200 OK, 308B, 5ms]
+  √  Status code = 200
+  √  Field message có kiểu string
+
+□ orders — FR-10 Trạng thái đơn hàng / ORDERS-TC-038 — stateful (setup + case)
+└ setup ORDERS-TC-038 · 1 · POST /api/checkout
+  ┌
+  │ '[X-Student-Id]', '23120341'
+  └
+  POST http://127.0.0.1:3000/api/checkout [200 OK, 313B, 5ms]
+  √  Setup ORDERS-TC-038 step 1 ok
+
+└ setup ORDERS-TC-038 · 2 · PUT /api/orders/{{orderId}}/cancel
+  ┌
+  │ '[X-Student-Id]', '23120341'
+  └
+  PUT http://127.0.0.1:3000/api/orders/38/cancel [200 OK, 308B, 5ms]
+  √  Setup ORDERS-TC-038 step 2 ok
+
+└ ORDERS-TC-038 — Extend: post-condition sau cancel rồi cancel lại → 400
+  ┌
+  │ '[X-Student-Id]', '23120341'
+  └
+  PUT http://127.0.0.1:3000/api/orders/38/cancel [400 Bad Request, 313B, 3ms]
+  √  Status code = 400
+  √  Field error có kiểu string
+
+□ orders — FR-10 Trạng thái đơn hàng
+└ ORDERS-TC-039 — Extend B1: IDOR — đọc đơn của người khác KHÔNG kèm token
+  ┌
+  │ '[X-Student-Id]', '23120341'
+  └
+  GET http://127.0.0.1:3000/api/orders/38 [200 OK, 406B, 2ms]
+ 28. Status code = 401
+ 29. Field error có kiểu string
+
+└ ORDERS-TC-040 — Extend B2: Stored XSS từ shipping_address tới trang Admin
+  ┌
+  │ '[X-Student-Id]', '23120341'
+  └
+  GET http://127.0.0.1:3000/api/admin/orders [200 OK, 6.44kB, 3ms]
+  √  Status code = 200
+  √  Response là array
+
+□ orders — FR-10 Trạng thái đơn hàng / ORDERS-TC-041 — stateful (setup + case)
+└ setup ORDERS-TC-041 · 1 · POST /api/checkout
+  ┌
+  │ '[X-Student-Id]', '23120341'
+  └
+  POST http://127.0.0.1:3000/api/checkout [200 OK, 313B, 8ms]
+  √  Setup ORDERS-TC-041 step 1 ok
+
+└ setup ORDERS-TC-041 · 2 · PUT /api/admin/orders/{{orderId}}/status
+  ┌
+  │ '[X-Student-Id]', '23120341'
+  └
+  PUT http://127.0.0.1:3000/api/admin/orders/39/status [200 OK, 301B, 6ms]
+  √  Setup ORDERS-TC-041 step 2 ok
+
+└ setup ORDERS-TC-041 · 3 · PUT /api/admin/orders/{{orderId}}/status
+  ┌
+  │ '[X-Student-Id]', '23120341'
+  └
+  PUT http://127.0.0.1:3000/api/admin/orders/39/status [200 OK, 301B, 7ms]
+  √  Setup ORDERS-TC-041 step 3 ok
+
+└ ORDERS-TC-041 — Extend B3: Multi-hop regression pending→confirmed→shipping→delivered
+  ┌
+  │ '[X-Student-Id]', '23120341'
+  └
+  PUT http://127.0.0.1:3000/api/admin/orders/39/status [200 OK, 301B, 8ms]
+  √  Status code = 200
+  √  Field message có kiểu string
+
+□ orders — FR-10 Trạng thái đơn hàng
+└ ORDERS-TC-042 — Extend B4: canceled→canceled (self transition) → 400
+  ┌
+  │ '[X-Student-Id]', '23120341'
+  └
+  PUT http://127.0.0.1:3000/api/admin/orders/39/status [400 Bad Request, 339B, 2ms]
+  √  Status code = 400
+  √  Field error có kiểu string
+
+└ ORDERS-TC-043 — Extend B5: IDOR cancel — setup đúng 2 user, 2 đơn
+  ┌
+  │ '[X-Student-Id]', '23120341'
+  └
+  PUT http://127.0.0.1:3000/api/orders/39/cancel [400 Bad Request, 313B, 3ms]
+ 30. Status code = 404
+  √  Field error có kiểu string
+
+□ categories — FR-14 Quản lý danh mục
+└ CATS-TC-001 — GET /api/categories trả 3 danh mục seed
+  ┌
+  │ '[X-Student-Id]', '23120341'
+  └
+  GET http://127.0.0.1:3000/api/categories [200 OK, 358B, 3ms]
+  √  Status code = 200
+  √  Response là array
+
+└ CATS-TC-002 — POST category với admin token thành công
+  ┌
+  │ '[X-Student-Id]', '23120341'
+  └
+  POST http://127.0.0.1:3000/api/categories [200 OK, 304B, 8ms]
+  √  Status code = 200
+  √  Field message có kiểu string
+  √  Field id có kiểu number
+
+└ CATS-TC-003 — PUT category với admin token thành công
+  ┌
+  │ '[X-Student-Id]', '23120341'
+  └
+  PUT http://127.0.0.1:3000/api/categories/1 [200 OK, 297B, 7ms]
+  √  Status code = 200
+  √  Field message có kiểu string
+
+└ CATS-TC-004 — DELETE category với admin token thành công
+  ┌
+  │ '[X-Student-Id]', '23120341'
+  └
+  DELETE http://127.0.0.1:3000/api/categories/3 [200 OK, 297B, 7ms]
+  √  Status code = 200
+  √  Field message có kiểu string
+
+└ CATS-TC-005 — POST name trùng tên category có sẵn
+  ┌
+  │ '[X-Student-Id]', '23120341'
+  └
+  POST http://127.0.0.1:3000/api/categories [200 OK, 304B, 8ms]
+  √  Status code = 200
+  √  Field message có kiểu string
+  √  Field id có kiểu number
+
+└ CATS-TC-006 — POST name chứa emoji
+  ┌
+  │ '[X-Student-Id]', '23120341'
+  └
+  POST http://127.0.0.1:3000/api/categories [200 OK, 304B, 11ms]
+  √  Status code = 200
+  √  Field message có kiểu string
+  √  Field id có kiểu number
+
+└ CATS-TC-007 — POST name có dấu và số 'Điện thoại 5G'
+  ┌
+  │ '[X-Student-Id]', '23120341'
+  └
+  POST http://127.0.0.1:3000/api/categories [200 OK, 304B, 5ms]
+  √  Status code = 200
+  √  Field message có kiểu string
+  √  Field id có kiểu number
+
+└ CATS-TC-008 — POST name toàn khoảng trắng '   ' → 400
+  ┌
+  │ '[X-Student-Id]', '23120341'
+  └
+  POST http://127.0.0.1:3000/api/categories [200 OK, 304B, 7ms]
+ 31. Status code = 400
+ 32. Field error có kiểu string
+
+└ CATS-TC-009 — POST body {} thiếu name → 400
+  ┌
+  │ '[X-Student-Id]', '23120341'
+  └
+  POST http://127.0.0.1:3000/api/categories [500 Internal Server Error, 1.62kB, 3ms]
+ 33. Status code = 400
+ 34. Field error có kiểu string
+
+└ CATS-TC-010 — PUT name toàn khoảng trắng → 400
+  ┌
+  │ '[X-Student-Id]', '23120341'
+  └
+  PUT http://127.0.0.1:3000/api/categories/1 [200 OK, 297B, 8ms]
+ 35. Status code = 400
+ 36. Field error có kiểu string
+
+└ CATS-TC-011 — PUT body {} → 400 (không được xóa tên)
+  ┌
+  │ '[X-Student-Id]', '23120341'
+  └
+  PUT http://127.0.0.1:3000/api/categories/1 [500 Internal Server Error, 1.62kB, 2ms]
+ 37. Status code = 400
+ 38. Field error có kiểu string
+
+└ CATS-TC-012 — POST name chứa nháy đơn và thẻ HTML
+  ┌
+  │ '[X-Student-Id]', '23120341'
+  └
+  POST http://127.0.0.1:3000/api/categories [200 OK, 304B, 4ms]
+  √  Status code = 200
+  √  Field message có kiểu string
+  √  Field id có kiểu number
+
+└ CATS-TC-013 — BVA: name rỗng (0 ký tự) → 400
+  ┌
+  │ '[X-Student-Id]', '23120341'
+  └
+  POST http://127.0.0.1:3000/api/categories [200 OK, 305B, 5ms]
+ 39. Status code = 400
+ 40. Field error có kiểu string
+
+└ CATS-TC-014 — BVA: name 1 ký tự 'A' → 200
+  ┌
+  │ '[X-Student-Id]', '23120341'
+  └
+  POST http://127.0.0.1:3000/api/categories [200 OK, 305B, 7ms]
+  √  Status code = 200
+  √  Field message có kiểu string
+  √  Field id có kiểu number
+
+└ CATS-TC-015 — BVA: name 255 ký tự → 200
+  ┌
+  │ '[X-Student-Id]', '23120341'
+  └
+  POST http://127.0.0.1:3000/api/categories [200 OK, 305B, 7ms]
+  √  Status code = 200
+  √  Field message có kiểu string
+  √  Field id có kiểu number
+
+└ CATS-TC-016 — BVA: name 256 ký tự → 200
+  ┌
+  │ '[X-Student-Id]', '23120341'
+  └
+  POST http://127.0.0.1:3000/api/categories [200 OK, 305B, 6ms]
+  √  Status code = 200
+  √  Field message có kiểu string
+  √  Field id có kiểu number
+
+└ CATS-TC-017 — BVA: path id=0 → 404
+  ┌
+  │ '[X-Student-Id]', '23120341'
+  └
+  DELETE http://127.0.0.1:3000/api/categories/0 [200 OK, 297B, 1ms]
+ 41. Status code = 404
+ 42. Field error có kiểu string
+
+└ CATS-TC-018 — Decision R1: admin + name hợp lệ → 200
+  ┌
+  │ '[X-Student-Id]', '23120341'
+  └
+  POST http://127.0.0.1:3000/api/categories [200 OK, 305B, 8ms]
+  √  Status code = 200
+  √  Field message có kiểu string
+  √  Field id có kiểu number
+
+└ CATS-TC-019 — Decision R2: user token + name hợp lệ → 403
+  ┌
+  │ '[X-Student-Id]', '23120341'
+  └
+  POST http://127.0.0.1:3000/api/categories [200 OK, 305B, 7ms]
+ 43. Status code = 403
+ 44. Field error có kiểu string
+
+└ CATS-TC-020 — Decision R3: user token gọi PUT → 403
+  ┌
+  │ '[X-Student-Id]', '23120341'
+  └
+  PUT http://127.0.0.1:3000/api/categories/1 [200 OK, 297B, 8ms]
+ 45. Status code = 403
+ 46. Field error có kiểu string
+
+└ CATS-TC-021 — Decision R4: user token gọi DELETE → 403
+  ┌
+  │ '[X-Student-Id]', '23120341'
+  └
+  DELETE http://127.0.0.1:3000/api/categories/1 [200 OK, 297B, 6ms]
+ 47. Status code = 403
+ 48. Field error có kiểu string
+
+└ CATS-TC-022 — Decision R5: GET public không token → 200
+  ┌
+  │ '[X-Student-Id]', '23120341'
+  └
+  GET http://127.0.0.1:3000/api/categories [200 OK, 1.14kB, 1ms]
+  √  Status code = 200
+  √  Response là array
+
+└ CATS-TC-023 — Decision R6: DELETE id=999999 → 404
+  ┌
+  │ '[X-Student-Id]', '23120341'
+  └
+  DELETE http://127.0.0.1:3000/api/categories/999999 [200 OK, 297B, 2ms]
+ 49. Status code = 404
+ 50. Field error có kiểu string
+
+└ CATS-TC-024 — SEC-02: POST thiếu token → 401
+  ┌
+  │ '[X-Student-Id]', '23120341'
+  └
+  POST http://127.0.0.1:3000/api/categories [401 Unauthorized, 301B, 2ms]
+  √  Status code = 401
+  √  Field error có kiểu string
+
+└ CATS-TC-025 — SEC-02: PUT thiếu token → 401
+  ┌
+  │ '[X-Student-Id]', '23120341'
+  └
+  PUT http://127.0.0.1:3000/api/categories/1 [401 Unauthorized, 301B, 2ms]
+  √  Status code = 401
+  √  Field error có kiểu string
+
+└ CATS-TC-026 — SEC-02: DELETE thiếu token → 401
+  ┌
+  │ '[X-Student-Id]', '23120341'
+  └
+  DELETE http://127.0.0.1:3000/api/categories/1 [401 Unauthorized, 301B, 2ms]
+  √  Status code = 401
+  √  Field error có kiểu string
+
+└ CATS-TC-027 — SEC-02: token jwt invalid → 403
+  ┌
+  │ '[X-Student-Id]', '23120341'
+  └
+  POST http://127.0.0.1:3000/api/categories [403 Forbidden, 295B, 3ms]
+  √  Status code = 403
+  √  Field error có kiểu string
+
+└ CATS-TC-028 — SEC-03: user tự escalate bằng body role=admin → vẫn 403
+  ┌
+  │ '[X-Student-Id]', '23120341'
+  └
+  POST http://127.0.0.1:3000/api/categories [200 OK, 305B, 6ms]
+ 51. Status code = 403
+ 52. Field error có kiểu string
+
+└ CATS-TC-029 — SEC-05: SQLi trong name không tạo hàng lạ
+  ┌
+  │ '[X-Student-Id]', '23120341'
+  └
+  POST http://127.0.0.1:3000/api/categories [200 OK, 305B, 6ms]
+  √  Status code = 200
+  √  Field message có kiểu string
+  √  Field id có kiểu number
+
+└ CATS-TC-030 — SEC-04: name chứa <script> không được render thô
+  ┌
+  │ '[X-Student-Id]', '23120341'
+  └
+  POST http://127.0.0.1:3000/api/categories [200 OK, 305B, 4ms]
+  √  Status code = 200
+  √  Field message có kiểu string
+  √  Field id có kiểu number
+
+└ CATS-TC-031 — Schema: POST success {message,id} đúng shape
+  ┌
+  │ '[X-Student-Id]', '23120341'
+  └
+  POST http://127.0.0.1:3000/api/categories [200 OK, 305B, 6ms]
+  √  Status code = 200
+  √  Field message có kiểu string
+  √  Field id có kiểu number
+
+└ CATS-TC-032 — Schema: GET trả mảng object {id,name}
+  ┌
+  │ '[X-Student-Id]', '23120341'
+  └
+  GET http://127.0.0.1:3000/api/categories [200 OK, 1.26kB, 2ms]
+  √  Status code = 200
+  √  Response là array
+  √  Mỗi item có đúng các field
+
+└ CATS-TC-033 — Schema: error 401 là {error}, không phải {statusCode,message}
+  ┌
+  │ '[X-Student-Id]', '23120341'
+  └
+  POST http://127.0.0.1:3000/api/categories [401 Unauthorized, 301B, 2ms]
+  √  Status code = 401
+  √  Field error có kiểu string
+
+└ CATS-TC-034 — Extend: xóa category đang có product → rollback/400
+  ┌
+  │ '[X-Student-Id]', '23120341'
+  └
+  DELETE http://127.0.0.1:3000/api/categories/1 [200 OK, 297B, 3ms]
+ 53. Status code = 400
+ 54. Field error có kiểu string
+
+└ CATS-TC-035 — Extend: POST cùng tên 2 lần → kỳ vọng rõ ràng
+  ┌
+  │ '[X-Student-Id]', '23120341'
+  └
+  POST http://127.0.0.1:3000/api/categories [200 OK, 305B, 5ms]
+  √  Status code = 200
+  √  Field message có kiểu string
+  √  Field id có kiểu number
+
+└ CATS-TC-036 — Extend: mass-assignment id trong PUT body
+  ┌
+  │ '[X-Student-Id]', '23120341'
+  └
+  PUT http://127.0.0.1:3000/api/categories/1 [200 OK, 297B, 4ms]
+  √  Status code = 200
+  √  Field message có kiểu string
+
+└ CATS-TC-037 — Extend: post-condition sau DELETE phải mất khỏi GET
+  ┌
+  │ '[X-Student-Id]', '23120341'
+  └
+  DELETE http://127.0.0.1:3000/api/categories/3 [200 OK, 297B, 3ms]
+  √  Status code = 200
+  √  Field message có kiểu string
+
+└ CATS-TC-038 — Extend: SQLi trong path param id
+  ┌
+  │ '[X-Student-Id]', '23120341'
+  └
+  DELETE http://127.0.0.1:3000/api/categories/1%20OR%201%3D1 [200 OK, 297B, 3ms]
+ 55. Status code = 404
+ 56. Field error có kiểu string
+
+└ CATS-TC-039 — Extend C1: user token DELETE category — chứng minh hậu quả phá dữ liệu
+  ┌
+  │ '[X-Student-Id]', '23120341'
+  └
+  DELETE http://127.0.0.1:3000/api/categories/1 [200 OK, 297B, 3ms]
+ 57. Status code = 403
+ 58. Field error có kiểu string
+
+└ CATS-TC-040 — Extend C2: PUT body {} làm mất tên danh mục hiện có (data loss)
+  ┌
+  │ '[X-Student-Id]', '23120341'
+  └
+  PUT http://127.0.0.1:3000/api/categories/1 [500 Internal Server Error, 1.62kB, 3ms]
+ 59. Status code = 400
+ 60. Field error có kiểu string
+
+└ CATS-TC-041 — Extend C3: POST name=null tạo row vi phạm schema
+  ┌
+  │ '[X-Student-Id]', '23120341'
+  └
+  POST http://127.0.0.1:3000/api/categories [200 OK, 305B, 6ms]
+ 61. Status code = 400
+ 62. Field error có kiểu string
+
+└ CATS-TC-042 — Extend C4: Post-condition — xóa category có product không được tạo orphan
+  ┌
+  │ '[X-Student-Id]', '23120341'
+  └
+  DELETE http://127.0.0.1:3000/api/categories/1 [200 OK, 297B, 3ms]
+ 63. Status code = 400
+ 64. Field error có kiểu string
+
+└ CATS-TC-043 — Extend C5: PUT name='' làm rỗng tên category hiện có
+  ┌
+  │ '[X-Student-Id]', '23120341'
+  └
+  PUT http://127.0.0.1:3000/api/categories/2 [200 OK, 297B, 5ms]
+ 65. Status code = 400
+ 66. Field error có kiểu string
+
+┌─────────────────────────┬─────────────────┬─────────────────┐
+│                         │        executed │          failed │
+├─────────────────────────┼─────────────────┼─────────────────┤
+│              iterations │               1 │               0 │
+├─────────────────────────┼─────────────────┼─────────────────┤
+│                requests │             194 │               0 │
+├─────────────────────────┼─────────────────┼─────────────────┤
+│            test-scripts │             194 │               0 │
+├─────────────────────────┼─────────────────┼─────────────────┤
+│      prerequest-scripts │             194 │               0 │
+├─────────────────────────┼─────────────────┼─────────────────┤
+│              assertions │             361 │              66 │
+├─────────────────────────┴─────────────────┴─────────────────┤
+│ total run duration: 32.3s                                   │
+├─────────────────────────────────────────────────────────────┤
+│ total data received: 44.76kB (approx)                       │
+├─────────────────────────────────────────────────────────────┤
+│ average response time: 3ms [min: 1ms, max: 19ms, s.d.: 2ms] │
+└─────────────────────────────────────────────────────────────┘
+
+[31m   # [39m[31m failure        [39m[31m detail                                                                                                                                                                  [39m
+[90m     [39m[90m                [39m[90m                                                                                                                                                                         [39m
+ 01.  AssertionError  Số item = 0                                                                                                                                                             
+                      expected 1 to equal +0                                                                                                                                                  
+                      at assertion:2 in test-script                                                                                                                                           
+                      inside "products — FR-05 Danh sách & tìm kiếm sản phẩm / PRODUCTS-TC-019 — Decision R3: search bị lặp 2 lần → kỳ vọng lấy giá trị đầu"                                  
+[90m     [39m[90m                [39m[90m                                                                                                                                                                         [39m
+ 02.  AssertionError  Số item = 0                                                                                                                                                             
+                      expected 7 to equal +0                                                                                                                                                  
+                      at assertion:2 in test-script                                                                                                                                           
+                      inside "products — FR-05 Danh sách & tìm kiếm sản phẩm / PRODUCTS-TC-024 — SEC-05: UNION SELECT không làm lộ dữ liệu users"                                             
+[90m     [39m[90m                [39m[90m                                                                                                                                                                         [39m
+ 03.  AssertionError  Không lộ giá trị users                                                                                                                                                  
+                      expected '[{"id":1,"name":"admin@eshop.com","pr…' to not include 'admin@eshop.com'                                                                                      
+                      at assertion:4 in test-script                                                                                                                                           
+                      inside "products — FR-05 Danh sách & tìm kiếm sản phẩm / PRODUCTS-TC-024 — SEC-05: UNION SELECT không làm lộ dữ liệu users"                                             
+[90m     [39m[90m                [39m[90m                                                                                                                                                                         [39m
+ 04.  AssertionError  Số item = 3                                                                                                                                                             
+                      expected 5 to equal 3                                                                                                                                                   
+                      at assertion:2 in test-script                                                                                                                                           
+                      inside "products — FR-05 Danh sách & tìm kiếm sản phẩm / PRODUCTS-TC-038 — Extend: consistency — kết quả search là subset của full list"                                
+[90m     [39m[90m                [39m[90m                                                                                                                                                                         [39m
+ 05.  AssertionError  Số item = 0                                                                                                                                                             
+                      expected 7 to equal +0                                                                                                                                                  
+                      at assertion:2 in test-script                                                                                                                                           
+                      inside "products — FR-05 Danh sách & tìm kiếm sản phẩm / PRODUCTS-TC-039 — Extend A2: SQLi UNION đích danh lộ email/password users"                                     
+[90m     [39m[90m                [39m[90m                                                                                                                                                                         [39m
+ 06.  AssertionError  Không lộ giá trị users                                                                                                                                                  
+                      expected '[{"id":1,"name":"admin@eshop.com","pr…' to not include 'admin@eshop.com'                                                                                      
+                      at assertion:4 in test-script                                                                                                                                           
+                      inside "products — FR-05 Danh sách & tìm kiếm sản phẩm / PRODUCTS-TC-039 — Extend A2: SQLi UNION đích danh lộ email/password users"                                     
+[90m     [39m[90m                [39m[90m                                                                                                                                                                         [39m
+ 07.  AssertionError  Status code = 200                                                                                                                                                       
+                      expected response to have status code 200 but got 500                                                                                                                   
+                      at assertion:0 in test-script                                                                                                                                           
+                      inside "products — FR-05 Danh sách & tìm kiếm sản phẩm / PRODUCTS-TC-041 — Extend A4: Lỗi DB phải trả JSON, không trả HTML thô kèm câu SQL"                             
+[90m     [39m[90m                [39m[90m                                                                                                                                                                         [39m
+ 08.  AssertionError  Content-Type khớp                                                                                                                                                       
+                      expected 'text/html; charset=utf-8' to include 'application/json'                                                                                                       
+                      at assertion:1 in test-script                                                                                                                                           
+                      inside "products — FR-05 Danh sách & tìm kiếm sản phẩm / PRODUCTS-TC-041 — Extend A4: Lỗi DB phải trả JSON, không trả HTML thô kèm câu SQL"                             
+[90m     [39m[90m                [39m[90m                                                                                                                                                                         [39m
+ 09.  AssertionError  Không chứa <h1>                                                                                                                                                         
+                      expected '<h1>Database Error</h1><p>SQLITE_ERRO…' to not include '<h1>'                                                                                                 
+                      at assertion:2 in test-script                                                                                                                                           
+                      inside "products — FR-05 Danh sách & tìm kiếm sản phẩm / PRODUCTS-TC-041 — Extend A4: Lỗi DB phải trả JSON, không trả HTML thô kèm câu SQL"                             
+[90m     [39m[90m                [39m[90m                                                                                                                                                                         [39m
+ 10.  AssertionError  Không chứa Database Error                                                                                                                                               
+                      expected '<h1>Database Error</h1><p>SQLITE_ERRO…' to not include 'Database Error'                                                                                       
+                      at assertion:3 in test-script                                                                                                                                           
+                      inside "products — FR-05 Danh sách & tìm kiếm sản phẩm / PRODUCTS-TC-041 — Extend A4: Lỗi DB phải trả JSON, không trả HTML thô kèm câu SQL"                             
+[90m     [39m[90m                [39m[90m                                                                                                                                                                         [39m
+ 11.  AssertionError  Không chứa SQLITE_ERROR                                                                                                                                                 
+                      expected '<h1>Database Error</h1><p>SQLITE_ERRO…' to not include 'SQLITE_ERROR'                                                                                         
+                      at assertion:4 in test-script                                                                                                                                           
+                      inside "products — FR-05 Danh sách & tìm kiếm sản phẩm / PRODUCTS-TC-041 — Extend A4: Lỗi DB phải trả JSON, không trả HTML thô kèm câu SQL"                             
+[90m     [39m[90m                [39m[90m                                                                                                                                                                         [39m
+ 12.  AssertionError  Response là array                                                                                                                                                       
+                      body phải là JSON array: expected false to equal true                                                                                                                   
+                      at assertion:5 in test-script                                                                                                                                           
+                      inside "products — FR-05 Danh sách & tìm kiếm sản phẩm / PRODUCTS-TC-041 — Extend A4: Lỗi DB phải trả JSON, không trả HTML thô kèm câu SQL"                             
+[90m     [39m[90m                [39m[90m                                                                                                                                                                         [39m
+ 13.  AssertionError  Số item = 0                                                                                                                                                             
+                      expected 5 to equal +0                                                                                                                                                  
+                      at assertion:2 in test-script                                                                                                                                           
+                      inside "products — FR-05 Danh sách & tìm kiếm sản phẩm / PRODUCTS-TC-042 — Extend A5: Wildcard '%' không được dump toàn bộ catalog"                                     
+[90m     [39m[90m                [39m[90m                                                                                                                                                                         [39m
+ 14.  AssertionError  Status code = 200                                                                                                                                                       
+                      expected response to have status code 200 but got 500                                                                                                                   
+                      at assertion:0 in test-script                                                                                                                                           
+                      inside "products — FR-05 Danh sách & tìm kiếm sản phẩm / PRODUCTS-TC-044 — Extend A7: SQLi đã encode — gửi đúng request trên wire"                                      
+[90m     [39m[90m                [39m[90m                                                                                                                                                                         [39m
+ 15.  AssertionError  Response là array                                                                                                                                                       
+                      body phải là JSON array: expected false to equal true                                                                                                                   
+                      at assertion:1 in test-script                                                                                                                                           
+                      inside "products — FR-05 Danh sách & tìm kiếm sản phẩm / PRODUCTS-TC-044 — Extend A7: SQLi đã encode — gửi đúng request trên wire"                                      
+[90m     [39m[90m                [39m[90m                                                                                                                                                                         [39m
+ 16.  AssertionError  Số item = 0                                                                                                                                                             
+                      expected null to be an array                                                                                                                                            
+                      at assertion:2 in test-script                                                                                                                                           
+                      inside "products — FR-05 Danh sách & tìm kiếm sản phẩm / PRODUCTS-TC-044 — Extend A7: SQLi đã encode — gửi đúng request trên wire"                                      
+[90m     [39m[90m                [39m[90m                                                                                                                                                                         [39m
+ 17.  JSONError       Không dump catalog                                                                                                                                                      
+                      Unexpected token '<' at 1:1                                                                                                                                             
+                      <h1>Database Error</h1><p>SQLITE_ERROR: unrecognized token: "'"</p>                                                                                                     
+                      ^                                                                                                                                                                       
+                      at assertion:3 in test-script                                                                                                                                           
+                      inside "products — FR-05 Danh sách & tìm kiếm sản phẩm / PRODUCTS-TC-044 — Extend A7: SQLi đã encode — gửi đúng request trên wire"                                      
+[90m     [39m[90m                [39m[90m                                                                                                                                                                         [39m
+ 18.  AssertionError  Status code = 400                                                                                                                                                       
+                      expected response to have status code 400 but got 200                                                                                                                   
+                      at assertion:0 in test-script                                                                                                                                           
+                      inside "orders — FR-10 Trạng thái đơn hàng / ORDERS-TC-019 — stateful (setup + case) / ORDERS-TC-019 — T6: User tự hủy khi shipping → 400"                              
+[90m     [39m[90m                [39m[90m                                                                                                                                                                         [39m
+ 19.  AssertionError  Field error có kiểu string                                                                                                                                              
+                      expected { Object (message) } to have property 'error'                                                                                                                  
+                      at assertion:1 in test-script                                                                                                                                           
+                      inside "orders — FR-10 Trạng thái đơn hàng / ORDERS-TC-019 — stateful (setup + case) / ORDERS-TC-019 — T6: User tự hủy khi shipping → 400"                              
+[90m     [39m[90m                [39m[90m                                                                                                                                                                         [39m
+ 20.  AssertionError  Status code = 200                                                                                                                                                       
+                      expected response to have status code 200 but got 400                                                                                                                   
+                      at assertion:0 in test-script                                                                                                                                           
+                      inside "orders — FR-10 Trạng thái đơn hàng / ORDERS-TC-020 — stateful (setup + case) / ORDERS-TC-020 — T7: Admin hủy khi shipping → 200"                                
+[90m     [39m[90m                [39m[90m                                                                                                                                                                         [39m
+ 21.  AssertionError  Field message có kiểu string                                                                                                                                            
+                      expected { Object (error) } to have property 'message'                                                                                                                  
+                      at assertion:1 in test-script                                                                                                                                           
+                      inside "orders — FR-10 Trạng thái đơn hàng / ORDERS-TC-020 — stateful (setup + case) / ORDERS-TC-020 — T7: Admin hủy khi shipping → 200"                                
+[90m     [39m[90m                [39m[90m                                                                                                                                                                         [39m
+ 22.  AssertionError  Status code = 400                                                                                                                                                       
+                      expected response to have status code 400 but got 200                                                                                                                   
+                      at assertion:0 in test-script                                                                                                                                           
+                      inside "orders — FR-10 Trạng thái đơn hàng / ORDERS-TC-022 — stateful (setup + case) / ORDERS-TC-022 — T9: canceled là final state → admin không chuyển sang delivered" 
+[90m     [39m[90m                [39m[90m                                                                                                                                                                         [39m
+ 23.  AssertionError  Field error có kiểu string                                                                                                                                              
+                      expected { message: 'Order status updated' } to have property 'error'                                                                                                   
+                      at assertion:1 in test-script                                                                                                                                           
+                      inside "orders — FR-10 Trạng thái đơn hàng / ORDERS-TC-022 — stateful (setup + case) / ORDERS-TC-022 — T9: canceled là final state → admin không chuyển sang delivered" 
+[90m     [39m[90m                [39m[90m                                                                                                                                                                         [39m
+ 24.  AssertionError  Status code = 403                                                                                                                                                       
+                      expected response to have status code 403 but got 200                                                                                                                   
+                      at assertion:0 in test-script                                                                                                                                           
+                      inside "orders — FR-10 Trạng thái đơn hàng / ORDERS-TC-027 — stateful (setup + case) / ORDERS-TC-027 — SEC-03: user token gọi admin status → 403"                       
+[90m     [39m[90m                [39m[90m                                                                                                                                                                         [39m
+ 25.  AssertionError  Field error có kiểu string                                                                                                                                              
+                      expected { message: 'Order status updated' } to have property 'error'                                                                                                   
+                      at assertion:1 in test-script                                                                                                                                           
+                      inside "orders — FR-10 Trạng thái đơn hàng / ORDERS-TC-027 — stateful (setup + case) / ORDERS-TC-027 — SEC-03: user token gọi admin status → 403"                       
+[90m     [39m[90m                [39m[90m                                                                                                                                                                         [39m
+ 26.  AssertionError  Status code = 404                                                                                                                                                       
+                      expected response to have status code 404 but got 200                                                                                                                   
+                      at assertion:0 in test-script                                                                                                                                           
+                      inside "orders — FR-10 Trạng thái đơn hàng / ORDERS-TC-028 — stateful (setup + case) / ORDERS-TC-028 — IDOR: user A hủy đơn của user B → 404"                           
+[90m     [39m[90m                [39m[90m                                                                                                                                                                         [39m
+ 27.  AssertionError  Field error có kiểu string                                                                                                                                              
+                      expected { Object (message) } to have property 'error'                                                                                                                  
+                      at assertion:1 in test-script                                                                                                                                           
+                      inside "orders — FR-10 Trạng thái đơn hàng / ORDERS-TC-028 — stateful (setup + case) / ORDERS-TC-028 — IDOR: user A hủy đơn của user B → 404"                           
+[90m     [39m[90m                [39m[90m                                                                                                                                                                         [39m
+ 28.  AssertionError  Status code = 401                                                                                                                                                       
+                      expected response to have status code 401 but got 200                                                                                                                   
+                      at assertion:0 in test-script                                                                                                                                           
+                      inside "orders — FR-10 Trạng thái đơn hàng / ORDERS-TC-039 — Extend B1: IDOR — đọc đơn của người khác KHÔNG kèm token"                                                  
+[90m     [39m[90m                [39m[90m                                                                                                                                                                         [39m
+ 29.  AssertionError  Field error có kiểu string                                                                                                                                              
+                      expected { id: 38, user_id: 2, …(4) } to have property 'error'                                                                                                          
+                      at assertion:1 in test-script                                                                                                                                           
+                      inside "orders — FR-10 Trạng thái đơn hàng / ORDERS-TC-039 — Extend B1: IDOR — đọc đơn của người khác KHÔNG kèm token"                                                  
+[90m     [39m[90m                [39m[90m                                                                                                                                                                         [39m
+ 30.  AssertionError  Status code = 404                                                                                                                                                       
+                      expected response to have status code 404 but got 400                                                                                                                   
+                      at assertion:0 in test-script                                                                                                                                           
+                      inside "orders — FR-10 Trạng thái đơn hàng / ORDERS-TC-043 — Extend B5: IDOR cancel — setup đúng 2 user, 2 đơn"                                                         
+[90m     [39m[90m                [39m[90m                                                                                                                                                                         [39m
+ 31.  AssertionError  Status code = 400                                                                                                                                                       
+                      expected response to have status code 400 but got 200                                                                                                                   
+                      at assertion:0 in test-script                                                                                                                                           
+                      inside "categories — FR-14 Quản lý danh mục / CATS-TC-008 — POST name toàn khoảng trắng '   ' → 400"                                                                    
+[90m     [39m[90m                [39m[90m                                                                                                                                                                         [39m
+ 32.  AssertionError  Field error có kiểu string                                                                                                                                              
+                      expected { message: 'Category created', id: 8 } to have property 'error'                                                                                                
+                      at assertion:1 in test-script                                                                                                                                           
+                      inside "categories — FR-14 Quản lý danh mục / CATS-TC-008 — POST name toàn khoảng trắng '   ' → 400"                                                                    
+[90m     [39m[90m                [39m[90m                                                                                                                                                                         [39m
+ 33.  AssertionError  Status code = 400                                                                                                                                                       
+                      expected response to have status code 400 but got 500                                                                                                                   
+                      at assertion:0 in test-script                                                                                                                                           
+                      inside "categories — FR-14 Quản lý danh mục / CATS-TC-009 — POST body {} thiếu name → 400"                                                                              
+[90m     [39m[90m                [39m[90m                                                                                                                                                                         [39m
+ 34.  AssertionError  Field error có kiểu string                                                                                                                                              
+                      expected null to be an object                                                                                                                                           
+                      at assertion:1 in test-script                                                                                                                                           
+                      inside "categories — FR-14 Quản lý danh mục / CATS-TC-009 — POST body {} thiếu name → 400"                                                                              
+[90m     [39m[90m                [39m[90m                                                                                                                                                                         [39m
+ 35.  AssertionError  Status code = 400                                                                                                                                                       
+                      expected response to have status code 400 but got 200                                                                                                                   
+                      at assertion:0 in test-script                                                                                                                                           
+                      inside "categories — FR-14 Quản lý danh mục / CATS-TC-010 — PUT name toàn khoảng trắng → 400"                                                                           
+[90m     [39m[90m                [39m[90m                                                                                                                                                                         [39m
+ 36.  AssertionError  Field error có kiểu string                                                                                                                                              
+                      expected { message: 'Category updated' } to have property 'error'                                                                                                       
+                      at assertion:1 in test-script                                                                                                                                           
+                      inside "categories — FR-14 Quản lý danh mục / CATS-TC-010 — PUT name toàn khoảng trắng → 400"                                                                           
+[90m     [39m[90m                [39m[90m                                                                                                                                                                         [39m
+ 37.  AssertionError  Status code = 400                                                                                                                                                       
+                      expected response to have status code 400 but got 500                                                                                                                   
+                      at assertion:0 in test-script                                                                                                                                           
+                      inside "categories — FR-14 Quản lý danh mục / CATS-TC-011 — PUT body {} → 400 (không được xóa tên)"                                                                     
+[90m     [39m[90m                [39m[90m                                                                                                                                                                         [39m
+ 38.  AssertionError  Field error có kiểu string                                                                                                                                              
+                      expected null to be an object                                                                                                                                           
+                      at assertion:1 in test-script                                                                                                                                           
+                      inside "categories — FR-14 Quản lý danh mục / CATS-TC-011 — PUT body {} → 400 (không được xóa tên)"                                                                     
+[90m     [39m[90m                [39m[90m                                                                                                                                                                         [39m
+ 39.  AssertionError  Status code = 400                                                                                                                                                       
+                      expected response to have status code 400 but got 200                                                                                                                   
+                      at assertion:0 in test-script                                                                                                                                           
+                      inside "categories — FR-14 Quản lý danh mục / CATS-TC-013 — BVA: name rỗng (0 ký tự) → 400"                                                                             
+[90m     [39m[90m                [39m[90m                                                                                                                                                                         [39m
+ 40.  AssertionError  Field error có kiểu string                                                                                                                                              
+                      expected { message: 'Category created', id: 10 } to have property 'error'                                                                                               
+                      at assertion:1 in test-script                                                                                                                                           
+                      inside "categories — FR-14 Quản lý danh mục / CATS-TC-013 — BVA: name rỗng (0 ký tự) → 400"                                                                             
+[90m     [39m[90m                [39m[90m                                                                                                                                                                         [39m
+ 41.  AssertionError  Status code = 404                                                                                                                                                       
+                      expected response to have status code 404 but got 200                                                                                                                   
+                      at assertion:0 in test-script                                                                                                                                           
+                      inside "categories — FR-14 Quản lý danh mục / CATS-TC-017 — BVA: path id=0 → 404"                                                                                       
+[90m     [39m[90m                [39m[90m                                                                                                                                                                         [39m
+ 42.  AssertionError  Field error có kiểu string                                                                                                                                              
+                      expected { message: 'Category deleted' } to have property 'error'                                                                                                       
+                      at assertion:1 in test-script                                                                                                                                           
+                      inside "categories — FR-14 Quản lý danh mục / CATS-TC-017 — BVA: path id=0 → 404"                                                                                       
+[90m     [39m[90m                [39m[90m                                                                                                                                                                         [39m
+ 43.  AssertionError  Status code = 403                                                                                                                                                       
+                      expected response to have status code 403 but got 200                                                                                                                   
+                      at assertion:0 in test-script                                                                                                                                           
+                      inside "categories — FR-14 Quản lý danh mục / CATS-TC-019 — Decision R2: user token + name hợp lệ → 403"                                                                
+[90m     [39m[90m                [39m[90m                                                                                                                                                                         [39m
+ 44.  AssertionError  Field error có kiểu string                                                                                                                                              
+                      expected { message: 'Category created', id: 15 } to have property 'error'                                                                                               
+                      at assertion:1 in test-script                                                                                                                                           
+                      inside "categories — FR-14 Quản lý danh mục / CATS-TC-019 — Decision R2: user token + name hợp lệ → 403"                                                                
+[90m     [39m[90m                [39m[90m                                                                                                                                                                         [39m
+ 45.  AssertionError  Status code = 403                                                                                                                                                       
+                      expected response to have status code 403 but got 200                                                                                                                   
+                      at assertion:0 in test-script                                                                                                                                           
+                      inside "categories — FR-14 Quản lý danh mục / CATS-TC-020 — Decision R3: user token gọi PUT → 403"                                                                      
+[90m     [39m[90m                [39m[90m                                                                                                                                                                         [39m
+ 46.  AssertionError  Field error có kiểu string                                                                                                                                              
+                      expected { message: 'Category updated' } to have property 'error'                                                                                                       
+                      at assertion:1 in test-script                                                                                                                                           
+                      inside "categories — FR-14 Quản lý danh mục / CATS-TC-020 — Decision R3: user token gọi PUT → 403"                                                                      
+[90m     [39m[90m                [39m[90m                                                                                                                                                                         [39m
+ 47.  AssertionError  Status code = 403                                                                                                                                                       
+                      expected response to have status code 403 but got 200                                                                                                                   
+                      at assertion:0 in test-script                                                                                                                                           
+                      inside "categories — FR-14 Quản lý danh mục / CATS-TC-021 — Decision R4: user token gọi DELETE → 403"                                                                   
+[90m     [39m[90m                [39m[90m                                                                                                                                                                         [39m
+ 48.  AssertionError  Field error có kiểu string                                                                                                                                              
+                      expected { message: 'Category deleted' } to have property 'error'                                                                                                       
+                      at assertion:1 in test-script                                                                                                                                           
+                      inside "categories — FR-14 Quản lý danh mục / CATS-TC-021 — Decision R4: user token gọi DELETE → 403"                                                                   
+[90m     [39m[90m                [39m[90m                                                                                                                                                                         [39m
+ 49.  AssertionError  Status code = 404                                                                                                                                                       
+                      expected response to have status code 404 but got 200                                                                                                                   
+                      at assertion:0 in test-script                                                                                                                                           
+                      inside "categories — FR-14 Quản lý danh mục / CATS-TC-023 — Decision R6: DELETE id=999999 → 404"                                                                        
+[90m     [39m[90m                [39m[90m                                                                                                                                                                         [39m
+ 50.  AssertionError  Field error có kiểu string                                                                                                                                              
+                      expected { message: 'Category deleted' } to have property 'error'                                                                                                       
+                      at assertion:1 in test-script                                                                                                                                           
+                      inside "categories — FR-14 Quản lý danh mục / CATS-TC-023 — Decision R6: DELETE id=999999 → 404"                                                                        
+[90m     [39m[90m                [39m[90m                                                                                                                                                                         [39m
+ 51.  AssertionError  Status code = 403                                                                                                                                                       
+                      expected response to have status code 403 but got 200                                                                                                                   
+                      at assertion:0 in test-script                                                                                                                                           
+                      inside "categories — FR-14 Quản lý danh mục / CATS-TC-028 — SEC-03: user tự escalate bằng body role=admin → vẫn 403"                                                    
+[90m     [39m[90m                [39m[90m                                                                                                                                                                         [39m
+ 52.  AssertionError  Field error có kiểu string                                                                                                                                              
+                      expected { message: 'Category created', id: 16 } to have property 'error'                                                                                               
+                      at assertion:1 in test-script                                                                                                                                           
+                      inside "categories — FR-14 Quản lý danh mục / CATS-TC-028 — SEC-03: user tự escalate bằng body role=admin → vẫn 403"                                                    
+[90m     [39m[90m                [39m[90m                                                                                                                                                                         [39m
+ 53.  AssertionError  Status code = 400                                                                                                                                                       
+                      expected response to have status code 400 but got 200                                                                                                                   
+                      at assertion:0 in test-script                                                                                                                                           
+                      inside "categories — FR-14 Quản lý danh mục / CATS-TC-034 — Extend: xóa category đang có product → rollback/400"                                                        
+[90m     [39m[90m                [39m[90m                                                                                                                                                                         [39m
+ 54.  AssertionError  Field error có kiểu string                                                                                                                                              
+                      expected { message: 'Category deleted' } to have property 'error'                                                                                                       
+                      at assertion:1 in test-script                                                                                                                                           
+                      inside "categories — FR-14 Quản lý danh mục / CATS-TC-034 — Extend: xóa category đang có product → rollback/400"                                                        
+[90m     [39m[90m                [39m[90m                                                                                                                                                                         [39m
+ 55.  AssertionError  Status code = 404                                                                                                                                                       
+                      expected response to have status code 404 but got 200                                                                                                                   
+                      at assertion:0 in test-script                                                                                                                                           
+                      inside "categories — FR-14 Quản lý danh mục / CATS-TC-038 — Extend: SQLi trong path param id"                                                                           
+[90m     [39m[90m                [39m[90m                                                                                                                                                                         [39m
+ 56.  AssertionError  Field error có kiểu string                                                                                                                                              
+                      expected { message: 'Category deleted' } to have property 'error'                                                                                                       
+                      at assertion:1 in test-script                                                                                                                                           
+                      inside "categories — FR-14 Quản lý danh mục / CATS-TC-038 — Extend: SQLi trong path param id"                                                                           
+[90m     [39m[90m                [39m[90m                                                                                                                                                                         [39m
+ 57.  AssertionError  Status code = 403                                                                                                                                                       
+                      expected response to have status code 403 but got 200                                                                                                                   
+                      at assertion:0 in test-script                                                                                                                                           
+                      inside "categories — FR-14 Quản lý danh mục / CATS-TC-039 — Extend C1: user token DELETE category — chứng minh hậu quả phá dữ liệu"                                     
+[90m     [39m[90m                [39m[90m                                                                                                                                                                         [39m
+ 58.  AssertionError  Field error có kiểu string                                                                                                                                              
+                      expected { message: 'Category deleted' } to have property 'error'                                                                                                       
+                      at assertion:1 in test-script                                                                                                                                           
+                      inside "categories — FR-14 Quản lý danh mục / CATS-TC-039 — Extend C1: user token DELETE category — chứng minh hậu quả phá dữ liệu"                                     
+[90m     [39m[90m                [39m[90m                                                                                                                                                                         [39m
+ 59.  AssertionError  Status code = 400                                                                                                                                                       
+                      expected response to have status code 400 but got 500                                                                                                                   
+                      at assertion:0 in test-script                                                                                                                                           
+                      inside "categories — FR-14 Quản lý danh mục / CATS-TC-040 — Extend C2: PUT body {} làm mất tên danh mục hiện có (data loss)"                                            
+[90m     [39m[90m                [39m[90m                                                                                                                                                                         [39m
+ 60.  AssertionError  Field error có kiểu string                                                                                                                                              
+                      expected null to be an object                                                                                                                                           
+                      at assertion:1 in test-script                                                                                                                                           
+                      inside "categories — FR-14 Quản lý danh mục / CATS-TC-040 — Extend C2: PUT body {} làm mất tên danh mục hiện có (data loss)"                                            
+[90m     [39m[90m                [39m[90m                                                                                                                                                                         [39m
+ 61.  AssertionError  Status code = 400                                                                                                                                                       
+                      expected response to have status code 400 but got 200                                                                                                                   
+                      at assertion:0 in test-script                                                                                                                                           
+                      inside "categories — FR-14 Quản lý danh mục / CATS-TC-041 — Extend C3: POST name=null tạo row vi phạm schema"                                                           
+[90m     [39m[90m                [39m[90m                                                                                                                                                                         [39m
+ 62.  AssertionError  Field error có kiểu string                                                                                                                                              
+                      expected { message: 'Category created', id: 21 } to have property 'error'                                                                                               
+                      at assertion:1 in test-script                                                                                                                                           
+                      inside "categories — FR-14 Quản lý danh mục / CATS-TC-041 — Extend C3: POST name=null tạo row vi phạm schema"                                                           
+[90m     [39m[90m                [39m[90m                                                                                                                                                                         [39m
+ 63.  AssertionError  Status code = 400                                                                                                                                                       
+                      expected response to have status code 400 but got 200                                                                                                                   
+                      at assertion:0 in test-script                                                                                                                                           
+                      inside "categories — FR-14 Quản lý danh mục / CATS-TC-042 — Extend C4: Post-condition — xóa category có product không được tạo orphan"                                  
+[90m     [39m[90m                [39m[90m                                                                                                                                                                         [39m
+ 64.  AssertionError  Field error có kiểu string                                                                                                                                              
+                      expected { message: 'Category deleted' } to have property 'error'                                                                                                       
+                      at assertion:1 in test-script                                                                                                                                           
+                      inside "categories — FR-14 Quản lý danh mục / CATS-TC-042 — Extend C4: Post-condition — xóa category có product không được tạo orphan"                                  
+[90m     [39m[90m                [39m[90m                                                                                                                                                                         [39m
+ 65.  AssertionError  Status code = 400                                                                                                                                                       
+                      expected response to have status code 400 but got 200                                                                                                                   
+                      at assertion:0 in test-script                                                                                                                                           
+                      inside "categories — FR-14 Quản lý danh mục / CATS-TC-043 — Extend C5: PUT name='' làm rỗng tên category hiện có"                                                       
+[90m     [39m[90m                [39m[90m                                                                                                                                                                         [39m
+ 66.  AssertionError  Field error có kiểu string                                                                                                                                              
+                      expected { message: 'Category updated' } to have property 'error'                                                                                                       
+                      at assertion:1 in test-script                                                                                                                                           
+                      inside "categories — FR-14 Quản lý danh mục / CATS-TC-043 — Extend C5: PUT name='' làm rỗng tên category hiện có"                                                       
+(node:28084) [DEP0176] DeprecationWarning: fs.F_OK is deprecated, use fs.constants.F_OK instead
+(Use `node --trace-deprecation ...` to show where the warning was created)

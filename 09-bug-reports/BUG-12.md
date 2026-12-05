@@ -9,7 +9,7 @@
 | API | `PUT /api/admin/orders/:id/status` |
 | Test case ID | ORDERS-TC-020 |
 | Phát hiện bởi | Newman full-suite execution 2026-12-05 (case có expectation theo SRS, AI đã sinh case nhưng chưa có bug report) |
-| Trạng thái | Open |
+| Trạng thái | Open — [GitHub Issue https://github.com/kiterakun/HW06-API_Testing/issues/12](https://github.com/kiterakun/HW06-API_Testing/issues/12) |
 
 ## 2. Mô tả
 
@@ -35,10 +35,14 @@ FR-10 (SUT README lines 141–161) mô tả rõ: ở trạng thái `shipping`, *
 
 | Loại | Đường dẫn / Link |
 |---|---|
-| Screenshot bug | `screenshots/BUG-12.png` |
-| GitHub Issue | `<cập nhật sau khi tạo>` |
-| Newman log excerpt | `06-newman/Newman_FULL.html` → `ORDERS-TC-020` |
-| Nguồn đối chiếu | `eshop-sut/README.md:141-161`, `server.js:537-551` |
+| Screenshot bug (thật, Playwright) | [BUG-12.png](screenshots/BUG-12.png) |
+| GitHub Issue | https://github.com/kiterakun/HW06-API_Testing/issues/12 |
+| Response thực tế | HTTP **400** — `{"error":"Invalid state transition from shipping to canceled"}` |
+| Newman HTML report | [Newman_FULL.html](../06-newman/Newman_FULL.html) — case ORDERS-TC-020 |
+| Newman log / phân tích | [failure_analysis.md](../06-newman/failure_analysis.md) |
+| Script tạo evidence | `09-bug-reports/capture_evidence.js` (chạy lại được) |
+
+> Mọi request mang header `X-Student-Id: 23120341` qua pre-request script; screenshot chụp từ response thật tại `127.0.0.1:3000`.
 
 ## 7. Root cause
 

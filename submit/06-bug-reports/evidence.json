@@ -1,0 +1,306 @@
+[
+  {
+    "id": "BUG-01",
+    "case": "PRODUCTS-TC-023/024/033/034/039/040/044",
+    "expected": "200 + [] , không lộ email/password/role",
+    "severity": "Critical",
+    "api": "GET /api/products",
+    "finalStatus": 200,
+    "finalResponse": "[{\"id\":1,\"name\":\"admin@eshop.com\",\"price\":\"Admin123!\",\"description\":\"admin\",\"imageUrl\":1,\"category_id\":1},{\"id\":1,\"name\":\"iPhone 15 Pro Max\",\"price\":30000000,\"description\":\"Điện thoại cao cấp của Apple\",\"imageUrl\":\"https://placehold.co/300x300/png?text=iPhone+15\",\"category_id\":1},{\"id\":2,\"name\":\"Samsung Galaxy S24 Ultra\",\"price\":28000000,\"description\":\"Màn hình hiển thị xuất sắc, camera siêu zoom\"",
+    "requests": [
+      {
+        "method": "GET",
+        "url": "/api/products?search='%20UNION%20SELECT%20id%2Cemail%2Cpassword%2Crole%2C1%2C1%20FROM%20users%20--",
+        "headers": {
+          "Accept": "application/json",
+          "X-Student-Id": "23120341"
+        },
+        "body": null,
+        "status": 200,
+        "response": "[{\"id\":1,\"name\":\"admin@eshop.com\",\"price\":\"Admin123!\",\"description\":\"admin\",\"imageUrl\":1,\"category_id\":1},{\"id\":1,\"name\":\"iPhone 15 Pro Max\",\"price\":30000000,\"description\":\"Điện thoại cao cấp của Apple\",\"imageUrl\":\"https://placehold.co/300x300/png?text=iPhone+15\",\"category_id\":1},{\"id\":2,\"name\":\"Samsung Galaxy S24 Ultra\",\"price\":28000000,\"description\":\"Màn hình hiển thị xuất sắc, camera siêu zoom\",\"imageUrl\":\"https://placehold.co/300x300/png?text=Samsung+S24\",\"category_id\":1},{\"id\":2,\"name\":\"test@eshop.com\",\"price\":\"Test1234!\",\"description\":\"user\",\"imageUrl\":1,\"category_id\":1},{\"id\":3,\"name\":\"MacBook Pro M3\",\"price\":45000000,\"description\":\"Laptop chuyên nghiệp mạnh mẽ\",\"imageUrl\":\"https://placehold.co/300x300/png?text=Macbook+Pro\",\"category_id\":2},{\"id\":4,\"name\":\"Tai nghe AirPods Pro 2\",\"price\":6000000,\"description\":\"Chống ồn chủ động xuất sắc\",\"imageUrl\":\"https://placehold.co/300x300/png?text=AirPods+Pro\",\"category_id\":3},{\"id\":5,\"name\":\"Bàn phím cơ Keychron Q1\",\"price\":4000000,\"description\":\"Gõ cực sướng, thiết kế kim loại\",\"imageUrl\":\"https://placehold.co/300x300/png?text=Keychron+Q1\",\"category_id\":3}]"
+      }
+    ]
+  },
+  {
+    "id": "BUG-02",
+    "case": "PRODUCTS-TC-025/035/041",
+    "expected": "200 + JSON array (không trả HTML lỗi SQL)",
+    "severity": "High",
+    "api": "GET /api/products",
+    "finalStatus": 500,
+    "finalResponse": "<h1>Database Error</h1><p>SQLITE_ERROR: unrecognized token: \"'%\"</p>",
+    "requests": [
+      {
+        "method": "GET",
+        "url": "/api/products?search=%00",
+        "headers": {
+          "Accept": "application/json",
+          "X-Student-Id": "23120341"
+        },
+        "body": null,
+        "status": 500,
+        "response": "<h1>Database Error</h1><p>SQLITE_ERROR: unrecognized token: \"'%\"</p>"
+      }
+    ]
+  },
+  {
+    "id": "BUG-03",
+    "case": "PRODUCTS-TC-010/042",
+    "expected": "search='%' là literal → 0 item",
+    "severity": "Medium",
+    "api": "GET /api/products",
+    "finalStatus": 200,
+    "finalResponse": "[{\"id\":1,\"name\":\"iPhone 15 Pro Max\",\"price\":30000000,\"description\":\"Điện thoại cao cấp của Apple\",\"imageUrl\":\"https://placehold.co/300x300/png?text=iPhone+15\",\"category_id\":1},{\"id\":2,\"name\":\"Samsung Galaxy S24 Ultra\",\"price\":28000000,\"description\":\"Màn hình hiển thị xuất sắc, camera siêu zoom\",\"imageUrl\":\"https://placehold.co/300x300/png?text=Samsung+S24\",\"category_id\":1},{\"id\":3,\"name\":\"MacBook ",
+    "requests": [
+      {
+        "method": "GET",
+        "url": "/api/products?search=%25",
+        "headers": {
+          "Accept": "application/json",
+          "X-Student-Id": "23120341"
+        },
+        "body": null,
+        "status": 200,
+        "response": "[{\"id\":1,\"name\":\"iPhone 15 Pro Max\",\"price\":30000000,\"description\":\"Điện thoại cao cấp của Apple\",\"imageUrl\":\"https://placehold.co/300x300/png?text=iPhone+15\",\"category_id\":1},{\"id\":2,\"name\":\"Samsung Galaxy S24 Ultra\",\"price\":28000000,\"description\":\"Màn hình hiển thị xuất sắc, camera siêu zoom\",\"imageUrl\":\"https://placehold.co/300x300/png?text=Samsung+S24\",\"category_id\":1},{\"id\":3,\"name\":\"MacBook Pro M3\",\"price\":45000000,\"description\":\"Laptop chuyên nghiệp mạnh mẽ\",\"imageUrl\":\"https://placehold.co/300x300/png?text=Macbook+Pro\",\"category_id\":2},{\"id\":4,\"name\":\"Tai nghe AirPods Pro 2\",\"price\":6000000,\"description\":\"Chống ồn chủ động xuất sắc\",\"imageUrl\":\"https://placehold.co/300x300/png?text=AirPods+Pro\",\"category_id\":3},{\"id\":5,\"name\":\"Bàn phím cơ Keychron Q1\",\"price\":4000000,\"description\":\"Gõ cực sướng, thiết kế kim loại\",\"imageUrl\":\"https://placehold.co/300x300/png?text=Keychron+Q1\",\"category_id\":3}]"
+      }
+    ]
+  },
+  {
+    "id": "BUG-04",
+    "case": "ORDERS-TC-019",
+    "expected": "400 — user không được hủy đơn shipping",
+    "severity": "High",
+    "api": "PUT /api/orders/:id/cancel",
+    "finalStatus": 200,
+    "finalResponse": "{\"message\":\"Order canceled successfully\"}",
+    "requests": [
+      {
+        "method": "PUT",
+        "url": "/api/orders/1/cancel",
+        "headers": {
+          "Accept": "application/json",
+          "X-Student-Id": "23120341",
+          "Content-Type": "application/json",
+          "Authorization": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6Miwicm9sZSI6InVzZXIiLCJpYXQiOjE3OTY0NzIwNDh9.BXwiuoaSYXZv-JOolSM3A_sggLtu16lxzVnGo7vtD5c",
+          "Content-Length": 2
+        },
+        "body": "{}",
+        "status": 200,
+        "response": "{\"message\":\"Order canceled successfully\"}"
+      }
+    ]
+  },
+  {
+    "id": "BUG-05",
+    "case": "ORDERS-TC-022",
+    "expected": "400 — canceled là final state",
+    "severity": "High",
+    "api": "PUT /api/admin/orders/:id/status",
+    "finalStatus": 200,
+    "finalResponse": "{\"message\":\"Order status updated\"}",
+    "requests": [
+      {
+        "method": "PUT",
+        "url": "/api/admin/orders/1/status",
+        "headers": {
+          "Accept": "application/json",
+          "X-Student-Id": "23120341",
+          "Content-Type": "application/json",
+          "Authorization": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwicm9sZSI6ImFkbWluIiwiaWF0IjoxNzk2NDcyMDQ4fQ.keuy-K2qqncidHpYZBLU-tyPRqmcghnjn2_27E5GP_s",
+          "Content-Length": 22
+        },
+        "body": "{\"status\":\"delivered\"}",
+        "status": 200,
+        "response": "{\"message\":\"Order status updated\"}"
+      }
+    ]
+  },
+  {
+    "id": "BUG-06",
+    "case": "ORDERS-TC-027/039",
+    "expected": "403 — user token không được gọi API admin",
+    "severity": "Critical",
+    "api": "PUT /api/admin/orders/:id/status",
+    "finalStatus": 200,
+    "finalResponse": "{\"message\":\"Order status updated\"}",
+    "requests": [
+      {
+        "method": "PUT",
+        "url": "/api/admin/orders/1/status",
+        "headers": {
+          "Accept": "application/json",
+          "X-Student-Id": "23120341",
+          "Content-Type": "application/json",
+          "Authorization": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6Miwicm9sZSI6InVzZXIiLCJpYXQiOjE3OTY0NzIwNDh9.BXwiuoaSYXZv-JOolSM3A_sggLtu16lxzVnGo7vtD5c",
+          "Content-Length": 22
+        },
+        "body": "{\"status\":\"confirmed\"}",
+        "status": 200,
+        "response": "{\"message\":\"Order status updated\"}"
+      }
+    ]
+  },
+  {
+    "id": "BUG-07",
+    "case": "ORDERS-TC-028/029/039/040",
+    "expected": "401 — phải có token và là chủ đơn",
+    "severity": "Critical",
+    "api": "GET /api/orders/:id",
+    "finalStatus": 200,
+    "finalResponse": "{\"id\":1,\"user_id\":2,\"total_amount\":500000,\"status\":\"pending\",\"shipping_address\":\"<script>alert(document.cookie)</script>\",\"created_at\":\"2026-12-05 12:00:48\"}",
+    "requests": [
+      {
+        "method": "GET",
+        "url": "/api/orders/1",
+        "headers": {
+          "Accept": "application/json",
+          "X-Student-Id": "23120341"
+        },
+        "body": null,
+        "status": 200,
+        "response": "{\"id\":1,\"user_id\":2,\"total_amount\":500000,\"status\":\"pending\",\"shipping_address\":\"<script>alert(document.cookie)</script>\",\"created_at\":\"2026-12-05 12:00:48\"}"
+      }
+    ]
+  },
+  {
+    "id": "BUG-08",
+    "case": "CATS-TC-019/020/021/028/039",
+    "expected": "403 — user token không được CRUD category",
+    "severity": "Critical",
+    "api": "POST/PUT/DELETE /api/categories",
+    "finalStatus": 200,
+    "finalResponse": "{\"message\":\"Category deleted\"}",
+    "requests": [
+      {
+        "method": "DELETE",
+        "url": "/api/categories/1",
+        "headers": {
+          "Accept": "application/json",
+          "X-Student-Id": "23120341",
+          "Authorization": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6Miwicm9sZSI6InVzZXIiLCJpYXQiOjE3OTY0NzIwNDl9.U0Bf--OrG0ua7_djEno6ocheh5bh7IkHecBZLlJykBA"
+        },
+        "body": null,
+        "status": 200,
+        "response": "{\"message\":\"Category deleted\"}"
+      }
+    ]
+  },
+  {
+    "id": "BUG-09",
+    "case": "CATS-TC-008/009/010/011/013/040/041/043",
+    "expected": "400 — tên danh mục không được rỗng/null",
+    "severity": "High",
+    "api": "POST/PUT /api/categories",
+    "finalStatus": 200,
+    "finalResponse": "[{\"id\":1,\"name\":null},{\"id\":2,\"name\":\"Laptop\"},{\"id\":3,\"name\":\"Phụ kiện\"}]",
+    "requests": [
+      {
+        "method": "PUT",
+        "url": "/api/categories/1",
+        "headers": {
+          "Accept": "application/json",
+          "X-Student-Id": "23120341",
+          "Content-Type": "application/json",
+          "Authorization": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwicm9sZSI6ImFkbWluIiwiaWF0IjoxNzk2NDcyMDQ5fQ.gIfGncvas_gHhOsB4wOQTThEZk_I4361uw48-TGZj3U",
+          "Content-Length": 2
+        },
+        "body": "{}",
+        "status": 200,
+        "response": "{\"message\":\"Category updated\"}"
+      },
+      {
+        "method": "GET",
+        "url": "/api/categories",
+        "headers": {
+          "Accept": "application/json",
+          "X-Student-Id": "23120341"
+        },
+        "body": null,
+        "status": 200,
+        "response": "[{\"id\":1,\"name\":null},{\"id\":2,\"name\":\"Laptop\"},{\"id\":3,\"name\":\"Phụ kiện\"}]"
+      }
+    ]
+  },
+  {
+    "id": "BUG-10",
+    "case": "CATS-TC-017/023/038",
+    "expected": "404 — resource không tồn tại",
+    "severity": "Low",
+    "api": "DELETE /api/categories/:id",
+    "finalStatus": 200,
+    "finalResponse": "{\"message\":\"Category deleted\"}",
+    "requests": [
+      {
+        "method": "DELETE",
+        "url": "/api/categories/999999",
+        "headers": {
+          "Accept": "application/json",
+          "X-Student-Id": "23120341",
+          "Authorization": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwicm9sZSI6ImFkbWluIiwiaWF0IjoxNzk2NDcyMDQ5fQ.gIfGncvas_gHhOsB4wOQTThEZk_I4361uw48-TGZj3U"
+        },
+        "body": null,
+        "status": 200,
+        "response": "{\"message\":\"Category deleted\"}"
+      }
+    ]
+  },
+  {
+    "id": "BUG-11",
+    "case": "CATS-TC-034/042",
+    "expected": "400/rollback — không tạo product orphan",
+    "severity": "High",
+    "api": "DELETE /api/categories/:id",
+    "finalStatus": 200,
+    "finalResponse": "[{\"id\":1,\"name\":\"iPhone 15 Pro Max\",\"price\":30000000,\"description\":\"Điện thoại cao cấp của Apple\",\"imageUrl\":\"https://placehold.co/300x300/png?text=iPhone+15\",\"category_id\":1},{\"id\":2,\"name\":\"Samsung Galaxy S24 Ultra\",\"price\":28000000,\"description\":\"Màn hình hiển thị xuất sắc, camera siêu zoom\",\"imageUrl\":\"https://placehold.co/300x300/png?text=Samsung+S24\",\"category_id\":1},{\"id\":3,\"name\":\"MacBook ",
+    "requests": [
+      {
+        "method": "DELETE",
+        "url": "/api/categories/1",
+        "headers": {
+          "Accept": "application/json",
+          "X-Student-Id": "23120341",
+          "Authorization": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwicm9sZSI6ImFkbWluIiwiaWF0IjoxNzk2NDcyMDQ5fQ.gIfGncvas_gHhOsB4wOQTThEZk_I4361uw48-TGZj3U"
+        },
+        "body": null,
+        "status": 200,
+        "response": "{\"message\":\"Category deleted\"}"
+      },
+      {
+        "method": "GET",
+        "url": "/api/products",
+        "headers": {
+          "Accept": "application/json",
+          "X-Student-Id": "23120341"
+        },
+        "body": null,
+        "status": 200,
+        "response": "[{\"id\":1,\"name\":\"iPhone 15 Pro Max\",\"price\":30000000,\"description\":\"Điện thoại cao cấp của Apple\",\"imageUrl\":\"https://placehold.co/300x300/png?text=iPhone+15\",\"category_id\":1},{\"id\":2,\"name\":\"Samsung Galaxy S24 Ultra\",\"price\":28000000,\"description\":\"Màn hình hiển thị xuất sắc, camera siêu zoom\",\"imageUrl\":\"https://placehold.co/300x300/png?text=Samsung+S24\",\"category_id\":1},{\"id\":3,\"name\":\"MacBook Pro M3\",\"price\":45000000,\"description\":\"Laptop chuyên nghiệp mạnh mẽ\",\"imageUrl\":\"https://placehold.co/300x300/png?text=Macbook+Pro\",\"category_id\":2},{\"id\":4,\"name\":\"Tai nghe AirPods Pro 2\",\"price\":6000000,\"description\":\"Chống ồn chủ động xuất sắc\",\"imageUrl\":\"https://placehold.co/300x300/png?text=AirPods+Pro\",\"category_id\":3},{\"id\":5,\"name\":\"Bàn phím cơ Keychron Q1\",\"price\":4000000,\"description\":\"Gõ cực sướng, thiết kế kim loại\",\"imageUrl\":\"https://placehold.co/300x300/png?text=Keychron+Q1\",\"category_id\":3}]"
+      }
+    ]
+  },
+  {
+    "id": "BUG-12",
+    "case": "ORDERS-TC-020",
+    "expected": "200 — admin được hủy đơn shipping theo FR-10",
+    "severity": "High",
+    "api": "PUT /api/admin/orders/:id/status",
+    "finalStatus": 400,
+    "finalResponse": "{\"error\":\"Invalid state transition from shipping to canceled\"}",
+    "requests": [
+      {
+        "method": "PUT",
+        "url": "/api/admin/orders/1/status",
+        "headers": {
+          "Accept": "application/json",
+          "X-Student-Id": "23120341",
+          "Content-Type": "application/json",
+          "Authorization": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwicm9sZSI6ImFkbWluIiwiaWF0IjoxNzk2NDcyMDQ5fQ.gIfGncvas_gHhOsB4wOQTThEZk_I4361uw48-TGZj3U",
+          "Content-Length": 21
+        },
+        "body": "{\"status\":\"canceled\"}",
+        "status": 400,
+        "response": "{\"error\":\"Invalid state transition from shipping to canceled\"}"
+      }
+    ]
+  }
+]

@@ -11,7 +11,7 @@
 | API | `DELETE /api/categories/:id` |
 | Test case ID | CATS-TC-034, 042 |
 | Phát hiện bởi | AI sinh case + Human review xác nhận bằng probe thực tế (2026-12-02) |
-| Trạng thái | Open (chưa đăng GitHub Issue) |
+| Trạng thái | Open — [GitHub Issue https://github.com/kiterakun/HW06-API_Testing/issues/11](https://github.com/kiterakun/HW06-API_Testing/issues/11) |
 
 ## 2. Mô tả
 
@@ -42,12 +42,14 @@ X-Student-Id: 23120341
 
 | Loại | Đường dẫn / Link |
 |---|---|
-| Screenshot bug | `09-bug-reports/screenshots/BUG-11.png` — **chưa chụp** |
-| GitHub Issue | `<link issue chưa tạo>` |
-| Newman log excerpt | `<điền sau execute thật>` |
-| Nguồn đối chiếu | `review/02-audit-review.md`, `review/03-extend-review.md` |
+| Screenshot bug (thật, Playwright) | [BUG-11.png](screenshots/BUG-11.png) |
+| GitHub Issue | https://github.com/kiterakun/HW06-API_Testing/issues/11 |
+| Response thực tế | HTTP **200** — `[{"id":1,"name":"iPhone 15 Pro Max","price":30000000,"description":"Điện thoại cao cấp của Apple","imageUrl":"https://placehold.co/300x300/png?text=iPhone+15","category_id":1},{"id` |
+| Newman HTML report | [Newman_FULL.html](../06-newman/Newman_FULL.html) — case CATS-TC-034/042 |
+| Newman log / phân tích | [failure_analysis.md](../06-newman/failure_analysis.md) |
+| Script tạo evidence | `09-bug-reports/capture_evidence.js` (chạy lại được) |
 
-> **Bắt buộc:** mỗi issue trên GitHub phải có screenshot đính kèm.
+> Mọi request mang header `X-Student-Id: 23120341` qua pre-request script; screenshot chụp từ response thật tại `127.0.0.1:3000`.
 
 ## 7. Root cause
 

@@ -11,7 +11,7 @@
 | API | `PUT /api/orders/:id/cancel` |
 | Test case ID | ORDERS-TC-019 |
 | Phát hiện bởi | AI sinh case + Human review xác nhận bằng probe thực tế (2026-12-02) |
-| Trạng thái | Open (chưa đăng GitHub Issue) |
+| Trạng thái | Open — [GitHub Issue https://github.com/kiterakun/HW06-API_Testing/issues/4](https://github.com/kiterakun/HW06-API_Testing/issues/4) |
 
 ## 2. Mô tả
 
@@ -42,12 +42,14 @@ X-Student-Id: 23120341
 
 | Loại | Đường dẫn / Link |
 |---|---|
-| Screenshot bug | `09-bug-reports/screenshots/BUG-04.png` — **chưa chụp** |
-| GitHub Issue | `<link issue chưa tạo>` |
-| Newman log excerpt | `<điền sau execute thật>` |
-| Nguồn đối chiếu | `review/02-audit-review.md`, `review/03-extend-review.md` |
+| Screenshot bug (thật, Playwright) | [BUG-04.png](screenshots/BUG-04.png) |
+| GitHub Issue | https://github.com/kiterakun/HW06-API_Testing/issues/4 |
+| Response thực tế | HTTP **200** — `{"message":"Order canceled successfully"}` |
+| Newman HTML report | [Newman_FULL.html](../06-newman/Newman_FULL.html) — case ORDERS-TC-019 |
+| Newman log / phân tích | [failure_analysis.md](../06-newman/failure_analysis.md) |
+| Script tạo evidence | `09-bug-reports/capture_evidence.js` (chạy lại được) |
 
-> **Bắt buộc:** mỗi issue trên GitHub phải có screenshot đính kèm.
+> Mọi request mang header `X-Student-Id: 23120341` qua pre-request script; screenshot chụp từ response thật tại `127.0.0.1:3000`.
 
 ## 7. Root cause
 

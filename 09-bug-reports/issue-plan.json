@@ -1,0 +1,74 @@
+[
+  {
+    "id": "BUG-01",
+    "title": "BUG-01 [Critical] GET /api/products — 200 + [] , không lộ email/password/role",
+    "body": "D:/save/Learn/Test/HW06/HW06-API_Testing/09-bug-reports/issue-bodies/BUG-01.md",
+    "screenshot": "https://raw.githubusercontent.com/kiterakun/HW06-API_Testing/main/09-bug-reports/screenshots/BUG-01.png"
+  },
+  {
+    "id": "BUG-02",
+    "title": "BUG-02 [High] GET /api/products — 200 + JSON array (không trả HTML lỗi SQL)",
+    "body": "D:/save/Learn/Test/HW06/HW06-API_Testing/09-bug-reports/issue-bodies/BUG-02.md",
+    "screenshot": "https://raw.githubusercontent.com/kiterakun/HW06-API_Testing/main/09-bug-reports/screenshots/BUG-02.png"
+  },
+  {
+    "id": "BUG-03",
+    "title": "BUG-03 [Medium] GET /api/products — search='%' là literal → 0 item",
+    "body": "D:/save/Learn/Test/HW06/HW06-API_Testing/09-bug-reports/issue-bodies/BUG-03.md",
+    "screenshot": "https://raw.githubusercontent.com/kiterakun/HW06-API_Testing/main/09-bug-reports/screenshots/BUG-03.png"
+  },
+  {
+    "id": "BUG-04",
+    "title": "BUG-04 [High] PUT /api/orders/:id/cancel — 400 — user không được hủy đơn shipping",
+    "body": "D:/save/Learn/Test/HW06/HW06-API_Testing/09-bug-reports/issue-bodies/BUG-04.md",
+    "screenshot": "https://raw.githubusercontent.com/kiterakun/HW06-API_Testing/main/09-bug-reports/screenshots/BUG-04.png"
+  },
+  {
+    "id": "BUG-05",
+    "title": "BUG-05 [High] PUT /api/admin/orders/:id/status — 400 — canceled là final state",
+    "body": "D:/save/Learn/Test/HW06/HW06-API_Testing/09-bug-reports/issue-bodies/BUG-05.md",
+    "screenshot": "https://raw.githubusercontent.com/kiterakun/HW06-API_Testing/main/09-bug-reports/screenshots/BUG-05.png"
+  },
+  {
+    "id": "BUG-06",
+    "title": "BUG-06 [Critical] PUT /api/admin/orders/:id/status — 403 — user token không được gọi API admin",
+    "body": "D:/save/Learn/Test/HW06/HW06-API_Testing/09-bug-reports/issue-bodies/BUG-06.md",
+    "screenshot": "https://raw.githubusercontent.com/kiterakun/HW06-API_Testing/main/09-bug-reports/screenshots/BUG-06.png"
+  },
+  {
+    "id": "BUG-07",
+    "title": "BUG-07 [Critical] GET /api/orders/:id — 401 — phải có token và là chủ đơn",
+    "body": "D:/save/Learn/Test/HW06/HW06-API_Testing/09-bug-reports/issue-bodies/BUG-07.md",
+    "screenshot": "https://raw.githubusercontent.com/kiterakun/HW06-API_Testing/main/09-bug-reports/screenshots/BUG-07.png"
+  },
+  {
+    "id": "BUG-08",
+    "title": "BUG-08 [Critical] POST/PUT/DELETE /api/categories — 403 — user token không được CRUD category",
+    "body": "D:/save/Learn/Test/HW06/HW06-API_Testing/09-bug-reports/issue-bodies/BUG-08.md",
+    "screenshot": "https://raw.githubusercontent.com/kiterakun/HW06-API_Testing/main/09-bug-reports/screenshots/BUG-08.png"
+  },
+  {
+    "id": "BUG-09",
+    "title": "BUG-09 [High] POST/PUT /api/categories — 400 — tên danh mục không được rỗng/null",
+    "body": "D:/save/Learn/Test/HW06/HW06-API_Testing/09-bug-reports/issue-bodies/BUG-09.md",
+    "screenshot": "https://raw.githubusercontent.com/kiterakun/HW06-API_Testing/main/09-bug-reports/screenshots/BUG-09.png"
+  },
+  {
+    "id": "BUG-10",
+    "title": "BUG-10 [Low] DELETE /api/categories/:id — 404 — resource không tồn tại",
+    "body": "D:/save/Learn/Test/HW06/HW06-API_Testing/09-bug-reports/issue-bodies/BUG-10.md",
+    "screenshot": "https://raw.githubusercontent.com/kiterakun/HW06-API_Testing/main/09-bug-reports/screenshots/BUG-10.png"
+  },
+  {
+    "id": "BUG-11",
+    "title": "BUG-11 [High] DELETE /api/categories/:id — 400/rollback — không tạo product orphan",
+    "body": "D:/save/Learn/Test/HW06/HW06-API_Testing/09-bug-reports/issue-bodies/BUG-11.md",
+    "screenshot": "https://raw.githubusercontent.com/kiterakun/HW06-API_Testing/main/09-bug-reports/screenshots/BUG-11.png"
+  },
+  {
+    "id": "BUG-12",
+    "title": "BUG-12 [High] PUT /api/admin/orders/:id/status — 200 — admin được hủy đơn shipping theo FR-10",
+    "body": "D:/save/Learn/Test/HW06/HW06-API_Testing/09-bug-reports/issue-bodies/BUG-12.md",
+    "screenshot": "https://raw.githubusercontent.com/kiterakun/HW06-API_Testing/main/09-bug-reports/screenshots/BUG-12.png"
+  }
+]

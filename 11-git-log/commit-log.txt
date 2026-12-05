@@ -1,58 +1,27 @@
-GIT COMMIT LOG — HW06 API Testing (StudentID 23120341)
-=====================================================
+# Git Commit Log — HW06 API Testing (23120341)
 
-> Skill KHÔNG tự tạo commit (HW §12 yêu cầu sinh viên tự commit).
-> Dưới đây là gợi ý trình tự commit theo từng bước của pipeline.
-> Sau khi commit thật, thay các dòng "<hash>" bằng hash từ `git log --oneline`.
+Repo công khai: https://github.com/kiterakun/HW06-API_Testing
+Branch mặc định: main (local: master theo dõi origin/main)
+Xuất bằng: `git log --oneline --all --decorate`
 
-------------------------------------------------------------
-1. Scope & API info extraction (B1-B2)
-   git add 01-api-info/
-   git commit -m "docs(api-info): add scope and extraction for FR-05/FR-10/FR-14"
-   -> <hash>
+cd76d4f (HEAD -> master, origin/main) test: revert deliberate CI failure (restore all-pass regression)
+012d6cf test: deliberate one-case failure for CI demo (PRODUCTS-TC-001 200->201)
+32a35e2 feat(execute): run Newman full+regression, capture bug evidence, configure CI
+08a3bc9 docs(git-log): sync git-log.txt with head commit
+1600fd5 docs(git-log): finalize git-log.txt with self-referential entry
+934964d docs(git-log): include self-referential git-log entry
+0349d38 docs(git-log): export commit log for HW06 section 12
+8b3b804 feat(skills): add api-test-generator Agent Skill + docs (B5 scaffold)
+d9bb465 test(cases): generate >=35 cases/API with AI validity labels (B3)
+0fa6af5 docs(test-design): add test design for FR-05, FR-10, FR-14 (B3)
+9b45fed docs(api-info): extract API info for FR-05, FR-10, FR-14 (B2)
 
-2. AI-generated test design + cases (B3)
-   git add 02-test-design/ 03-test-cases/cases.json
-   git commit -m "test: generate 114 AI cases with EP/BVA/state/security/schema"
-   -> <hash>
+---
 
-3. Human audit + extension (B4)
-   git add 04-changes/ 03-test-cases/cases.json 02-test-design/
-   git commit -m "test: audit labels, fix 6 expectations, add 16 extended cases (130 total)"
-   -> <hash>
+## Commit mẫu cho CI/CD (HW §6)
 
-4. Executable artifacts (B5)
-   git add 03-test-cases/TestCases.xlsx 05-postman/ 06-newman/ 07-execution-guide/
-   git commit -m "test: add Excel, Postman collection, Newman scripts and execution guide"
-   -> <hash>
-
-5. CI/CD
-   git add .github/workflows/api-tests.yml 08-cicd/
-   git commit -m "ci: add GitHub Actions Newman workflow and CI/CD report"
-   -> <hash>
-
-6. Bug reports
-   git add 09-bug-reports/
-   git commit -m "docs(bugs): add 11 bug reports with root cause and fix hints"
-   -> <hash>
-
-7. Agent skill / test generator
-   git add 10-diagram/ skills/
-   git commit -m "feat(skill): add AI-driven API test generator diagram and pseudocode"
-   -> <hash>
-
-8. Self-assessment README
-   git add README.md
-   git commit -m "docs: add self-assessment README and test summary"
-   -> <hash>
-
-------------------------------------------------------------
-SAMPLE COMMIT 2 (CI/CD demo regression — phải revert sau khi chụp evidence):
-   # đổi 1 expectation trong cases.json, regenerate collection
-   git add 03-test-cases/cases.json 05-postman/
-   git commit -m "test: deliberately break expected status for one case"
-   -> <hash>   # pipeline đỏ (1 FAIL)
-   git revert <hash>
-------------------------------------------------------------
-
-Cẩm nang: `git log --oneline --graph --decorate > 11-git-log/git-log.txt`
+| Mục | Commit | Workflow run | Kết quả |
+|---|---|---|---|
+| Sample 1 — all pass | `32a35e2` | https://github.com/kiterakun/HW06-API_Testing/actions/runs/47517603582 | success, 249/249 assertions |
+| Sample 2 — one fail | `012d6cf` | https://github.com/kiterakun/HW06-API_Testing/actions/runs/47517776517 | failure, 1 assertion |
+| Revert về xanh | `cd76d4f` | https://github.com/kiterakun/HW06-API_Testing/actions/runs/47517928441 | success |

@@ -81,11 +81,12 @@ Chưa dùng: Monitors, Mock servers (CI GitHub Actions đóng vai trò chạy đ
 ## 8. Links
 
 - Test cases Excel: `03-test-cases/TestCases.xlsx`
-- Postman collection + environment: `05-postman/`
-- Newman HTML report: `06-newman/NewmanReport.html` *(do sinh viên sinh khi chạy)*
-- CI/CD report + workflow: `08-cicd/CI_CD_REPORT.md`, `.github/workflows/api-tests.yml`
-- Bug reports: `09-bug-reports/README.md`
+- Postman collection + environment: `05-postman/` (FULL + REGRESSION + Environment)
+- Newman HTML report + execute report: `06-newman/Newman_FULL.html`, `06-newman/Newman_REGRESSION.html`, `06-newman/EXECUTION_REPORT.md`
+- CI/CD report + workflow + screenshot: `08-cicd/CI_CD_REPORT.md`, `.github/workflows/api-tests.yml`, `08-cicd/screenshots/`
+- Bug reports + 12 GitHub Issues + screenshot: `09-bug-reports/README.md`, `09-bug-reports/screenshots/`
 - Test-generator diagram + pseudocode: `10-diagram/`
-- AI Audit Report + AI Critique: dùng skill `ai-audit` *(không nằm trong skill này)*
+- AI Audit Report + AI Critique: dùng skill `ai-audit` *(không nằm trong phạm vi phần Execute/CI của đợt này)*
 - Git commit log: `11-git-log/commit-log.txt`
+- Bộ output tổng hợp: `submit/`
 - File nộp: `23120341_HW06_AI_API_090.zip`

@@ -1,0 +1,1157 @@
+newman
+
+EShop API Tests — REGRESSION (known bugs excluded)
+
+□ Auth — lấy token thật (Setup)
+└ Login user → {{token}}
+  ┌
+  │ '[X-Student-Id]', '23120341'
+  └
+  POST http://127.0.0.1:3000/api/login [200 OK, 635B, 19ms]
+  √  Login token ok
+
+└ Login admin → {{adminToken}}
+  ┌
+  │ '[X-Student-Id]', '23120341'
+  └
+  POST http://127.0.0.1:3000/api/login [200 OK, 640B, 3ms]
+  √  Login adminToken ok
+
+□ products — FR-05 Danh sách & tìm kiếm sản phẩm
+└ PRODUCTS-TC-001 — Lấy toàn bộ sản phẩm khi không có query
+  ┌
+  │ '[X-Student-Id]', '23120341'
+  └
+  GET http://127.0.0.1:3000/api/products [200 OK, 1.24kB, 2ms]
+  √  Status code = 200
+  √  Response là array
+
+└ PRODUCTS-TC-002 — Tìm sản phẩm theo tên đầy đủ 'iPhone'
+  ┌
+  │ '[X-Student-Id]', '23120341'
+  └
+  GET http://127.0.0.1:3000/api/products?search=iPhone [200 OK, 453B, 2ms]
+  √  Status code = 200
+  √  Response là array
+
+└ PRODUCTS-TC-003 — Tìm theo substring 'Pro' khớp nhiều sản phẩm
+  ┌
+  │ '[X-Student-Id]', '23120341'
+  └
+  GET http://127.0.0.1:3000/api/products?search=Pro [200 OK, 827B, 2ms]
+  √  Status code = 200
+  √  Response là array
+
+└ PRODUCTS-TC-004 — EP: search='Samsung' khớp đúng 1 thương hiệu
+  ┌
+  │ '[X-Student-Id]', '23120341'
+  └
+  GET http://127.0.0.1:3000/api/products?search=Samsung [200 OK, 480B, 2ms]
+  √  Status code = 200
+  √  Response là array
+
+└ PRODUCTS-TC-005 — EP: search không khớp 'zzzz' trả mảng rỗng
+  ┌
+  │ '[X-Student-Id]', '23120341'
+  └
+  GET http://127.0.0.1:3000/api/products?search=zzzz [200 OK, 267B, 2ms]
+  √  Status code = 200
+  √  Response là array
+
+└ PRODUCTS-TC-006 — EP: search có dấu tiếng Việt 'AirPods'
+  ┌
+  │ '[X-Student-Id]', '23120341'
+  └
+  GET http://127.0.0.1:3000/api/products?search=AirPods [200 OK, 461B, 2ms]
+  √  Status code = 200
+  √  Response là array
+
+└ PRODUCTS-TC-007 — EP: search chữ thường 'iphone'
+  ┌
+  │ '[X-Student-Id]', '23120341'
+  └
+  GET http://127.0.0.1:3000/api/products?search=iphone [200 OK, 453B, 3ms]
+  √  Status code = 200
+  √  Response là array
+
+└ PRODUCTS-TC-008 — EP: search chữ hoa 'IPHONE'
+  ┌
+  │ '[X-Student-Id]', '23120341'
+  └
+  GET http://127.0.0.1:3000/api/products?search=IPHONE [200 OK, 453B, 2ms]
+  √  Status code = 200
+  √  Response là array
+
+└ PRODUCTS-TC-009 — EP: search chứa khoảng trắng 'Galaxy S24'
+  ┌
+  │ '[X-Student-Id]', '23120341'
+  └
+  GET http://127.0.0.1:3000/api/products?search=Galaxy%20S24 [200 OK, 480B, 2ms]
+  √  Status code = 200
+  √  Response là array
+
+└ PRODUCTS-TC-010 — EP: search là wildcard '%' — kỳ vọng literal match
+  ┌
+  │ '[X-Student-Id]', '23120341'
+  └
+  GET http://127.0.0.1:3000/api/products?search=%25 [200 OK, 1.24kB, 2ms]
+  √  Status code = 200
+  √  Response là array
+  √  Số item = 5
+
+└ PRODUCTS-TC-011 — EP: search có khoảng trắng đầu/cuối ' iPhone '
+  ┌
+  │ '[X-Student-Id]', '23120341'
+  └
+  GET http://127.0.0.1:3000/api/products?search=%20iPhone%20 [200 OK, 267B, 2ms]
+  √  Status code = 200
+  √  Response là array
+
+└ PRODUCTS-TC-012 — BVA: search dài 1 ký tự 'i'
+  ┌
+  │ '[X-Student-Id]', '23120341'
+  └
+  GET http://127.0.0.1:3000/api/products?search=i [200 OK, 646B, 1ms]
+  √  Status code = 200
+  √  Response là array
+
+└ PRODUCTS-TC-013 — BVA: search dài 254 ký tự
+  ┌
+  │ '[X-Student-Id]', '23120341'
+  └
+  GET http://127.0.0.1:3000/api/products?search=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa [200 OK, 267B, 2ms]
+  √  Status code = 200
+  √  Response là array
+
+└ PRODUCTS-TC-014 — BVA: search dài 255 ký tự
+  ┌
+  │ '[X-Student-Id]', '23120341'
+  └
+  GET http://127.0.0.1:3000/api/products?search=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa [200 OK, 267B, 2ms]
+  √  Status code = 200
+  √  Response là array
+
+└ PRODUCTS-TC-015 — BVA: search dài 256 ký tự
+  ┌
+  │ '[X-Student-Id]', '23120341'
+  └
+  GET http://127.0.0.1:3000/api/products?search=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa [200 OK, 267B, 1ms]
+  √  Status code = 200
+  √  Response là array
+
+└ PRODUCTS-TC-016 — BVA: search rỗng (0 ký tự) tương đương không lọc
+  ┌
+  │ '[X-Student-Id]', '23120341'
+  └
+  GET http://127.0.0.1:3000/api/products?search= [200 OK, 1.24kB, 1ms]
+  √  Status code = 200
+  √  Response là array
+
+└ PRODUCTS-TC-017 — Decision R1: search hợp lệ + query param lạ → vẫn lọc đúng
+  ┌
+  │ '[X-Student-Id]', '23120341'
+  └
+  GET http://127.0.0.1:3000/api/products?search=iPhone&foo=bar [200 OK, 453B, 2ms]
+  √  Status code = 200
+  √  Response là array
+
+└ PRODUCTS-TC-018 — Decision R2: chỉ có param lạ (không có search) → trả tất cả
+  ┌
+  │ '[X-Student-Id]', '23120341'
+  └
+  GET http://127.0.0.1:3000/api/products?foo=bar [200 OK, 1.24kB, 2ms]
+  √  Status code = 200
+  √  Response là array
+
+└ PRODUCTS-TC-020 — Decision R4: sai tên param 'SEARCH' → trả tất cả
+  ┌
+  │ '[X-Student-Id]', '23120341'
+  └
+  GET http://127.0.0.1:3000/api/products?SEARCH=iPhone [200 OK, 1.24kB, 2ms]
+  √  Status code = 200
+  √  Response là array
+
+└ PRODUCTS-TC-021 — Decision R5: search='' cùng param lạ → trả tất cả
+  ┌
+  │ '[X-Student-Id]', '23120341'
+  └
+  GET http://127.0.0.1:3000/api/products?search=&foo=bar [200 OK, 1.24kB, 1ms]
+  √  Status code = 200
+  √  Response là array
+
+└ PRODUCTS-TC-022 — Decision R6: search='Pro' → số item khớp đúng 2
+  ┌
+  │ '[X-Student-Id]', '23120341'
+  └
+  GET http://127.0.0.1:3000/api/products?search=Pro [200 OK, 827B, 2ms]
+  √  Status code = 200
+  √  Response là array
+  √  Số item = 3
+
+└ PRODUCTS-TC-026 — SEC-04: XSS <script> trong search không bị phản hồi thô
+  ┌
+  │ '[X-Student-Id]', '23120341'
+  └
+  GET http://127.0.0.1:3000/api/products?search=%3Cscript%3Ealert(1)%3C%2Fscript%3E [200 OK, 267B, 1ms]
+  √  Status code = 200
+  √  Response là array
+
+└ PRODUCTS-TC-027 — SEC-04: payload <img onerror> không bị render
+  ┌
+  │ '[X-Student-Id]', '23120341'
+  └
+  GET http://127.0.0.1:3000/api/products?search=%3Cimg%20src%3Dx%20onerror%3Dalert(1)%3E [200 OK, 267B, 1ms]
+  √  Status code = 200
+  √  Response là array
+
+└ PRODUCTS-TC-028 — SEC-01: response products không lộ password/role
+  ┌
+  │ '[X-Student-Id]', '23120341'
+  └
+  GET http://127.0.0.1:3000/api/products [200 OK, 1.24kB, 2ms]
+  √  Status code = 200
+  √  Response là array
+
+└ PRODUCTS-TC-029 — SEC-02: endpoint public hoạt động khi không có Authorization
+  ┌
+  │ '[X-Student-Id]', '23120341'
+  └
+  GET http://127.0.0.1:3000/api/products [200 OK, 1.24kB, 1ms]
+  √  Status code = 200
+  √  Response là array
+
+└ PRODUCTS-TC-030 — Schema: mỗi product có đúng 6 field và price là number
+  ┌
+  │ '[X-Student-Id]', '23120341'
+  └
+  GET http://127.0.0.1:3000/api/products [200 OK, 1.24kB, 1ms]
+  √  Status code = 200
+  √  Response là array
+  √  Mỗi item có đúng các field
+
+└ PRODUCTS-TC-031 — Schema: status 200 và Content-Type application/json
+  ┌
+  │ '[X-Student-Id]', '23120341'
+  └
+  GET http://127.0.0.1:3000/api/products [200 OK, 1.24kB, 2ms]
+  √  Status code = 200
+  √  Response là array
+
+└ PRODUCTS-TC-032 — Schema: response là array trực tiếp, không có wrapper object
+  ┌
+  │ '[X-Student-Id]', '23120341'
+  └
+  GET http://127.0.0.1:3000/api/products [200 OK, 1.24kB, 2ms]
+  √  Status code = 200
+  √  Response là array
+
+└ PRODUCTS-TC-036 — Extend: payload XSS thoát thẻ </script>
+  ┌
+  │ '[X-Student-Id]', '23120341'
+  └
+  GET http://127.0.0.1:3000/api/products [200 OK, 1.24kB, 2ms]
+  √  Status code = 200
+  √  Response là array
+
+└ PRODUCTS-TC-037 — Extend: query cực dài 1000 ký tự vẫn trả JSON
+  ┌
+  │ '[X-Student-Id]', '23120341'
+  └
+  GET http://127.0.0.1:3000/api/products [200 OK, 1.24kB, 1ms]
+  √  Status code = 200
+  √  Response là array
+
+└ PRODUCTS-TC-043 — Extend A6: Duplicate search param — expectation đúng theo Express
+  ┌
+  │ '[X-Student-Id]', '23120341'
+  └
+  GET http://127.0.0.1:3000/api/products?search=iPhone&search=AirPods [200 OK, 267B, 2ms]
+  √  Status code = 200
+  √  Response là array
+  √  Số item = 0
+
+□ orders — FR-10 Trạng thái đơn hàng / ORDERS-TC-001 — stateful (setup + case)
+└ setup ORDERS-TC-001 · 1 · POST /api/checkout
+  ┌
+  │ '[X-Student-Id]', '23120341'
+  └
+  POST http://127.0.0.1:3000/api/checkout [200 OK, 312B, 5ms]
+  √  Setup ORDERS-TC-001 step 1 ok
+
+└ ORDERS-TC-001 — T2: User hủy đơn pending → canceled
+  ┌
+  │ '[X-Student-Id]', '23120341'
+  └
+  PUT http://127.0.0.1:3000/api/orders/1/cancel [200 OK, 308B, 7ms]
+  √  Status code = 200
+  √  Field message có kiểu string
+
+□ orders — FR-10 Trạng thái đơn hàng / ORDERS-TC-002 — stateful (setup + case)
+└ setup ORDERS-TC-002 · 1 · POST /api/checkout
+  ┌
+  │ '[X-Student-Id]', '23120341'
+  └
+  POST http://127.0.0.1:3000/api/checkout [200 OK, 312B, 5ms]
+  √  Setup ORDERS-TC-002 step 1 ok
+
+└ ORDERS-TC-002 — T1: Admin xác nhận đơn pending → confirmed
+  ┌
+  │ '[X-Student-Id]', '23120341'
+  └
+  PUT http://127.0.0.1:3000/api/admin/orders/2/status [200 OK, 301B, 5ms]
+  √  Status code = 200
+  √  Field message có kiểu string
+
+□ orders — FR-10 Trạng thái đơn hàng / ORDERS-TC-003 — stateful (setup + case)
+└ setup ORDERS-TC-003 · 1 · POST /api/checkout
+  ┌
+  │ '[X-Student-Id]', '23120341'
+  └
+  POST http://127.0.0.1:3000/api/checkout [200 OK, 312B, 5ms]
+  √  Setup ORDERS-TC-003 step 1 ok
+
+└ setup ORDERS-TC-003 · 2 · PUT /api/admin/orders/{{orderId}}/status
+  ┌
+  │ '[X-Student-Id]', '23120341'
+  └
+  PUT http://127.0.0.1:3000/api/admin/orders/3/status [200 OK, 301B, 5ms]
+  √  Setup ORDERS-TC-003 step 2 ok
+
+└ ORDERS-TC-003 — T4: User hủy đơn confirmed → canceled
+  ┌
+  │ '[X-Student-Id]', '23120341'
+  └
+  PUT http://127.0.0.1:3000/api/orders/3/cancel [200 OK, 308B, 5ms]
+  √  Status code = 200
+  √  Field message có kiểu string
+
+□ orders — FR-10 Trạng thái đơn hàng / ORDERS-TC-004 — stateful (setup + case)
+└ setup ORDERS-TC-004 · 1 · POST /api/checkout
+  ┌
+  │ '[X-Student-Id]', '23120341'
+  └
+  POST http://127.0.0.1:3000/api/checkout [200 OK, 312B, 5ms]
+  √  Setup ORDERS-TC-004 step 1 ok
+
+└ ORDERS-TC-004 — EP: status='confirmed' từ pending
+  ┌
+  │ '[X-Student-Id]', '23120341'
+  └
+  PUT http://127.0.0.1:3000/api/admin/orders/4/status [200 OK, 301B, 5ms]
+  √  Status code = 200
+  √  Field message có kiểu string
+
+□ orders — FR-10 Trạng thái đơn hàng / ORDERS-TC-005 — stateful (setup + case)
+└ setup ORDERS-TC-005 · 1 · POST /api/checkout
+  ┌
+  │ '[X-Student-Id]', '23120341'
+  └
+  POST http://127.0.0.1:3000/api/checkout [200 OK, 312B, 5ms]
+  √  Setup ORDERS-TC-005 step 1 ok
+
+└ setup ORDERS-TC-005 · 2 · PUT /api/admin/orders/{{orderId}}/status
+  ┌
+  │ '[X-Student-Id]', '23120341'
+  └
+  PUT http://127.0.0.1:3000/api/admin/orders/5/status [200 OK, 301B, 6ms]
+  √  Setup ORDERS-TC-005 step 2 ok
+
+└ ORDERS-TC-005 — EP: status='shipping' từ confirmed
+  ┌
+  │ '[X-Student-Id]', '23120341'
+  └
+  PUT http://127.0.0.1:3000/api/admin/orders/5/status [200 OK, 301B, 5ms]
+  √  Status code = 200
+  √  Field message có kiểu string
+
+□ orders — FR-10 Trạng thái đơn hàng / ORDERS-TC-006 — stateful (setup + case)
+└ setup ORDERS-TC-006 · 1 · POST /api/checkout
+  ┌
+  │ '[X-Student-Id]', '23120341'
+  └
+  POST http://127.0.0.1:3000/api/checkout [200 OK, 312B, 4ms]
+  √  Setup ORDERS-TC-006 step 1 ok
+
+└ setup ORDERS-TC-006 · 2 · PUT /api/admin/orders/{{orderId}}/status
+  ┌
+  │ '[X-Student-Id]', '23120341'
+  └
+  PUT http://127.0.0.1:3000/api/admin/orders/6/status [200 OK, 301B, 5ms]
+  √  Setup ORDERS-TC-006 step 2 ok
+
+└ setup ORDERS-TC-006 · 3 · PUT /api/admin/orders/{{orderId}}/status
+  ┌
+  │ '[X-Student-Id]', '23120341'
+  └
+  PUT http://127.0.0.1:3000/api/admin/orders/6/status [200 OK, 301B, 4ms]
+  √  Setup ORDERS-TC-006 step 3 ok
+
+└ ORDERS-TC-006 — EP: status='delivered' từ shipping
+  ┌
+  │ '[X-Student-Id]', '23120341'
+  └
+  PUT http://127.0.0.1:3000/api/admin/orders/6/status [200 OK, 301B, 6ms]
+  √  Status code = 200
+  √  Field message có kiểu string
+
+□ orders — FR-10 Trạng thái đơn hàng / ORDERS-TC-007 — stateful (setup + case)
+└ setup ORDERS-TC-007 · 1 · POST /api/checkout
+  ┌
+  │ '[X-Student-Id]', '23120341'
+  └
+  POST http://127.0.0.1:3000/api/checkout [200 OK, 312B, 4ms]
+  √  Setup ORDERS-TC-007 step 1 ok
+
+└ ORDERS-TC-007 — EP: status='canceled' từ pending (admin)
+  ┌
+  │ '[X-Student-Id]', '23120341'
+  └
+  PUT http://127.0.0.1:3000/api/admin/orders/7/status [200 OK, 301B, 5ms]
+  √  Status code = 200
+  √  Field message có kiểu string
+
+□ orders — FR-10 Trạng thái đơn hàng / ORDERS-TC-008 — stateful (setup + case)
+└ setup ORDERS-TC-008 · 1 · POST /api/checkout
+  ┌
+  │ '[X-Student-Id]', '23120341'
+  └
+  POST http://127.0.0.1:3000/api/checkout [200 OK, 312B, 5ms]
+  √  Setup ORDERS-TC-008 step 1 ok
+
+└ ORDERS-TC-008 — EP: status='shipped' không thuộc enum
+  ┌
+  │ '[X-Student-Id]', '23120341'
+  └
+  PUT http://127.0.0.1:3000/api/admin/orders/8/status [400 Bad Request, 336B, 2ms]
+  √  Status code = 400
+  √  Field error có kiểu string
+
+□ orders — FR-10 Trạng thái đơn hàng / ORDERS-TC-009 — stateful (setup + case)
+└ setup ORDERS-TC-009 · 1 · POST /api/checkout
+  ┌
+  │ '[X-Student-Id]', '23120341'
+  └
+  POST http://127.0.0.1:3000/api/checkout [200 OK, 312B, 5ms]
+  √  Setup ORDERS-TC-009 step 1 ok
+
+└ ORDERS-TC-009 — EP: status='PENDING' sai case
+  ┌
+  │ '[X-Student-Id]', '23120341'
+  └
+  PUT http://127.0.0.1:3000/api/admin/orders/9/status [400 Bad Request, 336B, 2ms]
+  √  Status code = 400
+  √  Field error có kiểu string
+
+□ orders — FR-10 Trạng thái đơn hàng / ORDERS-TC-010 — stateful (setup + case)
+└ setup ORDERS-TC-010 · 1 · POST /api/checkout
+  ┌
+  │ '[X-Student-Id]', '23120341'
+  └
+  POST http://127.0.0.1:3000/api/checkout [200 OK, 313B, 4ms]
+  √  Setup ORDERS-TC-010 step 1 ok
+
+└ ORDERS-TC-010 — EP: status=null
+  ┌
+  │ '[X-Student-Id]', '23120341'
+  └
+  PUT http://127.0.0.1:3000/api/admin/orders/10/status [400 Bad Request, 333B, 2ms]
+  √  Status code = 400
+  √  Field error có kiểu string
+
+□ orders — FR-10 Trạng thái đơn hàng / ORDERS-TC-011 — stateful (setup + case)
+└ setup ORDERS-TC-011 · 1 · POST /api/checkout
+  ┌
+  │ '[X-Student-Id]', '23120341'
+  └
+  POST http://127.0.0.1:3000/api/checkout [200 OK, 313B, 4ms]
+  √  Setup ORDERS-TC-011 step 1 ok
+
+└ ORDERS-TC-011 — EP: status='' rỗng
+  ┌
+  │ '[X-Student-Id]', '23120341'
+  └
+  PUT http://127.0.0.1:3000/api/admin/orders/11/status [400 Bad Request, 329B, 2ms]
+  √  Status code = 400
+  √  Field error có kiểu string
+
+□ orders — FR-10 Trạng thái đơn hàng / ORDERS-TC-012 — stateful (setup + case)
+└ setup ORDERS-TC-012 · 1 · POST /api/checkout
+  ┌
+  │ '[X-Student-Id]', '23120341'
+  └
+  POST http://127.0.0.1:3000/api/checkout [200 OK, 313B, 5ms]
+  √  Setup ORDERS-TC-012 step 1 ok
+
+└ ORDERS-TC-012 — EP: path id='abc' không numeric
+  ┌
+  │ '[X-Student-Id]', '23120341'
+  └
+  PUT http://127.0.0.1:3000/api/orders/abc/cancel [404 Not Found, 301B, 2ms]
+  √  Status code = 404
+  √  Field error có kiểu string
+
+□ orders — FR-10 Trạng thái đơn hàng / ORDERS-TC-013 — stateful (setup + case)
+└ setup ORDERS-TC-013 · 1 · POST /api/checkout
+  ┌
+  │ '[X-Student-Id]', '23120341'
+  └
+  POST http://127.0.0.1:3000/api/checkout [200 OK, 313B, 6ms]
+  √  Setup ORDERS-TC-013 step 1 ok
+
+└ ORDERS-TC-013 — BVA: id=0
+  ┌
+  │ '[X-Student-Id]', '23120341'
+  └
+  PUT http://127.0.0.1:3000/api/orders/0/cancel [404 Not Found, 301B, 1ms]
+  √  Status code = 404
+  √  Field error có kiểu string
+
+□ orders — FR-10 Trạng thái đơn hàng / ORDERS-TC-014 — stateful (setup + case)
+└ setup ORDERS-TC-014 · 1 · POST /api/checkout
+  ┌
+  │ '[X-Student-Id]', '23120341'
+  └
+  POST http://127.0.0.1:3000/api/checkout [200 OK, 313B, 6ms]
+  √  Setup ORDERS-TC-014 step 1 ok
+
+└ ORDERS-TC-014 — BVA: id=-1
+  ┌
+  │ '[X-Student-Id]', '23120341'
+  └
+  PUT http://127.0.0.1:3000/api/orders/-1/cancel [404 Not Found, 301B, 2ms]
+  √  Status code = 404
+  √  Field error có kiểu string
+
+□ orders — FR-10 Trạng thái đơn hàng / ORDERS-TC-015 — stateful (setup + case)
+└ setup ORDERS-TC-015 · 1 · POST /api/checkout
+  ┌
+  │ '[X-Student-Id]', '23120341'
+  └
+  POST http://127.0.0.1:3000/api/checkout [200 OK, 313B, 5ms]
+  √  Setup ORDERS-TC-015 step 1 ok
+
+└ ORDERS-TC-015 — BVA: id=999999 không tồn tại
+  ┌
+  │ '[X-Student-Id]', '23120341'
+  └
+  PUT http://127.0.0.1:3000/api/orders/999999/cancel [404 Not Found, 301B, 1ms]
+  √  Status code = 404
+  √  Field error có kiểu string
+
+□ orders — FR-10 Trạng thái đơn hàng / ORDERS-TC-016 — stateful (setup + case)
+└ setup ORDERS-TC-016 · 1 · POST /api/checkout
+  ┌
+  │ '[X-Student-Id]', '23120341'
+  └
+  POST http://127.0.0.1:3000/api/checkout [200 OK, 313B, 4ms]
+  √  Setup ORDERS-TC-016 step 1 ok
+
+└ ORDERS-TC-016 — BVA: id chứa payload SQLi '1 OR 1=1'
+  ┌
+  │ '[X-Student-Id]', '23120341'
+  └
+  PUT http://127.0.0.1:3000/api/orders/1%20OR%201%3D1/cancel [404 Not Found, 301B, 2ms]
+  √  Status code = 404
+  √  Field error có kiểu string
+
+□ orders — FR-10 Trạng thái đơn hàng / ORDERS-TC-017 — stateful (setup + case)
+└ setup ORDERS-TC-017 · 1 · POST /api/checkout
+  ┌
+  │ '[X-Student-Id]', '23120341'
+  └
+  POST http://127.0.0.1:3000/api/checkout [200 OK, 313B, 5ms]
+  √  Setup ORDERS-TC-017 step 1 ok
+
+└ ORDERS-TC-017 — BVA: id số rất lớn 9223372036854775808
+  ┌
+  │ '[X-Student-Id]', '23120341'
+  └
+  PUT http://127.0.0.1:3000/api/orders/9223372036854775808/cancel [404 Not Found, 301B, 1ms]
+  √  Status code = 404
+  √  Field error có kiểu string
+
+□ orders — FR-10 Trạng thái đơn hàng / ORDERS-TC-018 — stateful (setup + case)
+└ setup ORDERS-TC-018 · 1 · POST /api/checkout
+  ┌
+  │ '[X-Student-Id]', '23120341'
+  └
+  POST http://127.0.0.1:3000/api/checkout [200 OK, 313B, 4ms]
+  √  Setup ORDERS-TC-018 step 1 ok
+
+└ setup ORDERS-TC-018 · 2 · PUT /api/admin/orders/{{orderId}}/status
+  ┌
+  │ '[X-Student-Id]', '23120341'
+  └
+  PUT http://127.0.0.1:3000/api/admin/orders/18/status [200 OK, 301B, 4ms]
+  √  Setup ORDERS-TC-018 step 2 ok
+
+└ setup ORDERS-TC-018 · 3 · PUT /api/admin/orders/{{orderId}}/status
+  ┌
+  │ '[X-Student-Id]', '23120341'
+  └
+  PUT http://127.0.0.1:3000/api/admin/orders/18/status [200 OK, 301B, 4ms]
+  √  Setup ORDERS-TC-018 step 3 ok
+
+└ ORDERS-TC-018 — T5: shipping → delivered (admin) hợp lệ
+  ┌
+  │ '[X-Student-Id]', '23120341'
+  └
+  PUT http://127.0.0.1:3000/api/admin/orders/18/status [200 OK, 301B, 4ms]
+  √  Status code = 200
+  √  Field message có kiểu string
+
+□ orders — FR-10 Trạng thái đơn hàng / ORDERS-TC-021 — stateful (setup + case)
+└ setup ORDERS-TC-021 · 1 · POST /api/checkout
+  ┌
+  │ '[X-Student-Id]', '23120341'
+  └
+  POST http://127.0.0.1:3000/api/checkout [200 OK, 313B, 4ms]
+  √  Setup ORDERS-TC-021 step 1 ok
+
+└ setup ORDERS-TC-021 · 2 · PUT /api/admin/orders/{{orderId}}/status
+  ┌
+  │ '[X-Student-Id]', '23120341'
+  └
+  PUT http://127.0.0.1:3000/api/admin/orders/19/status [200 OK, 301B, 5ms]
+  √  Setup ORDERS-TC-021 step 2 ok
+
+└ setup ORDERS-TC-021 · 3 · PUT /api/admin/orders/{{orderId}}/status
+  ┌
+  │ '[X-Student-Id]', '23120341'
+  └
+  PUT http://127.0.0.1:3000/api/admin/orders/19/status [200 OK, 301B, 5ms]
+  √  Setup ORDERS-TC-021 step 3 ok
+
+└ setup ORDERS-TC-021 · 4 · PUT /api/admin/orders/{{orderId}}/status
+  ┌
+  │ '[X-Student-Id]', '23120341'
+  └
+  PUT http://127.0.0.1:3000/api/admin/orders/19/status [200 OK, 301B, 4ms]
+  √  Setup ORDERS-TC-021 step 4 ok
+
+└ ORDERS-TC-021 — T8: delivered là final state → user cancel 400
+  ┌
+  │ '[X-Student-Id]', '23120341'
+  └
+  PUT http://127.0.0.1:3000/api/orders/19/cancel [400 Bad Request, 313B, 2ms]
+  √  Status code = 400
+  √  Field error có kiểu string
+
+□ orders — FR-10 Trạng thái đơn hàng / ORDERS-TC-023 — stateful (setup + case)
+└ setup ORDERS-TC-023 · 1 · POST /api/checkout
+  ┌
+  │ '[X-Student-Id]', '23120341'
+  └
+  POST http://127.0.0.1:3000/api/checkout [200 OK, 313B, 5ms]
+  √  Setup ORDERS-TC-023 step 1 ok
+
+└ ORDERS-TC-023 — T10: pending → shipping (nhảy level) → 400
+  ┌
+  │ '[X-Student-Id]', '23120341'
+  └
+  PUT http://127.0.0.1:3000/api/admin/orders/20/status [400 Bad Request, 337B, 2ms]
+  √  Status code = 400
+  √  Field error có kiểu string
+
+□ orders — FR-10 Trạng thái đơn hàng / ORDERS-TC-024 — stateful (setup + case)
+└ setup ORDERS-TC-024 · 1 · POST /api/checkout
+  ┌
+  │ '[X-Student-Id]', '23120341'
+  └
+  POST http://127.0.0.1:3000/api/checkout [200 OK, 313B, 6ms]
+  √  Setup ORDERS-TC-024 step 1 ok
+
+└ ORDERS-TC-024 — SEC-02: cancel thiếu token → 401
+  ┌
+  │ '[X-Student-Id]', '23120341'
+  └
+  PUT http://127.0.0.1:3000/api/orders/21/cancel [401 Unauthorized, 301B, 1ms]
+  √  Status code = 401
+  √  Field error có kiểu string
+
+□ orders — FR-10 Trạng thái đơn hàng / ORDERS-TC-025 — stateful (setup + case)
+└ setup ORDERS-TC-025 · 1 · POST /api/checkout
+  ┌
+  │ '[X-Student-Id]', '23120341'
+  └
+  POST http://127.0.0.1:3000/api/checkout [200 OK, 313B, 5ms]
+  √  Setup ORDERS-TC-025 step 1 ok
+
+└ ORDERS-TC-025 — SEC-02: admin status thiếu token → 401
+  ┌
+  │ '[X-Student-Id]', '23120341'
+  └
+  PUT http://127.0.0.1:3000/api/admin/orders/22/status [401 Unauthorized, 301B, 1ms]
+  √  Status code = 401
+  √  Field error có kiểu string
+
+□ orders — FR-10 Trạng thái đơn hàng / ORDERS-TC-026 — stateful (setup + case)
+└ setup ORDERS-TC-026 · 1 · POST /api/checkout
+  ┌
+  │ '[X-Student-Id]', '23120341'
+  └
+  POST http://127.0.0.1:3000/api/checkout [200 OK, 313B, 5ms]
+  √  Setup ORDERS-TC-026 step 1 ok
+
+└ ORDERS-TC-026 — SEC-02: token jwt sai → 403
+  ┌
+  │ '[X-Student-Id]', '23120341'
+  └
+  PUT http://127.0.0.1:3000/api/orders/23/cancel [403 Forbidden, 295B, 1ms]
+  √  Status code = 403
+  √  Field error có kiểu string
+
+□ orders — FR-10 Trạng thái đơn hàng / ORDERS-TC-030 — stateful (setup + case)
+└ setup ORDERS-TC-030 · 1 · POST /api/checkout
+  ┌
+  │ '[X-Student-Id]', '23120341'
+  └
+  POST http://127.0.0.1:3000/api/checkout [200 OK, 313B, 5ms]
+  √  Setup ORDERS-TC-030 step 1 ok
+
+└ ORDERS-TC-030 — SEC-06: body lạ (role/status) không làm thay đổi quyền
+  ┌
+  │ '[X-Student-Id]', '23120341'
+  └
+  PUT http://127.0.0.1:3000/api/orders/24/cancel [200 OK, 308B, 4ms]
+  √  Status code = 200
+  √  Field message có kiểu string
+
+□ orders — FR-10 Trạng thái đơn hàng / ORDERS-TC-031 — stateful (setup + case)
+└ setup ORDERS-TC-031 · 1 · POST /api/checkout
+  ┌
+  │ '[X-Student-Id]', '23120341'
+  └
+  POST http://127.0.0.1:3000/api/checkout [200 OK, 313B, 4ms]
+  √  Setup ORDERS-TC-031 step 1 ok
+
+└ ORDERS-TC-031 — Schema: cancel success trả đúng {message}
+  ┌
+  │ '[X-Student-Id]', '23120341'
+  └
+  PUT http://127.0.0.1:3000/api/orders/25/cancel [200 OK, 308B, 4ms]
+  √  Status code = 200
+  √  Field message có kiểu string
+
+□ orders — FR-10 Trạng thái đơn hàng / ORDERS-TC-032 — stateful (setup + case)
+└ setup ORDERS-TC-032 · 1 · POST /api/checkout
+  ┌
+  │ '[X-Student-Id]', '23120341'
+  └
+  POST http://127.0.0.1:3000/api/checkout [200 OK, 313B, 5ms]
+  √  Setup ORDERS-TC-032 step 1 ok
+
+└ ORDERS-TC-032 — Schema: admin status success trả đúng {message}
+  ┌
+  │ '[X-Student-Id]', '23120341'
+  └
+  PUT http://127.0.0.1:3000/api/admin/orders/26/status [200 OK, 301B, 4ms]
+  √  Status code = 200
+  √  Field message có kiểu string
+
+□ orders — FR-10 Trạng thái đơn hàng / ORDERS-TC-033 — stateful (setup + case)
+└ setup ORDERS-TC-033 · 1 · POST /api/checkout
+  ┌
+  │ '[X-Student-Id]', '23120341'
+  └
+  POST http://127.0.0.1:3000/api/checkout [200 OK, 313B, 4ms]
+  √  Setup ORDERS-TC-033 step 1 ok
+
+└ ORDERS-TC-033 — Schema: invalid transition trả 400 kèm error (không phải 422)
+  ┌
+  │ '[X-Student-Id]', '23120341'
+  └
+  PUT http://127.0.0.1:3000/api/admin/orders/27/status [400 Bad Request, 337B, 2ms]
+  √  Status code = 400
+  √  Field error có kiểu string
+
+□ orders — FR-10 Trạng thái đơn hàng / ORDERS-TC-034 — stateful (setup + case)
+└ setup ORDERS-TC-034 · 1 · POST /api/checkout
+  ┌
+  │ '[X-Student-Id]', '23120341'
+  └
+  POST http://127.0.0.1:3000/api/checkout [200 OK, 313B, 6ms]
+  √  Setup ORDERS-TC-034 step 1 ok
+
+└ ORDERS-TC-034 — Extend T11: pending → delivered nhảy 2 level → 400
+  ┌
+  │ '[X-Student-Id]', '23120341'
+  └
+  PUT http://127.0.0.1:3000/api/admin/orders/28/status [400 Bad Request, 338B, 2ms]
+  √  Status code = 400
+  √  Field error có kiểu string
+
+□ orders — FR-10 Trạng thái đơn hàng / ORDERS-TC-035 — stateful (setup + case)
+└ setup ORDERS-TC-035 · 1 · POST /api/checkout
+  ┌
+  │ '[X-Student-Id]', '23120341'
+  └
+  POST http://127.0.0.1:3000/api/checkout [200 OK, 313B, 5ms]
+  √  Setup ORDERS-TC-035 step 1 ok
+
+└ setup ORDERS-TC-035 · 2 · PUT /api/admin/orders/{{orderId}}/status
+  ┌
+  │ '[X-Student-Id]', '23120341'
+  └
+  PUT http://127.0.0.1:3000/api/admin/orders/29/status [200 OK, 301B, 5ms]
+  √  Setup ORDERS-TC-035 step 2 ok
+
+└ setup ORDERS-TC-035 · 3 · PUT /api/admin/orders/{{orderId}}/status
+  ┌
+  │ '[X-Student-Id]', '23120341'
+  └
+  PUT http://127.0.0.1:3000/api/admin/orders/29/status [200 OK, 301B, 5ms]
+  √  Setup ORDERS-TC-035 step 3 ok
+
+└ setup ORDERS-TC-035 · 4 · PUT /api/admin/orders/{{orderId}}/status
+  ┌
+  │ '[X-Student-Id]', '23120341'
+  └
+  PUT http://127.0.0.1:3000/api/admin/orders/29/status [200 OK, 301B, 4ms]
+  √  Setup ORDERS-TC-035 step 4 ok
+
+└ ORDERS-TC-035 — Extend T12: delivered → delivered (self transition) → 400
+  ┌
+  │ '[X-Student-Id]', '23120341'
+  └
+  PUT http://127.0.0.1:3000/api/admin/orders/29/status [400 Bad Request, 340B, 2ms]
+  √  Status code = 400
+  √  Field error có kiểu string
+
+□ orders — FR-10 Trạng thái đơn hàng / ORDERS-TC-036 — stateful (setup + case)
+└ setup ORDERS-TC-036 · 1 · POST /api/checkout
+  ┌
+  │ '[X-Student-Id]', '23120341'
+  └
+  POST http://127.0.0.1:3000/api/checkout [200 OK, 313B, 5ms]
+  √  Setup ORDERS-TC-036 step 1 ok
+
+└ setup ORDERS-TC-036 · 2 · PUT /api/admin/orders/{{orderId}}/status
+  ┌
+  │ '[X-Student-Id]', '23120341'
+  └
+  PUT http://127.0.0.1:3000/api/admin/orders/30/status [200 OK, 301B, 5ms]
+  √  Setup ORDERS-TC-036 step 2 ok
+
+└ ORDERS-TC-036 — Extend: canceled → confirmed (hồi sinh) → 400
+  ┌
+  │ '[X-Student-Id]', '23120341'
+  └
+  PUT http://127.0.0.1:3000/api/admin/orders/30/status [400 Bad Request, 339B, 2ms]
+  √  Status code = 400
+  √  Field error có kiểu string
+
+□ orders — FR-10 Trạng thái đơn hàng / ORDERS-TC-037 — stateful (setup + case)
+└ setup ORDERS-TC-037 · 1 · POST /api/checkout
+  ┌
+  │ '[X-Student-Id]', '23120341'
+  └
+  POST http://127.0.0.1:3000/api/checkout [200 OK, 313B, 5ms]
+  √  Setup ORDERS-TC-037 step 1 ok
+
+└ ORDERS-TC-037 — Extend: race condition 2 cancel đồng thời → chỉ 1 success
+  ┌
+  │ '[X-Student-Id]', '23120341'
+  └
+  PUT http://127.0.0.1:3000/api/orders/31/cancel [200 OK, 308B, 5ms]
+  √  Status code = 200
+  √  Field message có kiểu string
+
+□ orders — FR-10 Trạng thái đơn hàng / ORDERS-TC-038 — stateful (setup + case)
+└ setup ORDERS-TC-038 · 1 · POST /api/checkout
+  ┌
+  │ '[X-Student-Id]', '23120341'
+  └
+  POST http://127.0.0.1:3000/api/checkout [200 OK, 313B, 5ms]
+  √  Setup ORDERS-TC-038 step 1 ok
+
+└ setup ORDERS-TC-038 · 2 · PUT /api/orders/{{orderId}}/cancel
+  ┌
+  │ '[X-Student-Id]', '23120341'
+  └
+  PUT http://127.0.0.1:3000/api/orders/32/cancel [200 OK, 308B, 5ms]
+  √  Setup ORDERS-TC-038 step 2 ok
+
+└ ORDERS-TC-038 — Extend: post-condition sau cancel rồi cancel lại → 400
+  ┌
+  │ '[X-Student-Id]', '23120341'
+  └
+  PUT http://127.0.0.1:3000/api/orders/32/cancel [400 Bad Request, 313B, 2ms]
+  √  Status code = 400
+  √  Field error có kiểu string
+
+□ orders — FR-10 Trạng thái đơn hàng / ORDERS-TC-041 — stateful (setup + case)
+└ setup ORDERS-TC-041 · 1 · POST /api/checkout
+  ┌
+  │ '[X-Student-Id]', '23120341'
+  └
+  POST http://127.0.0.1:3000/api/checkout [200 OK, 313B, 6ms]
+  √  Setup ORDERS-TC-041 step 1 ok
+
+└ setup ORDERS-TC-041 · 2 · PUT /api/admin/orders/{{orderId}}/status
+  ┌
+  │ '[X-Student-Id]', '23120341'
+  └
+  PUT http://127.0.0.1:3000/api/admin/orders/33/status [200 OK, 301B, 5ms]
+  √  Setup ORDERS-TC-041 step 2 ok
+
+└ setup ORDERS-TC-041 · 3 · PUT /api/admin/orders/{{orderId}}/status
+  ┌
+  │ '[X-Student-Id]', '23120341'
+  └
+  PUT http://127.0.0.1:3000/api/admin/orders/33/status [200 OK, 301B, 3ms]
+  √  Setup ORDERS-TC-041 step 3 ok
+
+└ ORDERS-TC-041 — Extend B3: Multi-hop regression pending→confirmed→shipping→delivered
+  ┌
+  │ '[X-Student-Id]', '23120341'
+  └
+  PUT http://127.0.0.1:3000/api/admin/orders/33/status [200 OK, 301B, 5ms]
+  √  Status code = 200
+  √  Field message có kiểu string
+
+□ orders — FR-10 Trạng thái đơn hàng
+└ ORDERS-TC-042 — Extend B4: canceled→canceled (self transition) → 400
+  ┌
+  │ '[X-Student-Id]', '23120341'
+  └
+  PUT http://127.0.0.1:3000/api/admin/orders/33/status [400 Bad Request, 339B, 2ms]
+  √  Status code = 400
+  √  Field error có kiểu string
+
+□ categories — FR-14 Quản lý danh mục
+└ CATS-TC-001 — GET /api/categories trả 3 danh mục seed
+  ┌
+  │ '[X-Student-Id]', '23120341'
+  └
+  GET http://127.0.0.1:3000/api/categories [200 OK, 358B, 2ms]
+  √  Status code = 200
+  √  Response là array
+
+└ CATS-TC-002 — POST category với admin token thành công
+  ┌
+  │ '[X-Student-Id]', '23120341'
+  └
+  POST http://127.0.0.1:3000/api/categories [200 OK, 304B, 6ms]
+  √  Status code = 200
+  √  Field message có kiểu string
+  √  Field id có kiểu number
+
+└ CATS-TC-003 — PUT category với admin token thành công
+  ┌
+  │ '[X-Student-Id]', '23120341'
+  └
+  PUT http://127.0.0.1:3000/api/categories/1 [200 OK, 297B, 4ms]
+  √  Status code = 200
+  √  Field message có kiểu string
+
+└ CATS-TC-004 — DELETE category với admin token thành công
+  ┌
+  │ '[X-Student-Id]', '23120341'
+  └
+  DELETE http://127.0.0.1:3000/api/categories/3 [200 OK, 297B, 3ms]
+  √  Status code = 200
+  √  Field message có kiểu string
+
+└ CATS-TC-005 — POST name trùng tên category có sẵn
+  ┌
+  │ '[X-Student-Id]', '23120341'
+  └
+  POST http://127.0.0.1:3000/api/categories [200 OK, 304B, 5ms]
+  √  Status code = 200
+  √  Field message có kiểu string
+  √  Field id có kiểu number
+
+└ CATS-TC-006 — POST name chứa emoji
+  ┌
+  │ '[X-Student-Id]', '23120341'
+  └
+  POST http://127.0.0.1:3000/api/categories [200 OK, 304B, 4ms]
+  √  Status code = 200
+  √  Field message có kiểu string
+  √  Field id có kiểu number
+
+└ CATS-TC-007 — POST name có dấu và số 'Điện thoại 5G'
+  ┌
+  │ '[X-Student-Id]', '23120341'
+  └
+  POST http://127.0.0.1:3000/api/categories [200 OK, 304B, 4ms]
+  √  Status code = 200
+  √  Field message có kiểu string
+  √  Field id có kiểu number
+
+└ CATS-TC-012 — POST name chứa nháy đơn và thẻ HTML
+  ┌
+  │ '[X-Student-Id]', '23120341'
+  └
+  POST http://127.0.0.1:3000/api/categories [200 OK, 304B, 4ms]
+  √  Status code = 200
+  √  Field message có kiểu string
+  √  Field id có kiểu number
+
+└ CATS-TC-014 — BVA: name 1 ký tự 'A' → 200
+  ┌
+  │ '[X-Student-Id]', '23120341'
+  └
+  POST http://127.0.0.1:3000/api/categories [200 OK, 304B, 4ms]
+  √  Status code = 200
+  √  Field message có kiểu string
+  √  Field id có kiểu number
+
+└ CATS-TC-015 — BVA: name 255 ký tự → 200
+  ┌
+  │ '[X-Student-Id]', '23120341'
+  └
+  POST http://127.0.0.1:3000/api/categories [200 OK, 305B, 4ms]
+  √  Status code = 200
+  √  Field message có kiểu string
+  √  Field id có kiểu number
+
+└ CATS-TC-016 — BVA: name 256 ký tự → 200
+  ┌
+  │ '[X-Student-Id]', '23120341'
+  └
+  POST http://127.0.0.1:3000/api/categories [200 OK, 305B, 5ms]
+  √  Status code = 200
+  √  Field message có kiểu string
+  √  Field id có kiểu number
+
+└ CATS-TC-018 — Decision R1: admin + name hợp lệ → 200
+  ┌
+  │ '[X-Student-Id]', '23120341'
+  └
+  POST http://127.0.0.1:3000/api/categories [200 OK, 305B, 4ms]
+  √  Status code = 200
+  √  Field message có kiểu string
+  √  Field id có kiểu number
+
+└ CATS-TC-022 — Decision R5: GET public không token → 200
+  ┌
+  │ '[X-Student-Id]', '23120341'
+  └
+  GET http://127.0.0.1:3000/api/categories [200 OK, 1.1kB, 1ms]
+  √  Status code = 200
+  √  Response là array
+
+└ CATS-TC-024 — SEC-02: POST thiếu token → 401
+  ┌
+  │ '[X-Student-Id]', '23120341'
+  └
+  POST http://127.0.0.1:3000/api/categories [401 Unauthorized, 301B, 2ms]
+  √  Status code = 401
+  √  Field error có kiểu string
+
+└ CATS-TC-025 — SEC-02: PUT thiếu token → 401
+  ┌
+  │ '[X-Student-Id]', '23120341'
+  └
+  PUT http://127.0.0.1:3000/api/categories/1 [401 Unauthorized, 301B, 2ms]
+  √  Status code = 401
+  √  Field error có kiểu string
+
+└ CATS-TC-026 — SEC-02: DELETE thiếu token → 401
+  ┌
+  │ '[X-Student-Id]', '23120341'
+  └
+  DELETE http://127.0.0.1:3000/api/categories/1 [401 Unauthorized, 301B, 2ms]
+  √  Status code = 401
+  √  Field error có kiểu string
+
+└ CATS-TC-027 — SEC-02: token jwt invalid → 403
+  ┌
+  │ '[X-Student-Id]', '23120341'
+  └
+  POST http://127.0.0.1:3000/api/categories [403 Forbidden, 295B, 1ms]
+  √  Status code = 403
+  √  Field error có kiểu string
+
+└ CATS-TC-029 — SEC-05: SQLi trong name không tạo hàng lạ
+  ┌
+  │ '[X-Student-Id]', '23120341'
+  └
+  POST http://127.0.0.1:3000/api/categories [200 OK, 305B, 6ms]
+  √  Status code = 200
+  √  Field message có kiểu string
+  √  Field id có kiểu number
+
+└ CATS-TC-030 — SEC-04: name chứa <script> không được render thô
+  ┌
+  │ '[X-Student-Id]', '23120341'
+  └
+  POST http://127.0.0.1:3000/api/categories [200 OK, 305B, 4ms]
+  √  Status code = 200
+  √  Field message có kiểu string
+  √  Field id có kiểu number
+
+└ CATS-TC-031 — Schema: POST success {message,id} đúng shape
+  ┌
+  │ '[X-Student-Id]', '23120341'
+  └
+  POST http://127.0.0.1:3000/api/categories [200 OK, 305B, 4ms]
+  √  Status code = 200
+  √  Field message có kiểu string
+  √  Field id có kiểu number
+
+└ CATS-TC-032 — Schema: GET trả mảng object {id,name}
+  ┌
+  │ '[X-Student-Id]', '23120341'
+  └
+  GET http://127.0.0.1:3000/api/categories [200 OK, 1.2kB, 2ms]
+  √  Status code = 200
+  √  Response là array
+  √  Mỗi item có đúng các field
+
+└ CATS-TC-033 — Schema: error 401 là {error}, không phải {statusCode,message}
+  ┌
+  │ '[X-Student-Id]', '23120341'
+  └
+  POST http://127.0.0.1:3000/api/categories [401 Unauthorized, 301B, 1ms]
+  √  Status code = 401
+  √  Field error có kiểu string
+
+└ CATS-TC-035 — Extend: POST cùng tên 2 lần → kỳ vọng rõ ràng
+  ┌
+  │ '[X-Student-Id]', '23120341'
+  └
+  POST http://127.0.0.1:3000/api/categories [200 OK, 305B, 5ms]
+  √  Status code = 200
+  √  Field message có kiểu string
+  √  Field id có kiểu number
+
+└ CATS-TC-036 — Extend: mass-assignment id trong PUT body
+  ┌
+  │ '[X-Student-Id]', '23120341'
+  └
+  PUT http://127.0.0.1:3000/api/categories/1 [200 OK, 297B, 5ms]
+  √  Status code = 200
+  √  Field message có kiểu string
+
+└ CATS-TC-037 — Extend: post-condition sau DELETE phải mất khỏi GET
+  ┌
+  │ '[X-Student-Id]', '23120341'
+  └
+  DELETE http://127.0.0.1:3000/api/categories/3 [200 OK, 297B, 2ms]
+  √  Status code = 200
+  √  Field message có kiểu string
+
+┌─────────────────────────┬─────────────────┬─────────────────┐
+│                         │        executed │          failed │
+├─────────────────────────┼─────────────────┼─────────────────┤
+│              iterations │               1 │               0 │
+├─────────────────────────┼─────────────────┼─────────────────┤
+│                requests │             141 │               0 │
+├─────────────────────────┼─────────────────┼─────────────────┤
+│            test-scripts │             141 │               0 │
+├─────────────────────────┼─────────────────┼─────────────────┤
+│      prerequest-scripts │             141 │               0 │
+├─────────────────────────┼─────────────────┼─────────────────┤
+│              assertions │             249 │               0 │
+├─────────────────────────┴─────────────────┴─────────────────┤
+│ total run duration: 23.8s                                   │
+├─────────────────────────────────────────────────────────────┤
+│ total data received: 22.22kB (approx)                       │
+├─────────────────────────────────────────────────────────────┤
+│ average response time: 3ms [min: 1ms, max: 19ms, s.d.: 2ms] │
+└─────────────────────────────────────────────────────────────┘
+(node:27740) [DEP0176] DeprecationWarning: fs.F_OK is deprecated, use fs.constants.F_OK instead
+(Use `node --trace-deprecation ...` to show where the warning was created)

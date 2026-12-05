@@ -11,7 +11,7 @@
 | API | `GET /api/orders/:id (+ admin UI)` |
 | Test case ID | ORDERS-TC-029, 039, 040 |
 | Phát hiện bởi | AI sinh case + Human review xác nhận bằng probe thực tế (2026-12-02) |
-| Trạng thái | Open (chưa đăng GitHub Issue) |
+| Trạng thái | Open — [GitHub Issue https://github.com/kiterakun/HW06-API_Testing/issues/7](https://github.com/kiterakun/HW06-API_Testing/issues/7) |
 
 ## 2. Mô tả
 
@@ -44,12 +44,14 @@ X-Student-Id: 23120341
 
 | Loại | Đường dẫn / Link |
 |---|---|
-| Screenshot bug | `09-bug-reports/screenshots/BUG-07.png` — **chưa chụp** |
-| GitHub Issue | `<link issue chưa tạo>` |
-| Newman log excerpt | `<điền sau execute thật>` |
-| Nguồn đối chiếu | `review/02-audit-review.md`, `review/03-extend-review.md` |
+| Screenshot bug (thật, Playwright) | [BUG-07.png](screenshots/BUG-07.png) |
+| GitHub Issue | https://github.com/kiterakun/HW06-API_Testing/issues/7 |
+| Response thực tế | HTTP **200** — `{"id":1,"user_id":2,"total_amount":500000,"status":"pending","shipping_address":"<script>alert(document.cookie)</script>","created_at":"2026-12-05 12:00:48"}` |
+| Newman HTML report | [Newman_FULL.html](../06-newman/Newman_FULL.html) — case ORDERS-TC-028/029/039/040 |
+| Newman log / phân tích | [failure_analysis.md](../06-newman/failure_analysis.md) |
+| Script tạo evidence | `09-bug-reports/capture_evidence.js` (chạy lại được) |
 
-> **Bắt buộc:** mỗi issue trên GitHub phải có screenshot đính kèm.
+> Mọi request mang header `X-Student-Id: 23120341` qua pre-request script; screenshot chụp từ response thật tại `127.0.0.1:3000`.
 
 ## 7. Root cause
 

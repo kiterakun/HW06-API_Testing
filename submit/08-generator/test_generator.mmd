@@ -1,0 +1,22 @@
+%% AI-driven API Test Generator — thiết kế cho EShop (HW06)
+%% LƯU Ý: HW §11 yêu cầu diagram nộp bài phải do CHÍNH SINH VIÊN TỰ VẼ.
+%% File này là tài liệu mô tả thiết kế của skill — sinh viên phải tự thiết kế lại phiên bản nộp bài.
+flowchart TD
+    A([API Specification + SRS + Codebase]) --> B[Spec Parser<br/>endpoint, method, param, schema]
+    B --> C[Requirement Mapper<br/>FR-05/10/14, SEC-01..07]
+    C --> D[Technique Selector]
+    D --> D1[EP Generator]
+    D --> D2[BVA Generator]
+    D --> D3[Decision Table Generator]
+    D --> D4[State Transition Generator<br/>FR-10 T1..T12]
+    D --> D5[Security Generator<br/>SQLi, IDOR, role, XSS]
+    D --> D6[Schema Validator Generator]
+    D1 & D2 & D3 & D4 & D5 & D6 --> E[Case Combiner<br/>merge, dedupe, assign IDs]
+    E --> F{Count per API >= 35?}
+    F -- No --> D
+    F -- Yes --> G[Assertion Builder<br/>assert: status/type/length/fields]
+    G --> H{{Human-in-the-loop Gate<br/>VALID / INVALID / INCOMPLETE}}
+    H -- feedback --> D
+    H -- PASS --> I[Extend Generator<br/>+5 cases/API, ưu tiên security/state]
+    I --> J[Artifact Emitter<br/>Excel · Postman · Newman · CI/CD · bugs]
+    J --> Z([Test Suite: 130 cases])

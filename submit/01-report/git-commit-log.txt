@@ -1,0 +1,27 @@
+# Git Commit Log — HW06 API Testing (23120341)
+
+Repo công khai: https://github.com/kiterakun/HW06-API_Testing
+Branch mặc định: main (local: master theo dõi origin/main)
+Xuất bằng: `git log --oneline --all --decorate`
+
+cd76d4f (HEAD -> master, origin/main) test: revert deliberate CI failure (restore all-pass regression)
+012d6cf test: deliberate one-case failure for CI demo (PRODUCTS-TC-001 200->201)
+32a35e2 feat(execute): run Newman full+regression, capture bug evidence, configure CI
+08a3bc9 docs(git-log): sync git-log.txt with head commit
+1600fd5 docs(git-log): finalize git-log.txt with self-referential entry
+934964d docs(git-log): include self-referential git-log entry
+0349d38 docs(git-log): export commit log for HW06 section 12
+8b3b804 feat(skills): add api-test-generator Agent Skill + docs (B5 scaffold)
+d9bb465 test(cases): generate >=35 cases/API with AI validity labels (B3)
+0fa6af5 docs(test-design): add test design for FR-05, FR-10, FR-14 (B3)
+9b45fed docs(api-info): extract API info for FR-05, FR-10, FR-14 (B2)
+
+---
+
+## Commit mẫu cho CI/CD (HW §6)
+
+| Mục | Commit | Workflow run | Kết quả |
+|---|---|---|---|
+| Sample 1 — all pass | `32a35e2` | https://github.com/kiterakun/HW06-API_Testing/actions/runs/47517603582 | success, 249/249 assertions |
+| Sample 2 — one fail | `012d6cf` | https://github.com/kiterakun/HW06-API_Testing/actions/runs/47517776517 | failure, 1 assertion |
+| Revert về xanh | `cd76d4f` | https://github.com/kiterakun/HW06-API_Testing/actions/runs/47517928441 | success |
