@@ -9,7 +9,7 @@
 | API | `POST /api/categories`, `PUT /api/categories/:id`, `DELETE /api/categories/:id` (+ `GET /api/categories` fixture) |
 | Pool | C |
 | Nguồn thiết kế | `api_specification.md` §3.4; `README.md` FR-12, FR-14, FR-15, SEC-02/03/04/05 |
-| Số test case | **38** (trong đó extend: **5**) |
+| Số test case | **43** (trong đó extend: **10**) — đã cập nhật sau B4 human review |
 | Người thiết kế | AI (OpenCode / `api-test-generator`), chờ human review |
 
 ## 2. Giả định & phạm vi
@@ -87,8 +87,8 @@ Không áp dụng — category không có state machine.
 | Decision Table | 6 |
 | Security | 7 |
 | Schema | 3 |
-| Extend | 5 |
-| **Tổng** | **38** |
+| Extend | 10 (5 AI + 5 human: TC-039…TC-043) |
+| **Tổng** | **43** |
 
 **Coverage đặc thù:**
 - Security: SEC-02, 03, 04, 05, 06.
@@ -100,3 +100,19 @@ Không áp dụng — category không có state machine.
 ## 9. Kết luận thiết kế
 
 FR-14 có rủi ro trung bình: lỗi role escalation (SEC-03) và validation tên rỗng (FR-14) là hai điểm dễ tìm bug nhất. Các case INCOMPLETE phản ánh khoảng trống thực sự của SRS (max length, id lạ, xóa category có product) — cần reviewer xác nhận trước khi chốt expectation, không được tự coi là bug khi spec im lặng.
+
+## 10. Cập nhật sau B4 human review (đã áp dụng)
+
+| Case / nhóm | Thay đổi |
+|---|---|
+| TC-001, TC-022, TC-032 | **G-03**: `api.method` sửa từ `POST` sang `GET` (steps vốn là `GET /api/categories`); nếu không sửa generator sẽ gửi POST → 401 thay vì 200. |
+| TC-008…TC-011, TC-013 | Gắn `bugId = BUG-09`. TC-011 nâng severity **High**: PUT body `{}` làm **mất tên cũ** (`name:null`) — data loss, không chỉ thiếu validate. |
+| TC-017, TC-023 | Gắn `bugId = BUG-10`: DELETE id lạ trả 200 no-op (`changes=0`). |
+| TC-019, TC-020, TC-021, TC-028 | Gắn `bugId = BUG-08`: user token vẫn tạo/sửa/xóa category được (thiếu role check). |
+| TC-034 | `bugId = BUG-11`: human probe xác nhận orphan product sau DELETE category id=1. |
+| TC-030 | Giữ INCOMPLETE + ghi chú SEC-04 thuộc UI, không báo bug backend. |
+| TC-039…TC-043 | **5 case extend mới**: user DELETE chứng minh data loss, PUT `{}` data loss, POST `name:null` sai schema, orphan product post-condition, PUT `name:''` làm rỗng tên. |
+
+**Bug human review xác nhận:** BUG-08 (Critical), BUG-09 (High), BUG-10 (Low), BUG-11 (High). Chi tiết: `review/02-audit-review.md` §6, `review/03-extend-review.md` §4.3.
+
+> Các case INCOMPLETE về max length (TC-015/016) và id lạ (TC-017/023) vẫn giữ nhãn đúng quy tắc: spec im lặng → expectation là giả định, không được báo bug. Riêng BUG-10/11 được gắn `bugId` nhưng giữ nhãn INCOMPLETE để audit trail.

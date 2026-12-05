@@ -1,0 +1,20 @@
+{
+  "collection": "../05-postman/EShop_API_Tests.postman_collection.json",
+  "regressionCollection": "../05-postman/EShop_Regression.postman_collection.json",
+  "environment": "../05-postman/EShop_Environment.postman_environment.json",
+  "studentId": "23120341",
+  "baseUrl": "http://127.0.0.1:3000",
+  "reporters": ["cli", "htmlextra", "json"],
+  "reportHtml": "./Newman_FULL.html",
+  "reportJson": "./Newman_FULL.json",
+  "delayRequest": 50,
+  "runner": "node 06-newman/run_newman.js (goi tranh newman.ps1 wrapper tren Windows)",
+  "notes": [
+    "Moi request co header X-Student-Id qua pre-request script cua collection.",
+    "Flag dung la --delay-request (khong phai --delay).",
+    "Each stateful case co folder setup rieng (case.setup) → khong can chay Setup chung.",
+    "REGRESSION collection loai case co bugId + 2 case INCOMPLETE → all-pass cho CI.",
+    "ORDERS-TC-040 la case MANUAL/E2E (disabled) - khong chay bang Newman.",
+    "hostname hop le: localhost / 127.0.0.1 (HW §11)."
+  ]
+}

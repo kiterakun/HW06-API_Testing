@@ -1,0 +1,58 @@
+GIT COMMIT LOG — HW06 API Testing (StudentID 23120341)
+=====================================================
+
+> Skill KHÔNG tự tạo commit (HW §12 yêu cầu sinh viên tự commit).
+> Dưới đây là gợi ý trình tự commit theo từng bước của pipeline.
+> Sau khi commit thật, thay các dòng "<hash>" bằng hash từ `git log --oneline`.
+
+------------------------------------------------------------
+1. Scope & API info extraction (B1-B2)
+   git add 01-api-info/
+   git commit -m "docs(api-info): add scope and extraction for FR-05/FR-10/FR-14"
+   -> <hash>
+
+2. AI-generated test design + cases (B3)
+   git add 02-test-design/ 03-test-cases/cases.json
+   git commit -m "test: generate 114 AI cases with EP/BVA/state/security/schema"
+   -> <hash>
+
+3. Human audit + extension (B4)
+   git add 04-changes/ 03-test-cases/cases.json 02-test-design/
+   git commit -m "test: audit labels, fix 6 expectations, add 16 extended cases (130 total)"
+   -> <hash>
+
+4. Executable artifacts (B5)
+   git add 03-test-cases/TestCases.xlsx 05-postman/ 06-newman/ 07-execution-guide/
+   git commit -m "test: add Excel, Postman collection, Newman scripts and execution guide"
+   -> <hash>
+
+5. CI/CD
+   git add .github/workflows/api-tests.yml 08-cicd/
+   git commit -m "ci: add GitHub Actions Newman workflow and CI/CD report"
+   -> <hash>
+
+6. Bug reports
+   git add 09-bug-reports/
+   git commit -m "docs(bugs): add 11 bug reports with root cause and fix hints"
+   -> <hash>
+
+7. Agent skill / test generator
+   git add 10-diagram/ skills/
+   git commit -m "feat(skill): add AI-driven API test generator diagram and pseudocode"
+   -> <hash>
+
+8. Self-assessment README
+   git add README.md
+   git commit -m "docs: add self-assessment README and test summary"
+   -> <hash>
+
+------------------------------------------------------------
+SAMPLE COMMIT 2 (CI/CD demo regression — phải revert sau khi chụp evidence):
+   # đổi 1 expectation trong cases.json, regenerate collection
+   git add 03-test-cases/cases.json 05-postman/
+   git commit -m "test: deliberately break expected status for one case"
+   -> <hash>   # pipeline đỏ (1 FAIL)
+   git revert <hash>
+------------------------------------------------------------
+
+Cẩm nang: `git log --oneline --graph --decorate > 11-git-log/git-log.txt`

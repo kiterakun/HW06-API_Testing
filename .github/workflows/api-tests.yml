@@ -1,0 +1,68 @@
+name: API Tests (Newman) — HW06 23120341
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  api-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout test repo
+        uses: actions/checkout@v4
+
+      - name: Checkout SUT (eshop-sut)
+        uses: actions/checkout@v4
+        with:
+          repository: ttbhanh/eshop-sut
+          path: eshop-sut
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Install backend deps & seed DB
+        working-directory: ./eshop-sut/backend
+        run: |
+          npm install
+          node database.js
+
+      - name: Start SUT backend
+        working-directory: ./eshop-sut/backend
+        run: |
+          nohup node server.js > /tmp/eshop-server.log 2>&1 &
+          for i in $(seq 1 40); do
+            curl -sf http://127.0.0.1:3000/api/products > /dev/null && break
+            sleep 1
+          done
+          curl -sS -o /dev/null -w "SUT health: %{http_code}\n" http://127.0.0.1:3000/api/products
+
+      - name: Install Newman + HTML reporter
+        run: npm i -g newman@6 newman-reporter-htmlextra@1
+
+      - name: Run regression API tests (X-Student-Id via pre-request script)
+        run: |
+          newman run 05-postman/EShop_Regression.postman_collection.json \
+            -e 05-postman/EShop_Environment.postman_environment.json \
+            --env-var "studentId=${{ secrets.STUDENT_ID || '23120341' }}" \
+            --env-var "baseUrl=http://127.0.0.1:3000" \
+            --delay-request 50 \
+            --reporters cli,htmlextra \
+            --reporter-htmlextra-export NewmanReport.html \
+            --reporter-htmlextra-title "HW06 Regression CI — Student 23120341"
+
+      - name: Upload Newman report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: newman-report
+          path: NewmanReport.html
+          if-no-files-found: warn
+
+      - name: Show failing tests
+        if: failure()
+        run: echo "::error::Xem NewmanReport.html để biết case FAIL."

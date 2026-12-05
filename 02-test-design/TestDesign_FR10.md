@@ -9,7 +9,7 @@
 | API | `PUT /api/orders/:id/cancel` (chính) + `PUT /api/admin/orders/:id/status` (companion) |
 | Pool | B |
 | Nguồn thiết kế | `api_specification.md` §4.5–4.6, §6.2; `README.md` FR-10, FR-12, FR-18, FR-20, SEC-02/03/04 |
-| Số test case | **38** (trong đó extend: **5**) |
+| Số test case | **43** (trong đó extend: **10**) — đã cập nhật sau B4 human review |
 | Người thiết kế | AI (OpenCode / `api-test-generator`), chờ human review |
 
 ## 2. Giả định & phạm vi
@@ -97,10 +97,10 @@ Final states: `delivered`, `canceled`. Khi `shipping`, user không tự hủy đ
 | State Transition | 6 |
 | Security | 7 |
 | Schema | 3 |
-| Extend | 5 |
-| **Tổng** | **38** |
+| Extend | 10 (5 AI + 5 human: TC-039…TC-043) |
+| **Tổng** | **43** |
 
-> Phân bổ theo `technique` trong cases.json: Happy path 3 · EP 9 (TC-004…TC-012) · BVA 5 · State Transition 6 · Security 7 · Schema 3 · Extend 5 (TC-034…TC-038). Tổng = 38. State machine có thêm 4 chuyển đổi nằm trong nhóm Extend (T11, T12, canceled→confirmed, cancel lặp).
+> Phân bổ theo `technique` trong cases.json: Happy path 3 · EP 9 (TC-004…TC-012) · BVA 5 · State Transition 6 · Security 7 · Schema 3 · Extend 10 (TC-034…TC-043). Tổng = 43. State machine có thêm 4 chuyển đổi nằm trong nhóm Extend (T11, T12, canceled→confirmed, cancel lặp) + multi-hop và self-transition trên `canceled`.
 
 **Coverage đặc thù:**
 - Security: SEC-02, 03, 04, 05, 06 + IDOR.
@@ -112,3 +112,20 @@ Final states: `delivered`, `canceled`. Khi `shipping`, user không tự hủy đ
 ## 9. Kết luận thiết kế
 
 FR-10 là API rủi ro nhất trong 3 API: state machine dễ sai, role check thiếu, IDOR. Bug tiềm ẩn đã xác định bằng đối chiếu code (T6, T9, SEC-03) cần được xác nhận bằng execute + evidence trước khi báo GitHub Issue.
+
+## 10. Cập nhật sau B4 human review (đã áp dụng)
+
+| Case / nhóm | Thay đổi |
+|---|---|
+| Tất cả case FR-10 | **G-05 state isolation**: path dùng `{{orderId}}` thay vì cứng `id=1`; mỗi case có `setup` (POST /api/checkout → các PUT admin status) và `setupFolder`. Precondition ghi rõ chạy Setup trước case. |
+| TC-024, TC-025 | **G-02**: `authBearer: false` — steps yêu cầu KHÔNG gửi token. |
+| TC-026 | **G-02**: dùng `{{invalidToken}}` riêng, không dùng token login hợp lệ. |
+| TC-028 | Hạ **INCOMPLETE** — seed không có đơn nào; precondition giả định đơn id=2 của user khác → pass giả. Đã bổ sung setup register/login/checkout cho user B. |
+| TC-029 | Viết lại `expectedResponse` thành shape object đơn (`id,user_id,total_amount,status,shipping_address`); nhét note vào field `error` đã bị loại bỏ. Gắn BUG-07. |
+| TC-037 | Hạ **INCOMPLETE** — race condition không chạy được bằng Newman tuần tự; cần runner `Promise.all` riêng. |
+| TC-002/003/024/025/026/029 | Gắn `humanLabel = VALID*` / `INCOMPLETE` + ghi chú. |
+| TC-039…TC-043 | **5 case extend mới**: IDOR GET không token (BUG-07), stored XSS cross-layer (BUG-07, manual/E2E), multi-hop regression, `canceled→canceled`, IDOR cancel với setup 2 user thật. |
+
+**Bug human review xác nhận:** BUG-04 (user hủy ở shipping), BUG-05 (`canceled→delivered`), BUG-06 (thiếu role check), BUG-07 (public GET order + stored XSS — **AI không sinh được case nào**). Chi tiết: `review/02-audit-review.md` §5, `review/03-extend-review.md` §4.2.
+
+> SEC-04: `frontend-admin/src/App.jsx:801-804` dùng `dangerouslySetInnerHTML={{__html: o.shipping_address}}` → rủi ro XSS có thật ở UI. Case ORDERS-TC-040 là manual/E2E, không tự động hóa bằng Newman, cần screenshot khi báo issue.
