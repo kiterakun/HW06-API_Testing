@@ -3422,7 +3422,7 @@
                   }
                 ],
                 "url": "{{baseUrl}}/api/admin/orders/{{orderId}}/status",
-                "description": "T7: Admin hủy khi shipping → 200\nAI label: VALID\nBug: BUG-05",
+                "description": "T7: Admin hủy khi shipping → 200\nAI label: VALID\nBug: BUG-12",
                 "body": {
                   "mode": "raw",
                   "raw": "{\n  \"status\": \"canceled\"\n}",
