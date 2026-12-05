@@ -110,13 +110,14 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "pm.test(\"Status code = 200\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"Status code = 200\", function () { pm.response.to.have.status(201); });",
                   "var txt = pm.response.text(); var j = null; try { j = JSON.parse(txt); } catch (e) {}",
                   "pm.test(\"Response là array\", function () { pm.expect(Array.isArray(j), 'body phải là JSON array').to.equal(true); });"
                 ]
               }
             }
-          ]
+          ],
+          "description": "\n[DELIBERATE CI FAIL DEMO] expected 200 -> 201"
         },
         {
           "name": "PRODUCTS-TC-002 — Tìm sản phẩm theo tên đầy đủ 'iPhone'",
